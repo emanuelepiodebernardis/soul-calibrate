@@ -265,19 +265,20 @@ class SoulEngine:
         miss = 0.0 if item["set"][k] else 1.0
         self.delta += self.cfg.aci_step * (miss - self.cfg.alpha)
 
-    def answer(self, index: int, state: str) -> None:
-        """The user's answer to a question about reading ``index``."""
-        self._learn(index, state, self.cfg.closed_answer_weight)
+    def answer(self, index: int, state: str, weight: float = 1.0) -> None:
+        """The user's answer to a question about reading ``index``; ``weight`` scales how much it teaches
+        (how far this person's answers can be trusted, see understanding.AnswerReliability)."""
+        self._learn(index, state, self.cfg.closed_answer_weight * weight)
 
-    def correct(self, index: int, state: str) -> None:
+    def correct(self, index: int, state: str, weight: float = 1.0) -> None:
         """A one-tap "not quite" on a spoken reading, with the state the user names."""
-        self._learn(index, state, self.cfg.correction_weight)
+        self._learn(index, state, self.cfg.correction_weight * weight)
 
-    def note(self, index: int, state: str) -> None:
+    def note(self, index: int, state: str, weight: float = 1.0) -> None:
         """A free note the user left about a reading ("I trained this morning", "I got angry about...").
         The text is read on the phone by any text model into a state; only that state is learned here,
         and nothing leaves the device. Notes do not use the question budget."""
-        self._learn(index, state, self.cfg.note_weight)
+        self._learn(index, state, self.cfg.note_weight * weight)
 
     def channel_trust(self) -> dict[str, float]:
         return self.head.channel_trust()

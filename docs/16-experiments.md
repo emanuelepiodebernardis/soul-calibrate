@@ -52,6 +52,8 @@ Each experiment states the result that would prove the idea wrong. E11–E18 clo
 | E44 | Reappraisal before a challenge | cohort, micro-randomised | the "fuel" message before a challenge improves how it went and raises the share of "pushing" | no difference from the calming message ([[31-lenses-goals-and-sharing]]) |
 | E45 | Lens and answers | cohort, randomised starting lens | a chosen lens raises answer rate and lowers "not sure" and tense/low confusion | no difference ([[31-lenses-goals-and-sharing]]) |
 | E46 | Goal and sharing | cohort | the "understand" goal at equal sharing lowers confusion; people who share little stay | no difference by goal, or people who share little stop ([[31-lenses-goals-and-sharing]]) |
+| E47 | The mirror | cohort, randomised | showing the data element beside the sign stops self-descriptions drifting toward the sign | no drift with the sign alone, or drift even with the mirror ([[31-lenses-goals-and-sharing]]) |
+| E48 | Why and not me | cohort, randomised | "this rests on…" raises trust that the reading makes sense, with a lower "not me" rate over time | no difference in trust or contest rate ([[31-lenses-goals-and-sharing]]) |
 
 ## Before the interview (done)
 

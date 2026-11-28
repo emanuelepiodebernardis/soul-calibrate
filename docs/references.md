@@ -139,3 +139,12 @@ Compiled by Emanuele De Bernardis, November 2026. Grouped by the module that use
 - Brackett, M. et al. The Mood Meter (RULER) and the How We Feel app, Yale Center for Emotional Intelligence.
 - Pew Research Center (2025). Survey on astrology, tarot and fortune tellers (fall 2024). The Harris Poll (2024). Astrology Survey.
 - Ferretti, A., Greenberg, S. & Nnaemeka, E. (Clearer Thinking). How accurate are popular personality test frameworks at predicting life outcomes?
+- Waite, A. E. (1910). The Pictorial Key to the Tarot, illustrated by Pamela Colman Smith (public domain).
+- Carlson, S. (1985). A double-blind test of astrology. Nature 318.
+- Pawlik, K. & Buse, L. (1979). Self-attribution as a differential psychological moderator variable. Zeitschrift für Sozialpsychologie 10.
+- van Rooij, J. J. F. (1994). Introversion-extraversion: astrology versus psychology. Personality and Individual Differences 16(6); (1999) Self-concept in terms of astrological sun-sign traits. Psychological Reports 84.
+- Quoidbach, J., Gruber, J., Mikolajczak, M., Kogan, A., Kotsou, I. & Norton, M. I. (2014). Emodiversity and the emotional ecosystem. Journal of Experimental Psychology: General 143(6).
+- Ford, B. Q., Lam, P., John, O. P. & Mauss, I. B. (2018). The psychological health benefits of accepting negative emotions and thoughts. Journal of Personality and Social Psychology 115(6).
+- Kramer, I., Simons, C. J. P., Hartmann, J. A. et al. (2014). A therapeutic application of the experience sampling method in the treatment of depression: a randomized controlled trial. World Psychiatry 13(1).
+- Peters, D., Calvo, R. A. & Ryan, R. M. (2018). Designing for motivation, engagement and wellbeing in digital experience. Frontiers in Psychology 9.
+- Pendse, S. R. et al. (2025). The agony of opacity: foundations for reflective interpretability in AI-mediated mental health support. arXiv 2512.16206.

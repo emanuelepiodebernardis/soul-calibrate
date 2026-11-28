@@ -243,9 +243,16 @@ quarter of people who find it hardest rise from 0.75 to 0.89 (0.82 conservative)
 
 The reading stays the same. What the person chooses around it changes:
 
-- **Lens, how it is said:** science (signals and numbers), feeling (words, body, weather), cards (images to read
-  oneself into) or zodiac (the language of the chart, as a mirror, never a forecast). Every answer, in any lens,
-  maps back to the same choice, so the engine learns the same thing.
+- **Lens, how it is said:** science (signals and numbers), feeling (words, body, weather), cards or zodiac.
+  Every answer, in any lens, maps back to the same choice, so the engine learns the same thing.
+- **Cards and stars as people already read them:** the Waite-Smith tarot, with its suits, elements, reversals and
+  spreads. The card is chosen by the reading and the feeling the person confirmed (worried is the Nine of Swords,
+  sad the Five of Cups), and each card asks a reflective question. Astrology speaks in elements, modalities and the
+  moon sign, always beside the person's **data element**: people who know their sign describe themselves more
+  like it, so their data has the last word.
+- **One loop:** every reading says what it rests on ("your voice and your heart rate"), "not me" is one tap away,
+  and answers given in a symbolic lens are weighed by how far they can be trusted in that lens. Even with 30% of
+  answers pulled toward the symbol, the reading loses under 3 points.
 - **Goal, what they want:** understand themselves, live with less stress, keep an eye on how they are, or make the
   most of challenges. The goal decides what is switched on: the understanding layer, the question "is it pushing
   you or holding you back?" (elite athletes read the same arousal as helpful), and, before a challenge,
@@ -254,7 +261,9 @@ The reading stays the same. What the person chooses around it changes:
   are asked.
 
 The weekly overview is a score and a memory, not a judgement: how much was pleasant, how much energy, how many
-feelings were named, how the person came back, and what the week held in their own situations. On the 462 real
+feelings were named and how evenly mixed (emodiversity, which predicts health even when the mix includes sadness),
+how the person came back, and what the week held in their own situations. The person sets the direction; the
+system never decides what a good feeling is. On the 462 real
 profiles, a question every other day already lifts the reading from 0.58 to 0.68. With the goal "understand
 myself", tense/low confusion falls from 0.37 to 0.27 as the person shares more. → [docs/31-lenses-goals-and-sharing.md](docs/31-lenses-goals-and-sharing.md)
 
@@ -286,6 +295,8 @@ in a JSON file on the phone.
 | `archetypes` | prototype: archetypes from a consenting cohort, new people matched after 4 days | [25](docs/25-coarse-to-fine-and-archetypes.md) |
 | `support.SupportPolicy` | when and how the bracelet pulses; held-out moments; rhythm, live-heart-rate heartbeat and resonance breathing learned per person | [26](docs/26-when-to-pulse.md), [27](docs/27-voice-and-vibration.md) |
 | `channels_sim`, `haptics_sim` | synthetic checks: voice, words, face and body; voice check-ins; tuning the pulse | [27](docs/27-voice-and-vibration.md) |
+| `traditions` | the tarot (Waite-Smith: suits, elements, reversals, spreads, a card for each confirmed feeling) and astrology (elements, modalities, sun and moon) as their audience reads them; the sign beside the person's data element | [31](docs/31-lenses-goals-and-sharing.md) |
+| `lens_session` | the loop joined: engine reading, lens, why it rests on, answers weighed per lens, "not me" | [31](docs/31-lenses-goals-and-sharing.md) |
 | `presentation` | one reading in four lenses (science, feeling, cards, zodiac), goals and sharing that calibrate the engine, the direction question and reappraisal before a challenge, the weekly overview as score and memory | [31](docs/31-lenses-goals-and-sharing.md) |
 | `understanding` | understanding layer: need gate, granularity index, reflective prompts with an optional lens; for people who do not know what they feel, questions on what it is like, body first and answer reliability; checked on 462 people from open ESM data | [30](docs/30-understanding-layer.md) |
 | `anchors.SignatureModel` | voice-and-body signatures from one fixed sentence: enrollment, daily anchor, tagged readings; what changes in the person | [29](docs/29-voice-signatures.md) |
@@ -323,7 +334,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
 - **Reading audit:** the language model writes the reading but never decides it. → [docs/14](docs/14-reading-audit.md)
 - **Privacy and regulation:** personal learning on the device, shared training only with separate consent;
   emotion recognition is high-risk under the EU AI Act. → [docs/09](docs/09-privacy-and-regulation.md)
-- **Experiment plan:** E1–E46, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
+- **Experiment plan:** E1–E48, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
 
 ## 7. What is not done yet
 
@@ -331,14 +342,14 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
   generated audio, signatures included (RAVDESS actors read the same sentences in every emotion); it needs a machine
 with internet to download emotion2vec+ and RAVDESS: `realvoice/`.
 - **The pulse's effect.** It is assumed in the checks; it has to be measured on a consenting cohort (E32), with
-  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40) people who do not know what they feel (E41–E43), and lenses, goals and reappraisal (E44–E46).
+  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48).
 - **Still on paper:** the enrollment screens in the app (the logic is in `anchors.py`), the reading audit batteries, the cohort pilot, the
   micro-randomised trials, support for "low", and an engine with more than four states (`detail.py` works on top).
 
 ## 8. How the ideas connect: knowledge graph
 
-The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 1,468 concepts and
-4,457 links across documents and code, grouped into areas. Read left to right: where an idea comes from
+The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 1,574 concepts and
+4,767 links across documents and code, grouped into areas. Read left to right: where an idea comes from
 (evidence), how it becomes part of the loop, how it is evaluated, and where it is built in code. Each circle is an
 area, each line the links between two areas (thicker = more); every area's two strongest links are drawn, so none is
 left without a line, and arcs on the left of a column join areas of the same group.
@@ -349,7 +360,7 @@ Each round of the graph pointed at the next fix: active questions turned out to 
 (so answer rate is the first metric); the situation memory and the personal head were joined; the coarse-to-fine
 question and the glucose-monitor idea got code and a test; the pulse and then voice and vibration became among the most
 connected documents, because they are where the reading, the budget and the evaluation meet; the voice-and-body signature moved from beside the engine to one of its bridges (docs/29: 100 links into 20 areas);
-the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; in the last round the lenses, goals and sharing (docs/31) added two areas, the four lenses and the evidence on anxiety or excitement. **Open the interactive map
+the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; the lenses, goals and sharing (docs/31) added two areas; in the last round the symbolic lenses merged with the reflection layer and its guardrails that were there from the start, and sharing with the question budget, so the lenses were joined to the engine instead of built beside it. **Open the interactive map
 [`graph/map.html`](graph/map.html)** (works offline) to follow any concept to its sources and its code.
 → [graph/README.md](graph/README.md), [graph/GRAPH_REPORT.md](graph/GRAPH_REPORT.md)
 
@@ -400,7 +411,7 @@ python run_user_control.py --seeds 5 --out results  # chosen hours, free notes, 
 python run_states.py --seeds 5 --out results        # four vs eight states
 python run_progressive.py --seeds 5 --out results   # coarse to fine
 cd ../engine
-python -m pytest -q tests                           # 29 tests
+python -m pytest -q tests                           # 31 tests
 python -m soulcal demo --out examples/demo_out      # today vs the engine
 python -m soulcal archetypes --out examples/demo_out
 python -m soulcal support --out examples/demo_out   # when the bracelet pulses

@@ -385,3 +385,46 @@ def test_lenses_goals_and_weekly_overview():
     w = week_overview(week, perform, "science")
     assert w["scores"]["pleasant"] == 50 and w["scores"]["recovery"] == 1.0 and w["scores"]["push"] == 100
     assert w["held"] == [("d1", "tense", "exam", "pushing")] and "challenges" in w["first"]
+
+
+def test_cards_and_stars_as_people_read_them():
+    """Real tarot cards chosen by the reading; reversals only where the tradition fits; the sign beside the data."""
+    from datetime import date, datetime
+    from soulcal.traditions import CARDS, card_for, chart, data_element, mirror, week_spread
+    assert card_for("tense", "worried")["card"] == "Nine of Swords"
+    assert card_for("tense", "worried", "pushing")["card"] == "Seven of Wands"
+    assert card_for("energized", "excited", "holding back")["reversed"] is True
+    assert card_for("low", "sad", "holding back")["reversed"] is False      # no reversal where it would read as recovery
+    assert all(c[0] in ("Wands", "Cups", "Swords", "Pentacles", "Major") for c in CARDS.values())
+    sp = week_spread([{"state": "tense", "word": "worried"}, {"state": "calm", "word": "relaxed"},
+                      {"state": "tense", "word": "worried"}])
+    assert [c["position"] for c in sp] == ["Your week", "What weighed", "What helped you back"]
+    ch = chart(date(1999, 11, 5), datetime(1999, 11, 5, 14, 0))
+    assert ch["sun"] == "Scorpio" and ch["sun_element"] == "water" and "moon" in ch
+    assert "moon" not in chart(date(1999, 11, 5))                         # no time of birth, no moon sign
+    m = mirror(ch, data_element(0.3, 0.8, 0.5, 0.5))
+    assert m["options"] == ["the sky", "my data", "both", "neither"] and "Your own feelings" in m["text"]
+
+
+def test_lens_session_joins_engine_and_lens():
+    """The lens session reads, explains, asks in the lens, and teaches the engine with per-lens trust."""
+    from datetime import datetime, timedelta
+    from soulcal.lens_session import LensSession
+    from soulcal.presentation import Settings
+    from soulcal.schema import Profile, Reading
+    ses = LensSession(Profile("u1"), Settings(goal="understand", lens="cards", sharing="open"))
+    t0 = datetime(2026, 11, 2, 9)
+    views = []
+    for i in range(30):
+        r = Reading("u1", t0 + timedelta(hours=5 * i), voice={"calm": .3, "energized": .2, "tense": .3, "low": .2},
+                    heart_rate=70 + (i % 5), motion=0.3)
+        v = ses.read(r)
+        views.append(v)
+        if v.get("questions"):
+            ses.answer(v, {"valence": "shadow", "energy": "moving"})
+    assert any(v["text"] and "card" in v["text"].lower() for v in views)
+    assert any(v.get("why", "").startswith("This rests on") for v in views)
+    assert "cards" in ses.lens_trust()
+    v = next(v for v in views if v["text"])
+    ses.contest(v, "low")
+    assert ses.answer(views[-1] | {"index": views[-1]["index"]}, {"valence": "not sure", "energy": "moving"}) is None

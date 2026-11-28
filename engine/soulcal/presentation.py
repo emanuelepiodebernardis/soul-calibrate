@@ -7,7 +7,7 @@ The engine underneath does not change. What the person chooses changes three thi
   the understanding layer and the scaffolded questions are on, what the weekly overview puts first, and whether
   a high-energy tense moment before a challenge is offered as fuel (reappraisal) or met with calm;
 * **lens** (how readings and questions are presented): science (signals and numbers), feeling (words, body,
-  weather), cards (images to project onto) or zodiac (the language of the chart). The question underneath is the
+  weather), cards (the tarot as readers know it) or zodiac (elements, modalities, the moon sign); see traditions.py. The question underneath is the
   same, so the answer means the same and teaches the engine the same thing;
 * **sharing** (how much they give): readings only, a question every other day, one a day, or open (two a day
   and notes). Less sharing is a valid choice; the reading then learns more slowly, and the person is told so.
@@ -18,9 +18,11 @@ as what the week held, next to how the person came back from it.
 
 from __future__ import annotations
 
+from collections import Counter
 from dataclasses import dataclass, field
 
 from .engine import EngineConfig
+from .traditions import card_for, week_spread
 
 GOALS = {
     "understand": "Understand myself better",
@@ -85,30 +87,34 @@ STATE_LOOK = {
                 "tense": "Tense: high activation, unpleasant", "low": "Low: low activation, unpleasant"},
     "feeling": {"calm": "Settled, like a clear sky", "energized": "Bright and moving, like a windy sunny day",
                 "tense": "Something pulling tight, like a storm building", "low": "Heavy and slow, like a grey morning"},
-    "cards": {"calm": "The Open Hand", "energized": "The Rising Sun", "tense": "The Drawn Bow", "low": "The Still Water"},
-    "zodiac": {"calm": "Water at rest", "energized": "Air in motion", "tense": "Fire held in", "low": "Earth that weighs"},
+    "cards": {"calm": "Temperance", "energized": "The Sun", "tense": "Nine of Wands", "low": "Five of Cups"},
+    "zodiac": {"calm": "Earth, grounded", "energized": "Fire, burning bright", "tense": "Air, stirred up",
+               "low": "Water, running deep and low"},
 }
-CARD_MEANING = {
-    "The Open Hand": "nothing to hold on to right now",
-    "The Rising Sun": "energy looking for somewhere to go",
-    "The Drawn Bow": "tension that can be released as a shot, or held until it hurts",
-    "The Still Water": "a pause, sometimes rest, sometimes a weight",
-}
+# the element a feeling is said in, in the zodiac lens (the language of the elements: fire drive and anger,
+# air thoughts and worry, water feelings and sadness, earth body, weight and steadiness)
+WORD_ELEMENT = {"worried": ("air", "thoughts racing"), "frustrated": ("fire", "burning against something"),
+                "overwhelmed": ("earth", "carrying a lot of weight"), "restless": ("air", "gusty, can't settle"),
+                "sad": ("water", "running low"), "tired": ("earth", "heavy and slow"),
+                "lonely": ("water", "far from the shore"), "flat": ("earth", "still and dry"),
+                "content": ("water", "calm and full"), "relaxed": ("earth", "resting"), "settled": ("earth", "rooted"),
+                "excited": ("fire", "catching"), "motivated": ("fire", "a steady flame"), "playful": ("air", "a light breeze")}
+STATE_ELEMENT = {"calm": "earth", "energized": "fire", "tense": "air", "low": "water"}
 
 # the same three scaffolded questions, said four ways; every answer maps to the same choice underneath
 QUESTIONS = {
     "valence": {"science": ("Valence: pleasant or unpleasant?", ["pleasant", "unpleasant"]),
                 "feeling": ("Does it feel light or heavy?", ["light", "heavy"]),
-                "cards": ("Is your card bright or dark today?", ["bright", "dark"]),
+                "cards": ("Is there more light or shadow in your card today?", ["light", "shadow"]),
                 "zodiac": ("Is your sky clear or cloudy today?", ["clear", "cloudy"])},
     "energy": {"science": ("Activation: high or low?", ["high", "low"]),
                "feeling": ("A lot of energy in you, or little?", ["a lot", "little"]),
                "cards": ("Is the figure on it moving or still?", ["moving", "still"]),
-               "zodiac": ("Is your element rising or settling?", ["rising", "settling"])},
+               "zodiac": ("Is your element burning or resting?", ["burning", "resting"])},
     "direction": {"science": ("Effect: is the activation helping you or getting in the way?", ["helping", "in the way"]),
                   "feeling": ("Is it pushing you forward or holding you back?", ["pushing", "holding back"]),
-                  "cards": ("Is the bow drawn to shoot, or stuck?", ["to shoot", "stuck"]),
-                  "zodiac": ("Is this fire fuel or smoke?", ["fuel", "smoke"])},
+                  "cards": ("Is this card's energy flowing, or blocked?", ["flowing", "blocked"]),
+                  "zodiac": ("Is this energy fuel, or smoke?", ["fuel", "smoke"])},
 }
 CANON = {"valence": ["pleasant", "unpleasant"], "energy": ["a lot", "little"], "direction": ["pushing", "holding back"]}
 
@@ -126,7 +132,7 @@ def canonical(step: str, lens: str, answer: str) -> str | None:
 
 
 def present(state: str, proba: float, lens: str, *, body: list[tuple[str, float]] | None = None,
-            sign: str | None = None) -> str:
+            sign: str | None = None, word: str | None = None, direction: str | None = None) -> str:
     """The same reading said in the chosen lens. The body's signals are always the content."""
     look = STATE_LOOK[lens][state]
     sig = ""
@@ -138,9 +144,14 @@ def present(state: str, proba: float, lens: str, *, body: list[tuple[str, float]
     if lens == "feeling":
         return f"{look}." + (f" In the body: {sig}." if sig else "")
     if lens == "cards":
-        return f"Today's card: {look}, {CARD_MEANING[look]}." + (f" Your body agrees: {sig}." if sig else "")
+        c = card_for(state, word, direction)
+        name = c["card"] + (", reversed" if c["reversed"] else "")
+        return (f"Your card: {name} ({c['element']}): {c['meaning']}. {c['question']}" +
+                (f" Drawn from your signals, not by chance: {sig}." if sig else ""))
+    el, how = WORD_ELEMENT.get(word or "", (STATE_ELEMENT[state], STATE_LOOK["zodiac"][state].split(", ")[1]))
     lead = f"For a {sign}, " if sign else ""
-    return f"{lead}{look.lower()} today, as a mirror, not a forecast." + (f" What it rests on: {sig}." if sig else "")
+    return (f"{lead}your feelings today are {el}: {how}. A mirror, not a forecast." +
+            (f" What it rests on: {sig}." if sig else ""))
 
 
 def reappraisal(state: str, high_energy: bool, challenge: str | None, lens: str, plan: Plan) -> str | None:
@@ -154,15 +165,20 @@ def reappraisal(state: str, high_energy: bool, challenge: str | None, lens: str,
                    "signals carry excitement. Try saying 'I am excited'.",
         "feeling": f"Before {challenge}, your body is getting ready: more energy, faster heart. You do not have "
                    "to calm it down; you can use it.",
-        "cards": f"The Drawn Bow before {challenge}: the tension is the force of the shot. Aim it.",
-        "zodiac": f"Fire held in before {challenge}: let it be fuel, not smoke.",
+        "cards": f"Nine of Wands before {challenge}: the guard is up. The same energy, turned forward, is the "
+                 "Seven of Wands: courage under pressure. Stand your ground.",
+        "zodiac": f"Air stirred up before {challenge}: let it be wind in your sails, not a storm.",
     }
     return lines[lens]
 
 
 # --------------------------------------------------------------------------- the weekly overview: score and memory
-def week_overview(entries: list[dict], plan: Plan, lens: str = "feeling") -> dict:
+def week_overview(entries: list[dict], plan: Plan, lens: str = "feeling", direction_words: str | None = None) -> dict:
     """Entries: dicts with 'day', 'state', optional 'word' (a finer word), 'situation', 'direction' and 'confirmed'.
+
+    Emodiversity is the evenness of the feelings the week held (Shannon entropy of the words, 0 to 1): a mix of
+    feelings, unpleasant ones included, goes with better mental and physical health (Quoidbach et al. 2014), so a
+    week with sadness in it can score high. The direction, if any, is the person's own words, never the system's.
 
     Scores are shares, 0-100, with no good or bad: how much of the week was pleasant, how much had energy, how many
     different feelings the person named, how they came back after hard moments, how many challenges they met with
@@ -186,8 +202,13 @@ def week_overview(entries: list[dict], plan: Plan, lens: str = "feeling") -> dic
             i += 1
     challenges = [e for e in entries if e.get("situation") and e["state"] in ("tense", "energized")]
     pushed = [e for e in challenges if e.get("direction") == "pushing"]
+    import math
+    named = Counter(e.get("word") or e["state"] for e in entries)
+    tot = sum(named.values())
+    ent = -sum(c / tot * math.log(c / tot) for c in named.values()) if tot else 0.0
+    emodiv = round(ent / math.log(len(named)), 2) if len(named) > 1 else 0.0   # Quoidbach et al. 2014
     scores = {
-        "pleasant": round(100 * pleasant), "energy": round(100 * energy), "range": len(words),
+        "pleasant": round(100 * pleasant), "energy": round(100 * energy), "range": len(words), "emodiversity": emodiv,
         "recovery": round(sum(waits) / len(waits), 1) if waits else None,
         "challenges": len(challenges), "push": round(100 * len(pushed) / len(challenges)) if challenges else None,
     }
@@ -196,14 +217,14 @@ def week_overview(entries: list[dict], plan: Plan, lens: str = "feeling") -> dic
         "science": f"{scores['pleasant']}% pleasant, {scores['energy']}% high energy, {scores['range']} feelings named",
         "feeling": ("A mostly bright week" if pleasant >= 0.6 else "A week with weather" if pleasant >= 0.4
                     else "A heavy week") + (", with a lot of wind" if energy >= 0.5 else ", mostly still"),
-        "cards": "Your week in three cards: " + ", ".join(STATE_LOOK["cards"][s] for s in _top3(st)),
-        "zodiac": "Your week's elements: " + ", ".join(STATE_LOOK["zodiac"][s].split()[0] for s in _top3(st)),
+        "cards": "Your week in three cards: " + "; ".join(f"{c['position']}: {c['card']}" for c in week_spread(entries)),
+        "zodiac": "Your week's elements: " + ", ".join(
+            f"{el} {k}" for el, k in Counter(WORD_ELEMENT.get(e.get("word") or "", (STATE_ELEMENT[e["state"]],))[0]
+                                           for e in entries).most_common(3)) + " readings",
     }[lens]
     first = {k: scores[k] for k in plan.weekly_first if k in scores}
     return {"title": title, "first": first, "scores": scores, "held": held[:5],
-            "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back."}
+            "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back.",
+            "direction": (f"Where you said you want to go: {direction_words}." if direction_words else None)}
 
 
-def _top3(states: list[str]) -> list[str]:
-    from collections import Counter
-    return [s for s, _ in Counter(states).most_common(3)]

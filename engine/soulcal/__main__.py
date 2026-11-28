@@ -382,9 +382,50 @@ def lenses_demo(out: Path, seeds: int) -> None:
     sc_ = w["scores"]
     t += ["", f"Scores, with no good or bad: {sc_['pleasant']}% of readings pleasant, {sc_['energy']}% with high energy, "
           f"{sc_['range']} different feelings named, back to a pleasant state after {sc_['recovery']} readings on average, "
-          f"{sc_['challenges']} challenges, {sc_['push']}% of them met with energy that pushed.", "",
+          f"{sc_['challenges']} challenges, {sc_['push']}% of them met with energy that pushed, emodiversity "
+          f"{sc_['emodiversity']} (0 = one feeling all week, 1 = an even mix).", "",
           "What the week held: " + "; ".join(f"{d}: {s} at the {x}" + (f" ({dr})" if dr else "") for d, s, x, dr in w["held"]) + ".",
           "", f"_{w['note']}_", ""]
+    # the symbolic lenses as their audience already reads them (traditions.py)
+    from datetime import date as _date, datetime as _dt
+    from .traditions import CARDS, chart, data_element, mirror, population_elements, week_spread
+    t += ["## Cards and stars, as people already read them", "",
+          "The cards lens uses the Waite-Smith tarot (1909): the card is chosen by the reading and the finer word the "
+          "person confirmed, with its common modern reading and a reflective question. The week becomes a three-card "
+          "spread drawn from the data.", "",
+          "| Feeling confirmed | Card | Suit (element) | Common reading | Question |", "| --- | --- | --- | --- | --- |"]
+    from .traditions import WORD_CARD
+    for wd, cn in WORD_CARD.items():
+        suit, up, _rev, q = CARDS[cn]
+        t.append(f"| {wd} | {cn} | {suit} | {up} | {q} |")
+    t += ["", "The week above as a spread: " + "; ".join(f"**{c['position']}**: {c['card']} ({c['meaning']})"
+                                                       for c in week_spread(entries)) + ".", ""]
+    pe = population_elements(load_profiles())
+    ch = chart(_date(1999, 11, 5), _dt(1999, 11, 5, 14, 0))
+    mine = data_element(p["na_sd"], p["na_ar1"], p["pa_mean"], p["neg_diff"], pe["norms"])
+    mi = mirror(ch, mine)
+    t += ["The zodiac lens speaks in elements (fire, earth, air, water) and modalities (cardinal, fixed, mutable), "
+          "starting from the moon sign, the emotional one. Because people who know their sign describe themselves "
+          "more like it (self-attribution), the sign is always shown next to the person's **data element**, read "
+          "from how their own feelings move, and they are asked which feels more like them.", "",
+          f"Data elements across {pe['people']} real people: " +
+          ", ".join(f"{k} {v:.0%}" for k, v in pe["element"].items()) + "; modalities: " +
+          ", ".join(f"{k} {v:.0%}" for k, v in pe["modality"].items()) + ". The mirror tells people apart.", "",
+          f"Example (the person of the week above, a chart for 5 November 1999 at 14:00): {mi['text']} "
+          f"*{mi['question']}* ({' / '.join(mi['options'])})", ""]
+    from .understanding_sim import lens_pull_check
+    lp = lens_pull_check(seeds=seeds)
+    t += ["## When a lens pulls the answers", "",
+          "People who know their sign describe themselves more like it. If a share of answers is pulled to the state "
+          "the symbol suggests, does weighing answers by how far they can be trusted (per lens) protect the reading? "
+          f"{lp['people']} real profiles, conservative effects, one question a day.", "",
+          "| Answers pulled by the lens | " + " | ".join(f"{p:.0%}" for p in lp["pulls"]) + " |",
+          "| --- | " + " | ".join("---" for _ in lp["pulls"]) + " |"]
+    for arm, res in lp["arms"].items():
+        t.append(f"| Reading right, {arm} | " + " | ".join(f"{x['reading_right']:.3f}" for x in res) + " |")
+    for arm, res in lp["arms"].items():
+        t.append(f"| Answers right, {arm} | " + " | ".join(f"{x['answers_right']:.2f}" for x in res) + " |")
+    t.append("")
     sc = settings_check(seeds=seeds)
     t += [f"## How much you share, and what you want ({sc['people']} real profiles, {sc['round'].lower()})", "",
           "| Goal | Sharing | Questions a week | Reading right, weeks 7-8 (hard / others) | Answers right (hard) | Tense/low confusion at week 8 (hard / others) |",
@@ -397,7 +438,10 @@ def lenses_demo(out: Path, seeds: int) -> None:
                      f"{ans} | {h['confusion_end']:.2f} / {o['confusion_end']:.2f} |")
     t.append("")
     (out / "LENSES.md").write_text("\n".join(t) + "\n", encoding="utf-8")
-    (out / "lenses.json").write_text(_json.dumps({"weeks": weeks, "settings": sc}, indent=1, default=str), encoding="utf-8")
+    (out / "lenses.json").write_text(_json.dumps({"weeks": weeks, "settings": sc, "elements": pe,
+                                                  "spread": week_spread(entries), "mirror": mi,
+                                                  "lens_pull": lp},
+                                                 indent=1, default=str), encoding="utf-8")
     print(f"written {out / 'LENSES.md'}")
 
 

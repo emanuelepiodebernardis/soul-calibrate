@@ -181,7 +181,8 @@ ANSWER_ROUNDS = {
 }
 
 
-def _person_answers(rng, prof, level: int, eff, days=56, per_day=4, max_q: float = 1.0):
+def _person_answers(rng, prof, level: int, eff, days=56, per_day=4, max_q: float = 1.0, pull: float = 0.0,
+                    pull_state: int = 3):
     from .understanding import AnswerReliability
     n = days * per_day
     p_neg = 0.6 * (1 - prof["neg_diff"])
@@ -228,6 +229,8 @@ def _person_answers(rng, prof, level: int, eff, days=56, per_day=4, max_q: float
                     continue
                 high = not high
             a = (2 if high else 3) if neg else (1 if high else 0)
+        if pull and rng.random() < pull:                          # the lens pulls the answer to the symbol's state
+            a = pull_state
         answered += 1
         right += a == s
         confident = margin > 0.5
@@ -290,4 +293,27 @@ def settings_check(seeds: int = 3, profiles: list[dict] | None = None) -> dict:
             res[sname] = {key: {k: float(np.mean([r[k] for r in rows[g]])) for k in rows[g][0]}
                           for g, key in ((True, "hard"), (False, "others"))}
         out["goals"][gname] = res
+    return out
+
+
+PULLS = [0.0, 0.1, 0.2, 0.3]
+
+
+def lens_pull_check(seeds: int = 3, profiles: list[dict] | None = None) -> dict:
+    """A symbolic lens can pull answers towards the symbol (self-attribution). With a share of answers replaced by
+    the state the person's sign 'suggests', does weighing answers by reliability protect the reading?
+    Round 2 effects, one question a day, easy questions and body first in both arms."""
+    prof = profiles or load_profiles()
+    eff = ANSWER_ROUNDS["Round 2 (conservative)"]
+    out = {"people": len(prof), "pulls": PULLS, "arms": {}}
+    for arm, lvl in (("answers taken as they are", 2), ("answers weighed by reliability", 3)):
+        res = []
+        for pull in PULLS:
+            rows = []
+            for s in range(seeds):
+                rng = np.random.default_rng(4000 + s)
+                for p in prof:
+                    rows.append(_person_answers(rng, p, lvl, eff, pull=pull, pull_state=int(rng.integers(4))))
+            res.append({k: float(np.mean([r[k] for r in rows])) for k in ("reading_right", "answers_right")})
+        out["arms"][arm] = res
     return out

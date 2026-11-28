@@ -54,6 +54,10 @@ repository records the date of each part.
    person's goal calibrates what is switched on and sharing alone sets the questions; the direction question and
    reappraisal of high-energy tension before a challenge; a weekly overview as score and memory, not judgement.
    → `docs/31`, `engine/soulcal/presentation.py`
+20. **Cards and stars as people read them, joined to the engine:** the Waite-Smith tarot and astrology's elements
+   and moon sign used as their audience knows them, with the card chosen by the reading and the sign always beside
+   the person's data element; one loop where every reading says what it rests on, answers are weighed per lens,
+   and the person, not the system, sets the direction. → `docs/31`, `traditions.py`, `lens_session.py`
 
 ## Credits
 

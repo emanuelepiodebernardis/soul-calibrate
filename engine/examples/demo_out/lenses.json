@@ -10,6 +10,7 @@
     "pleasant": 64,
     "energy": 36,
     "range": 8,
+    "emodiversity": 0.9,
     "recovery": 2.0,
     "challenges": 2,
     "push": 100
@@ -46,7 +47,8 @@
      null
     ]
    ],
-   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back."
+   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back.",
+   "direction": null
   },
   "feeling": {
    "title": "A mostly bright week, mostly still",
@@ -58,6 +60,7 @@
     "pleasant": 64,
     "energy": 36,
     "range": 8,
+    "emodiversity": 0.9,
     "recovery": 2.0,
     "challenges": 2,
     "push": 100
@@ -94,10 +97,11 @@
      null
     ]
    ],
-   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back."
+   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back.",
+   "direction": null
   },
   "cards": {
-   "title": "Your week in three cards: The Open Hand, The Still Water, The Rising Sun",
+   "title": "Your week in three cards: Your week: Temperance; What weighed: Four of Swords; What helped you back: Temperance",
    "first": {
     "pleasant": 64,
     "energy": 36
@@ -106,6 +110,7 @@
     "pleasant": 64,
     "energy": 36,
     "range": 8,
+    "emodiversity": 0.9,
     "recovery": 2.0,
     "challenges": 2,
     "push": 100
@@ -142,10 +147,11 @@
      null
     ]
    ],
-   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back."
+   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back.",
+   "direction": null
   },
   "zodiac": {
-   "title": "Your week's elements: Water, Earth, Air",
+   "title": "Your week's elements: earth 17, air 4, fire 4 readings",
    "first": {
     "pleasant": 64,
     "energy": 36
@@ -154,6 +160,7 @@
     "pleasant": 64,
     "energy": 36,
     "range": 8,
+    "emodiversity": 0.9,
     "recovery": 2.0,
     "challenges": 2,
     "push": 100
@@ -190,7 +197,8 @@
      null
     ]
    ],
-   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back."
+   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back.",
+   "direction": null
   }
  },
  "settings": {
@@ -329,6 +337,133 @@
      }
     }
    }
+  }
+ },
+ "elements": {
+  "people": 462,
+  "norms": {
+   "variability": [
+    0.12987562454546178,
+    0.05558381247398192
+   ],
+   "inertia": [
+    0.35234186818589747,
+    0.20821594904720145
+   ],
+   "energy": [
+    0.45904617971215605,
+    0.1921198052686611
+   ],
+   "granularity": [
+    0.6111357856039119,
+    0.17155005072842072
+   ]
+  },
+  "element": {
+   "water": 0.331,
+   "air": 0.242,
+   "earth": 0.219,
+   "fire": 0.208
+  },
+  "modality": {
+   "mutable": 0.342,
+   "cardinal": 0.335,
+   "fixed": 0.323
+  },
+  "combined": {
+   "water fixed": 0.152,
+   "water cardinal": 0.11,
+   "air mutable": 0.106,
+   "air cardinal": 0.091,
+   "earth mutable": 0.091
+  }
+ },
+ "spread": [
+  {
+   "position": "Your week",
+   "card": "Temperance",
+   "suit": "Major",
+   "element": "spirit",
+   "reversed": false,
+   "meaning": "balance, the right measure",
+   "question": "What is in the right measure today?"
+  },
+  {
+   "position": "What weighed",
+   "card": "Four of Swords",
+   "suit": "Swords",
+   "element": "air",
+   "reversed": false,
+   "meaning": "rest and recovery after strain",
+   "question": "What would real rest look like today?"
+  },
+  {
+   "position": "What helped you back",
+   "card": "Temperance",
+   "suit": "Major",
+   "element": "spirit",
+   "reversed": false,
+   "meaning": "balance, the right measure",
+   "question": "What is in the right measure today?",
+   "situation": "exam"
+  }
+ ],
+ "mirror": {
+  "text": "Your moon is in Libra, an air sign: thinks and talks feelings through, names them, needs space. Your own feelings these weeks read as fire, cardinal: feelings come hot and fast, a lot of drive, quick to let go; starts things, reacts first.",
+  "question": "Your sky and your data say different things. Which one feels more like you lately?",
+  "options": [
+   "the sky",
+   "my data",
+   "both",
+   "neither"
+  ],
+  "agree": false
+ },
+ "lens_pull": {
+  "people": 462,
+  "pulls": [
+   0.0,
+   0.1,
+   0.2,
+   0.3
+  ],
+  "arms": {
+   "answers taken as they are": [
+    {
+     "reading_right": 0.673327664399093,
+     "answers_right": 0.8671620455093993
+    },
+    {
+     "reading_right": 0.666189960832818,
+     "answers_right": 0.8074078350220957
+    },
+    {
+     "reading_right": 0.657660791589363,
+     "answers_right": 0.7441776045166467
+    },
+    {
+     "reading_right": 0.6445578231292517,
+     "answers_right": 0.6876153011756788
+    }
+   ],
+   "answers weighed by reliability": [
+    {
+     "reading_right": 0.6866238919810349,
+     "answers_right": 0.8677256052361535
+    },
+    {
+     "reading_right": 0.6887883941455369,
+     "answers_right": 0.8113321247664587
+    },
+    {
+     "reading_right": 0.6638321995464852,
+     "answers_right": 0.7439223416463938
+    },
+    {
+     "reading_right": 0.6513991960420532,
+     "answers_right": 0.6806946939873779
+    }
+   ]
   }
  }
 }

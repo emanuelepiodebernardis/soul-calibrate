@@ -48,6 +48,16 @@ THEMES = {
     "Coarse to fine results": "eval", "Fusion head and channel trust": "code",
     "Consent, factory calibration, archetype signature": "why", "Archetype checks": "eval",
     "Engine package and state": "code", "Engine demo and tests": "eval",
+    "Symbolic lenses and the reflection guardrails": "loop", "Tarot cards per feeling": "loop",
+    "Cold start and reading audit": "eval", "Question budget and when to ask": "loop", "Enrollment and daily anchor": "loop",
+    "Answer loop and personal head": "loop", "Open speech models": "why", "Lens session code": "code",
+    "Authorship and contributions": "eval", "Speech front end checks": "eval", "What precise means, eight states": "eval",
+    "One reading: signature in the engine": "eval", "Traditions code: cards, elements, mirror": "code",
+    "Signature code and modes": "code", "Drift and life change": "loop", "Real-voice check E31": "eval",
+    "Question budget results": "eval", "Autonomy, sharing and user controls": "loop", "E31 protocol tests": "code",
+    "Four or eight states (code)": "code", "Engine command line": "code", "Pattern graph export": "code",
+    "Selection bias": "eval", "Model-agnostic input": "loop", "Engine demo commands": "code",
+    "Lenses code (presentation)": "code",
     "Engine overview and commands": "code", "Signature checks (code)": "code", "Engine baseline and conformal code": "code",
 }
 COLORS = {"why": "#2f7d8c", "loop": "#c4622d", "eval": "#6b5ca5", "code": "#8a8478"}
