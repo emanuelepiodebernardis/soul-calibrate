@@ -10,7 +10,10 @@ which rhythm calms them.
 * anything else       -> nothing. Never for "energized": the body looks the same in excitement and anxiety.
 * body-only moment (no voice, words or face), body aroused, tension possible -> invite a 5-second voice note,
   at most once a day: the body triggers, the voice decides (docs/27)
-* the user can always start a calm minute themselves (on demand)
+* the user can always start a calm minute themselves: `calm_now()`, the "Calm now" button on every screen. It is
+  never held out, needs no reading and ignores the daily cap and the cooldown; its outcomes are kept apart from the
+  automatic ones (people press it at worse moments, so mixing would bias the measured effect). Pressing it often,
+  or on several days running, suggests the bridge to people.
 
 Gates: the bracelet is worn, no strong movement (exercise raises heart rate without stress), a daily cap and a
 cooldown, and the hours the user chose.
@@ -108,6 +111,8 @@ class SupportPolicy:
         self._open: dict[int, dict] = {}
         self.invites_by_day: dict[str, int] = {}
         self._n = 0
+        self.on_demand = {p: _Arm() for p in PATTERNS}   # outcomes of calm minutes the person started
+        self.on_demand_days: dict[str, int] = {}
 
     def _gates(self, r: Reading) -> str | None:
         if r.heart_rate is None:
@@ -176,6 +181,36 @@ class SupportPolicy:
                        voice_text="Take a moment. Breathe slowly with me." if self.cfg.voice else None,
                        reason="sure the person is tense, against their own baseline", support_id=sid)
 
+    def calm_now(self, when, heart_rate: float | None = None, pattern: str | None = None,
+                 minutes: float | None = None) -> Support:
+        """The person pressed "Calm now". Start at once: no reading, no gate, never held out.
+        Pattern: the one they picked, else the one that calmed them best when they asked before, else the one the
+        automatic pulses found best, else breathing. A bridge to people is suggested when they press it 3 times
+        in a day, or on 3 of the last 7 days."""
+        day = when.date().isoformat()
+        self.on_demand_days[day] = self.on_demand_days.get(day, 0) + 1
+        if pattern is None:
+            tried = {p: a for p, a in self.on_demand.items() if a.n}
+            auto = {p: a for p, a in self.arms.items() if a.n}
+            pool = tried or auto
+            pattern = max(pool, key=lambda p: pool[p].mean) if pool else "breathing"
+        if pattern == "slow_heartbeat":
+            rate = min(self.cfg.heartbeat_ratio, self.cfg.heartbeat_max_ratio) * (heart_rate or 65.0)
+        else:
+            pattern, rate = "breathing", self._breathing_rate()
+        sid = self._n
+        self._n += 1
+        self._open[sid] = {"pattern": pattern, "rate": rate, "on_demand": True}
+        from datetime import timedelta
+        recent = sum(1 for k in range(7) if self.on_demand_days.get((when.date() - timedelta(days=k)).isoformat()))
+        bridge = self.on_demand_days[day] >= 3 or recent >= 3
+        text = ("Breathe with your wrist: in as it grows, out as it fades." if pattern == "breathing"
+                else "Feel the slow beat on your wrist. Let your breath follow it.")
+        return Support(PULSE, pattern=pattern, rate_per_minute=round(rate, 1), minutes=minutes or self.cfg.minutes,
+                       screen_text=text, voice_text="Breathe slowly with me." if self.cfg.voice else None,
+                       reason="the person asked" + ("; suggest talking to someone" if bridge else ""),
+                       support_id=sid)
+
     def record_outcome(self, support_id: int, hrv_before: float, hrv_after: float,
                        hr_before: float | None = None, hr_after: float | None = None,
                        felt_better: bool | None = None) -> None:
@@ -189,6 +224,9 @@ class SupportPolicy:
             rec += (hr_before - hr_after) / 10.0
         if felt_better is not None:
             rec += 0.5 if felt_better else -0.5
+        if item.get("on_demand"):
+            self.on_demand[item["pattern"]].add(rec)            # kept apart from automatic pulses
+            return
         (self.held if item["pattern"] is None else self.arms[item["pattern"]]).add(rec)
         if item["pattern"] == "breathing" and item.get("rate") in self.rate_arms:
             self.rate_arms[item["rate"]].add(rec)

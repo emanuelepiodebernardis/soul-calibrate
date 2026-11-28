@@ -58,6 +58,9 @@ repository records the date of each part.
    and moon sign used as their audience knows them, with the card chosen by the reading and the sign always beside
    the person's data element; one loop where every reading says what it rests on, answers are weighed per lens,
    and the person, not the system, sets the direction. → `docs/31`, `traditions.py`, `lens_session.py`
+21. **The app and Calm now:** nine screens joining reading, lens, questions, calm, challenges, the week and the bridge
+   to people; a Calm now button on every screen that starts the learned rhythm at once, never held out, with its
+   outcomes kept apart from automatic pulses. → `docs/32`, `support.calm_now`
 
 ## Credits
 

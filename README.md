@@ -269,6 +269,14 @@ myself", tense/low confusion falls from 0.37 to 0.27 as the person shares more. 
 
 ![Sharing and goal](sim/results/fig13_sharing.png)
 
+### The app, and Calm now
+
+Nine screens: today's reading in the chosen lens with what it rests on and "not me", a question in the lens, the
+week as three cards, setup (goal, own words for the direction, lens, sharing, hours, the person to call), when the
+app reaches you, before a challenge, and when hard days last. A **Calm now** button sits on every screen: one tap
+starts a breathing pacer at the person's learned rhythm, or a slow heartbeat on the wrist below their heart rate,
+with no reading, no cap and no hold-out. Pressing it often suggests calling someone. → [docs/32-the-app.md](docs/32-the-app.md)
+
 ### Tuning the pulse to each person
 
 Products that calm with vibration are triggered on demand (doppel, TouchPoints, Apollo) or automatically against a
@@ -394,6 +402,7 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | | | [29 Voice signatures](docs/29-voice-signatures.md) |
 | | | [30 Understanding layer](docs/30-understanding-layer.md) |
 | | | [31 Lenses, goals and sharing](docs/31-lenses-goals-and-sharing.md) |
+| | | [32 The app](docs/32-the-app.md) |
 
 Start with `docs/00-problem.md`, then follow the links, or start from the map.
 
@@ -411,7 +420,7 @@ python run_user_control.py --seeds 5 --out results  # chosen hours, free notes, 
 python run_states.py --seeds 5 --out results        # four vs eight states
 python run_progressive.py --seeds 5 --out results   # coarse to fine
 cd ../engine
-python -m pytest -q tests                           # 31 tests
+python -m pytest -q tests                           # 32 tests
 python -m soulcal demo --out examples/demo_out      # today vs the engine
 python -m soulcal archetypes --out examples/demo_out
 python -m soulcal support --out examples/demo_out   # when the bracelet pulses

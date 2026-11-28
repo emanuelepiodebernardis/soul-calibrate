@@ -428,3 +428,21 @@ def test_lens_session_joins_engine_and_lens():
     v = next(v for v in views if v["text"])
     ses.contest(v, "low")
     assert ses.answer(views[-1] | {"index": views[-1]["index"]}, {"valence": "not sure", "energy": "moving"}) is None
+
+
+def test_calm_now_button():
+    """Calm now starts at once, is never held out, learns what calms on demand apart from automatic pulses,
+    and suggests people when pressed often."""
+    from datetime import datetime, timedelta
+    from soulcal.support import PULSE, SupportConfig, SupportPolicy
+    pol = SupportPolicy(SupportConfig(hold_out=1.0, max_per_day=0), seed=1)
+    t0 = datetime(2026, 11, 28, 18, 40)
+    s1 = pol.calm_now(t0, heart_rate=100)
+    assert s1.action == PULSE and not s1.held_out and s1.pattern == "breathing"
+    pol.record_outcome(s1.support_id, 30, 31)
+    s2 = pol.calm_now(t0, heart_rate=100, pattern="slow_heartbeat")
+    assert s2.rate_per_minute == 80.0
+    pol.record_outcome(s2.support_id, 30, 40, 100, 85)
+    assert pol.arms["slow_heartbeat"].n == 0 and pol.on_demand["slow_heartbeat"].n == 1
+    s3 = pol.calm_now(t0 + timedelta(minutes=5), heart_rate=100)
+    assert s3.pattern == "slow_heartbeat" and "suggest talking to someone" in s3.reason

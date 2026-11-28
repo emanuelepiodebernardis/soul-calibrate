@@ -85,3 +85,5 @@ to every policy; 5 seeds, 20 people each, 6 weeks.
 - E32: on the cohort, micro-randomised pulses at moments the engine is sure are tense: HRV and heart-rate
   recovery and "did it help?" with vs without a pulse, slow heartbeat vs breathing pacer, and pulses turned off
   over 8 weeks, compared with pulses triggered by the body alone.
+
+On demand, the person starts a calm minute themselves from the **Calm now** button on every screen (`SupportPolicy.calm_now`): no gate, never held out, outcomes kept apart from automatic pulses. The screens: [[32-the-app]].
