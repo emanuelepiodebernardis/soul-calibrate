@@ -82,7 +82,41 @@ baseline. The chosen lens only says it. Below, the lens is Cards.
 - **Danger.** The emergency number, if they are in danger.
 - **Not now.** It is there, without guilt.
 
-## 3. The rules the screens follow
+## 3. Look and language: designed for a tired, worried mind
+
+People open these apps when they are stressed, anxious or exhausted, and most stop within a month: the median
+30-day retention of mental-health apps is about 3%. So the screens are built for the worst moment, not the best:
+
+- **Low arousal.** Mist, sage and teal, low saturation, with soft apricot reserved for Calm. Pure black and white
+  is avoided: users of a black-and-white astrology app found it depressing and hard on the eyes. Rounded shapes,
+  nothing blinks, and the only motion is the breathing circle, which stops if the phone asks for reduced motion.
+- **One thing per screen.** Onboarding asks one question per screen (progressive disclosure), because asking
+  everything at once overwhelms people who want to start quickly.
+- **Choice and safety.** These are trauma-informed principles: every screen has a way out ("Not now", "Not quite",
+  "I'm not sure, and that's fine"), says what it rests on, and never grades.
+- **Words.** Short sentences in the second person. Invitations, not orders: never "you should". No clinical labels.
+
+## 4. Choosing a lens, and what each one sounds like
+
+On the first open the person goes through five screens:
+
+1. Welcome.
+2. What would help: a goal, plus their own words.
+3. How should we talk to you? Four tiles: Science, Feeling, Cards, Stars.
+4. Hear it before choosing.
+5. How often may we ask.
+
+On step 4 they hear the same tense evening in their lens, with the other three under it, and keep it or go back.
+They can switch at any time from You; nothing is lost.
+
+| Lens | Today, at a tense moment | The question | Before a challenge |
+| --- | --- | --- | --- |
+| Science | "Tense, 72% sure. Heart 96, your usual 74; speech rate +14%." | Activation: high or low? | "Heart and energy are up: your body mobilising." |
+| Feeling | "Something pulling tight, like clouds gathering. Where do you feel it most?" | Does it feel light, or heavy? | "Your body is getting ready. You can use it." |
+| Cards | "Nine of Wands: guard up, holding the line after a long effort. What are you protecting right now?" | More light or shadow in your card? | "Turned forward it is the Seven of Wands: stand your ground." |
+| Stars | "Moon in Libra. Air, stirred up: thoughts moving fast. Who would you tell?" | Is your element burning or resting? | "Let it be wind in your sails, not a storm." |
+
+## 5. The rules the screens follow
 
 - **The lens frames, the data speaks.** Every card, element or sentence carries the person's own signals.
 - **The person decides.** What they feel ("not me" wins), which way to go, how much to share and when to be asked.

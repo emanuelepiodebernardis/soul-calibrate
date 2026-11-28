@@ -148,3 +148,9 @@ Compiled by Emanuele De Bernardis, November 2026. Grouped by the module that use
 - Kramer, I., Simons, C. J. P., Hartmann, J. A. et al. (2014). A therapeutic application of the experience sampling method in the treatment of depression: a randomized controlled trial. World Psychiatry 13(1).
 - Peters, D., Calvo, R. A. & Ryan, R. M. (2018). Designing for motivation, engagement and wellbeing in digital experience. Frontiers in Psychology 9.
 - Pendse, S. R. et al. (2025). The agony of opacity: foundations for reflective interpretability in AI-mediated mental health support. arXiv 2512.16206.
+
+## The app (docs/32)
+
+- Homan, K. (2026). Designing for distressed users: why mental health apps shouldn't follow every UI fashion. Smashing Magazine.
+- SAMHSA trauma-informed principles (safety; trustworthiness and transparency; peer support; collaboration; empowerment, voice and choice; cultural issues), as applied to mental-health conversational agents in Kollig et al. (2026), JMIR Mental Health 13:e77876.
+- Design critiques of Co-Star and Finch (Pratt Institute IXD, 2023-2025): minimalist journal feel; stark black and white found depressing; progressive disclosure in onboarding.
