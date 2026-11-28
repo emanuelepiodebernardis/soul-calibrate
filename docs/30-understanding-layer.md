@@ -157,3 +157,5 @@ except for medical or safety reasons; elsewhere it is high-risk ([[09-privacy-an
 ## Check
 
 `python -m pytest engine/tests -q` includes the need gate, the prompts, the scaffolded questions, answer reliability and the simulations on the open data.
+
+How the layer is presented (four lenses), what the person's goal switches on and how much they share: [[31-lenses-goals-and-sharing]].

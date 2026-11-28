@@ -9,6 +9,7 @@
     python -m soulcal haptics --out demo_out         how the pulse is tuned to each person (synthetic)
     python -m soulcal anchors --out demo_out         personal voice-and-body signatures from a fixed sentence (synthetic)
     python -m soulcal understanding --out demo_out   the understanding layer, people drawn from open ESM data
+    python -m soulcal lenses --out demo_out          one reading in four lenses; goals, sharing and the weekly overview
                           [--birth-date 1990-05-17]  only for the optional reflection layer
 """
 
@@ -315,6 +316,91 @@ def anchors_demo(out: Path, seeds: int) -> None:
     print("\n".join(t))
 
 
+def lenses_demo(out: Path, seeds: int) -> None:
+    """One reading in four lenses, the goals' configuration, a real person's week, and how sharing changes things."""
+    import json as _json
+    from .presentation import (GOALS, LENS_NAMES, SHARING, Settings, configure, present, question, reappraisal,
+                               week_overview)
+    from .understanding import FINER
+    from .understanding_sim import _ar, load_profiles, settings_check
+    out.mkdir(parents=True, exist_ok=True)
+    t = ["# One reading, four lenses (docs/31)", "",
+         "The engine reads the same state from the same signals. The person chooses how it is said (lens), what they "
+         "want (goal) and how much they share. Every answer, in any lens, maps to the same choice underneath.", "",
+         "## The same reading", "", "Reading: tense, confidence 72%, heart rate 12 bpm above the person's usual.", ""]
+    body = [("heart rate", 12.0)]
+    _, plan_perf = configure(Settings(goal="perform"))
+    t += ["| Lens | The reading | Pleasant? | Energy? | Pushing or holding back? | Before an exam (goal: challenges) |",
+          "| --- | --- | --- | --- | --- | --- |"]
+    for lens, name in LENS_NAMES.items():
+        q = [question(k, lens) for k in ("valence", "energy", "direction")]
+        t.append(f"| {name} | {present('tense', 0.72, lens, body=body, sign='Scorpio')} | " +
+                 " | ".join(f"{x['text']} ({' / '.join(x['options'])})" for x in q) +
+                 f" | {reappraisal('tense', True, 'the exam', lens, plan_perf)} |")
+    t += ["", "## What the goal switches on", "",
+          "| Goal | Questions a day (sharing: daily) | Easy questions first | Understanding layer | 'Pushing or holding back?' | Tension before a challenge as fuel | The week shows first |",
+          "| --- | --- | --- | --- | --- | --- | --- |"]
+    yn = lambda b: "yes" if b else "no"
+    for g, gname in GOALS.items():
+        cfg, pl = configure(Settings(goal=g, sharing="daily"))
+        t.append(f"| {gname} | {cfg.max_questions_per_day:g} | {yn(pl.scaffold)} | {pl.layer} | {yn(pl.direction)} | "
+                 f"{yn(pl.reappraise)} | {', '.join(pl.weekly_first)} |")
+    t += ["", "Questions a day by sharing level, whatever the goal: " + ", ".join(f"{k} {v[0]:g}" for k, v in SHARING.items()) +
+          ". The bridge to people when hard days last is always on.", ""]
+    # a week of a real person (75th percentile of negative affect in the open data), four readings a day;
+    # before the exam and the presentation negative affect and energy rise (challenges)
+    prof = sorted(load_profiles(), key=lambda p: p["na_mean"])
+    p = prof[int(len(prof) * 0.75)]
+    rng = np.random.default_rng(7)
+    na = _ar(rng, 28, p["na_mean"], p["na_sd"], p["na_ar1"])
+    pa = _ar(rng, 28, p["pa_mean"], 0.15, 0.3)
+    sit = {2: "exam", 9: "training", 14: "call with a friend", 18: "presentation", 23: "family dinner"}
+    entries = []
+    challenge = {2, 18}
+    for i in range(28):
+        x = na[i] + (0.25 if i in challenge else 0.0)
+        if i in challenge:
+            s = "tense" if x > 0.25 else "energized"
+        else:
+            s = ("tense" if rng.random() < 0.55 else "low") if x > 0.25 else ("energized" if pa[i] > 0.55 else "calm")
+        e = {"day": f"day {i // 4 + 1}", "state": s, "word": str(rng.choice(FINER[s])), "confirmed": rng.random() < 0.6}
+        if i in sit:
+            e["situation"] = sit[i]
+            if s in ("tense", "energized"):
+                e["direction"] = "pushing" if rng.random() < 0.5 else "holding back"
+        entries.append(e)
+    weeks = {}
+    t += ["## A week, four ways", "",
+          f"Four readings a day for seven days, from one real person in the open data (at the 75th percentile of negative affect), "
+          "with five situations. Goal: keep an eye on how I am.", ""]
+    _, pl_track = configure(Settings(goal="track"))
+    for lens, name in LENS_NAMES.items():
+        w = week_overview(entries, pl_track, lens)
+        weeks[lens] = w
+        t.append(f"- **{name}:** {w['title']}")
+    w = weeks["feeling"]
+    sc_ = w["scores"]
+    t += ["", f"Scores, with no good or bad: {sc_['pleasant']}% of readings pleasant, {sc_['energy']}% with high energy, "
+          f"{sc_['range']} different feelings named, back to a pleasant state after {sc_['recovery']} readings on average, "
+          f"{sc_['challenges']} challenges, {sc_['push']}% of them met with energy that pushed.", "",
+          "What the week held: " + "; ".join(f"{d}: {s} at the {x}" + (f" ({dr})" if dr else "") for d, s, x, dr in w["held"]) + ".",
+          "", f"_{w['note']}_", ""]
+    sc = settings_check(seeds=seeds)
+    t += [f"## How much you share, and what you want ({sc['people']} real profiles, {sc['round'].lower()})", "",
+          "| Goal | Sharing | Questions a week | Reading right, weeks 7-8 (hard / others) | Answers right (hard) | Tense/low confusion at week 8 (hard / others) |",
+          "| --- | --- | --- | --- | --- | --- |"]
+    for g, res in sc["goals"].items():
+        for sname, v in res.items():
+            h, o = v["hard"], v["others"]
+            ans = f"{h['answers_right']:.2f}" if h["questions_per_week"] > 0 else "-"
+            t.append(f"| {g} | {sname} | {h['questions_per_week']:.1f} | {h['reading_right']:.2f} / {o['reading_right']:.2f} | "
+                     f"{ans} | {h['confusion_end']:.2f} / {o['confusion_end']:.2f} |")
+    t.append("")
+    (out / "LENSES.md").write_text("\n".join(t) + "\n", encoding="utf-8")
+    (out / "lenses.json").write_text(_json.dumps({"weeks": weeks, "settings": sc}, indent=1, default=str), encoding="utf-8")
+    print(f"written {out / 'LENSES.md'}")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(prog="soulcal")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -347,9 +433,14 @@ def main() -> None:
     un = sub.add_parser("understanding")
     un.add_argument("--out", default="demo_out")
     un.add_argument("--seeds", type=int, default=3)
+    le = sub.add_parser("lenses")
+    le.add_argument("--out", default="demo_out")
+    le.add_argument("--seeds", type=int, default=3)
     a = ap.parse_args()
     if a.cmd == "demo":
         demo(Path(a.out), a.people, a.weeks)
+    elif a.cmd == "lenses":
+        lenses_demo(Path(a.out), a.seeds)
     elif a.cmd == "understanding":
         understanding_demo(Path(a.out), a.seeds)
     elif a.cmd == "anchors":

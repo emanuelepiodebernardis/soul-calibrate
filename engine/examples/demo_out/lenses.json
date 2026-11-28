@@ -1,0 +1,334 @@
+{
+ "weeks": {
+  "science": {
+   "title": "64% pleasant, 36% high energy, 8 feelings named",
+   "first": {
+    "pleasant": 64,
+    "energy": 36
+   },
+   "scores": {
+    "pleasant": 64,
+    "energy": 36,
+    "range": 8,
+    "recovery": 2.0,
+    "challenges": 2,
+    "push": 100
+   },
+   "held": [
+    [
+     "day 1",
+     "tense",
+     "exam",
+     "pushing"
+    ],
+    [
+     "day 3",
+     "calm",
+     "training",
+     null
+    ],
+    [
+     "day 4",
+     "calm",
+     "call with a friend",
+     null
+    ],
+    [
+     "day 5",
+     "energized",
+     "presentation",
+     "pushing"
+    ],
+    [
+     "day 6",
+     "calm",
+     "family dinner",
+     null
+    ]
+   ],
+   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back."
+  },
+  "feeling": {
+   "title": "A mostly bright week, mostly still",
+   "first": {
+    "pleasant": 64,
+    "energy": 36
+   },
+   "scores": {
+    "pleasant": 64,
+    "energy": 36,
+    "range": 8,
+    "recovery": 2.0,
+    "challenges": 2,
+    "push": 100
+   },
+   "held": [
+    [
+     "day 1",
+     "tense",
+     "exam",
+     "pushing"
+    ],
+    [
+     "day 3",
+     "calm",
+     "training",
+     null
+    ],
+    [
+     "day 4",
+     "calm",
+     "call with a friend",
+     null
+    ],
+    [
+     "day 5",
+     "energized",
+     "presentation",
+     "pushing"
+    ],
+    [
+     "day 6",
+     "calm",
+     "family dinner",
+     null
+    ]
+   ],
+   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back."
+  },
+  "cards": {
+   "title": "Your week in three cards: The Open Hand, The Still Water, The Rising Sun",
+   "first": {
+    "pleasant": 64,
+    "energy": 36
+   },
+   "scores": {
+    "pleasant": 64,
+    "energy": 36,
+    "range": 8,
+    "recovery": 2.0,
+    "challenges": 2,
+    "push": 100
+   },
+   "held": [
+    [
+     "day 1",
+     "tense",
+     "exam",
+     "pushing"
+    ],
+    [
+     "day 3",
+     "calm",
+     "training",
+     null
+    ],
+    [
+     "day 4",
+     "calm",
+     "call with a friend",
+     null
+    ],
+    [
+     "day 5",
+     "energized",
+     "presentation",
+     "pushing"
+    ],
+    [
+     "day 6",
+     "calm",
+     "family dinner",
+     null
+    ]
+   ],
+   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back."
+  },
+  "zodiac": {
+   "title": "Your week's elements: Water, Earth, Air",
+   "first": {
+    "pleasant": 64,
+    "energy": 36
+   },
+   "scores": {
+    "pleasant": 64,
+    "energy": 36,
+    "range": 8,
+    "recovery": 2.0,
+    "challenges": 2,
+    "push": 100
+   },
+   "held": [
+    [
+     "day 1",
+     "tense",
+     "exam",
+     "pushing"
+    ],
+    [
+     "day 3",
+     "calm",
+     "training",
+     null
+    ],
+    [
+     "day 4",
+     "calm",
+     "call with a friend",
+     null
+    ],
+    [
+     "day 5",
+     "energized",
+     "presentation",
+     "pushing"
+    ],
+    [
+     "day 6",
+     "calm",
+     "family dinner",
+     null
+    ]
+   ],
+   "note": "No week is good or bad here: hard moments are part of what it held, next to how you came back."
+  }
+ },
+ "settings": {
+  "people": 462,
+  "round": "Round 2 (conservative)",
+  "goals": {
+   "Keep an eye on how I am": {
+    "Readings only": {
+     "hard": {
+      "answers_right": 0.0,
+      "not_sure": 0.0,
+      "reading_right": 0.5830254515599343,
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 0.0
+     },
+     "others": {
+      "answers_right": 0.0,
+      "not_sure": 0.0,
+      "reading_right": 0.5740606936416185,
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 0.0
+     }
+    },
+    "A question every other day": {
+     "hard": {
+      "answers_right": 0.8440647146254588,
+      "not_sure": 0.07365861923664678,
+      "reading_right": 0.6676929392446634,
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 3.1016522988505746
+     },
+     "others": {
+      "answers_right": 0.8784013992332957,
+      "not_sure": 0.04335728589512094,
+      "reading_right": 0.6806186347371319,
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 3.011801541425819
+     }
+    },
+    "One a day": {
+     "hard": {
+      "answers_right": 0.8446547840962799,
+      "not_sure": 0.06852296839316466,
+      "reading_right": 0.6799055829228242,
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 6.279813218390805
+     },
+     "others": {
+      "answers_right": 0.8758649385093313,
+      "not_sure": 0.045269401461787435,
+      "reading_right": 0.6881365262868153,
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 6.015414258188825
+     }
+    },
+    "Open (two a day)": {
+     "hard": {
+      "answers_right": 0.8435605732605289,
+      "not_sure": 0.076816900653518,
+      "reading_right": 0.7128489326765188,
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 10.372844827586206
+     },
+     "others": {
+      "answers_right": 0.8770632954709705,
+      "not_sure": 0.04616610014467437,
+      "reading_right": 0.690527800715662,
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 9.882707129094412
+     }
+    }
+   },
+   "Understand myself better": {
+    "Readings only": {
+     "hard": {
+      "answers_right": 0.0,
+      "not_sure": 0.0,
+      "reading_right": 0.5830254515599343,
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 0.0
+     },
+     "others": {
+      "answers_right": 0.0,
+      "not_sure": 0.0,
+      "reading_right": 0.5740606936416185,
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 0.0
+     }
+    },
+    "A question every other day": {
+     "hard": {
+      "answers_right": 0.8477530507472736,
+      "not_sure": 0.07010455353526948,
+      "reading_right": 0.6779043513957307,
+      "confusion_end": 0.33831302972494304,
+      "questions_per_week": 3.1303879310344827
+     },
+     "others": {
+      "answers_right": 0.8805343025707159,
+      "not_sure": 0.04194624146203497,
+      "reading_right": 0.6829927057528213,
+      "confusion_end": 0.1740815830917186,
+      "questions_per_week": 3.0015655105973025
+     }
+    },
+    "One a day": {
+     "hard": {
+      "answers_right": 0.8508245295222406,
+      "not_sure": 0.067173284155469,
+      "reading_right": 0.6924774220032841,
+      "confusion_end": 0.30843859525861683,
+      "questions_per_week": 6.195402298850575
+     },
+     "others": {
+      "answers_right": 0.8777500437303728,
+      "not_sure": 0.04158485007604927,
+      "reading_right": 0.6901837324525185,
+      "confusion_end": 0.16221609943264328,
+      "questions_per_week": 5.955202312138728
+     }
+    },
+    "Open (two a day)": {
+     "hard": {
+      "answers_right": 0.8553255283230321,
+      "not_sure": 0.06618261355734303,
+      "reading_right": 0.7038690476190476,
+      "confusion_end": 0.26931320037155543,
+      "questions_per_week": 10.547772988505747
+     },
+     "others": {
+      "answers_right": 0.881275105274153,
+      "not_sure": 0.040222277353583365,
+      "reading_right": 0.69285026149188,
+      "confusion_end": 0.14715538319797292,
+      "questions_per_week": 9.889932562620423
+     }
+    }
+   }
+  }
+ }
+}

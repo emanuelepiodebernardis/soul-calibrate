@@ -42,6 +42,12 @@ THEMES = {
     "Understanding layer code": "code", "Answer reliability": "code", "Personal head and baseline": "code",
     "Engine input and run": "code", "Astrology reflection code": "code", "Conformal speak, ask, quiet": "code",
     "Coarse-to-fine simulation": "code", "Engine entry and commands": "code",
+    "Four lenses, one reading": "loop", "Lenses: evidence, anxiety or excitement": "why",
+    "Lenses code and commands": "code", "Pulse rhythm code": "code", "Personal pattern graph and guardrails": "eval",
+    "Situation memory and fusion code": "code", "Analogous systems: sources": "why", "Cohort pilot and transfer": "why",
+    "Coarse to fine results": "eval", "Fusion head and channel trust": "code",
+    "Consent, factory calibration, archetype signature": "why", "Archetype checks": "eval",
+    "Engine package and state": "code", "Engine demo and tests": "eval",
     "Engine overview and commands": "code", "Signature checks (code)": "code", "Engine baseline and conformal code": "code",
 }
 COLORS = {"why": "#2f7d8c", "loop": "#c4622d", "eval": "#6b5ca5", "code": "#8a8478"}

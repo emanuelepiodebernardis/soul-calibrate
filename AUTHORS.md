@@ -50,6 +50,10 @@ repository records the date of each part.
    with Nightlet's founder); prompts at hard moments that help the person name, feel and see their own states,
    dosed by moment rather than by labelling people, with a bridge to people when distress lasts; checked on 462
    real people from five open experience-sampling studies. → `docs/30`, `engine/soulcal/understanding.py`
+19. **Lenses, goals and sharing:** the same reading said in four lenses (science, feeling, cards, zodiac); the
+   person's goal calibrates what is switched on and sharing alone sets the questions; the direction question and
+   reappraisal of high-energy tension before a challenge; a weekly overview as score and memory, not judgement.
+   → `docs/31`, `engine/soulcal/presentation.py`
 
 ## Credits
 

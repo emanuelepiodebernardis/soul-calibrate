@@ -359,3 +359,29 @@ def test_helping_a_person_who_does_not_know_what_they_feel():
     from soulcal.understanding_sim import answers_check, load_profiles
     res = answers_check(seeds=1, profiles=load_profiles()[:80])["rounds"]["Round 1 (effects as reported)"]
     assert res["+ ask what it is like (pleasant? energy?)"]["hard"]["answers_right"] > res["Ask for the name (today)"]["hard"]["answers_right"]
+
+
+def test_lenses_goals_and_weekly_overview():
+    """Same reading in every lens, answers map back to one choice, sharing alone sets the questions."""
+    from soulcal.presentation import (LENS_NAMES, Settings, canonical, configure, present, question, reappraisal,
+                                      week_overview)
+    for lens in LENS_NAMES:
+        for step in ("valence", "energy", "direction"):
+            q = question(step, lens)
+            assert q["options"][-1] == "not sure" and canonical(step, lens, "not sure") is None
+            assert canonical(step, lens, q["options"][0]) in ("pleasant", "a lot", "pushing")
+        assert "heart rate" in present("tense", 0.7, lens, body=[("heart rate", 10.0)])
+    for goal in ("understand", "steady", "track", "perform"):
+        assert configure(Settings(goal=goal, sharing="light"))[0].max_questions_per_day == 0.5
+        assert configure(Settings(goal=goal, sharing="readings"))[0].max_questions_per_day == 0
+    _, perform = configure(Settings(goal="perform"))
+    _, track = configure(Settings(goal="track"))
+    assert reappraisal("tense", True, "the exam", "feeling", perform)
+    assert reappraisal("low", False, "the exam", "feeling", perform) is None      # never from low energy
+    assert reappraisal("tense", True, None, "feeling", perform) is None            # never without a challenge
+    assert reappraisal("tense", True, "the exam", "feeling", track) is None        # only if the goal asks for it
+    week = [{"day": "d1", "state": "tense", "situation": "exam", "direction": "pushing"},
+            {"day": "d1", "state": "calm"}, {"day": "d2", "state": "low"}, {"day": "d2", "state": "energized"}]
+    w = week_overview(week, perform, "science")
+    assert w["scores"]["pleasant"] == 50 and w["scores"]["recovery"] == 1.0 and w["scores"]["push"] == 100
+    assert w["held"] == [("d1", "tense", "exam", "pushing")] and "challenges" in w["first"]

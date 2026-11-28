@@ -34,6 +34,7 @@ all its state in a small JSON file on the phone.
 | Synthetic checks of sources (voice, words, face, body), app use, voice check-ins, pulse tuning | `channels_sim`, `haptics_sim` | [[27-voice-and-vibration]] |
 | Stronger speech front ends: how much calibration still adds | `channels_sim.frontend_check` | [[28-speech-front-end]] |
 | Understanding layer: a finer word, the body mirror, a reflective question, a weekly story, a bridge to people; dosed at hard moments; need gate for the bridge | `understanding.NeedGate`, `granularity_index`, `prompt`; `understanding_sim.understanding_check` on open ESM data | [[30-understanding-layer]] |
+| One reading in four lenses; goals and sharing that calibrate the engine; direction question and reappraisal before a challenge; weekly overview as score and memory | `presentation.configure`, `present`, `question`, `canonical`, `reappraisal`, `week_overview`; `understanding_sim.settings_check` | [[31-lenses-goals-and-sharing]] |
 | A person who does not know what they feel: ask what it is like (pleasant? energy?), body first, weigh answers by reliability | `understanding.compose`, `body_first`, `AnswerReliability`; `understanding_sim.answers_check` | [[30-understanding-layer]] |
 | Voice-and-body signatures: enrollment, daily anchor, tagged readings of a fixed sentence; what changes in the person | `anchors.SignatureModel`, `.difference()` | [[29-voice-signatures]] |
 | The signature as the voice channel: softened, replacing the generic voice reading, body not counted twice; answered voice notes become tagged readings | `SoulEngine.enroll/anchor/tag`, `Reading.voice_features`, `EngineConfig.signature*`, `signature_difference()` | [[29-voice-signatures]] |
@@ -56,7 +57,7 @@ eng.save("user-42.json")                     # stays on the device
 
 ```bash
 cd engine
-python -m pytest tests -q                    # 28 tests
+python -m pytest tests -q                    # 29 tests
 python -m soulcal channels --out examples/demo_out     # voice, words, face, body
 python -m soulcal haptics --out examples/demo_out      # tuning the pulse
 python -m soulcal support --out examples/demo_out      # when to pulse, synthetic
@@ -143,6 +144,6 @@ The graph is written in the project-map format, so the same viewer draws it:
 
 ## Check
 
-- `python -m pytest engine/tests -q` passes (28 tests, including "the loop beats today's generic reading" and
+- `python -m pytest engine/tests -q` passes (29 tests, including "the loop beats today's generic reading" and
   "no supported moon pattern when none is planted").
 - On real data: `python -m soulcal run` on a pilot export, then SOUL-Bench metrics per user ([[08-evaluation-soul-bench]]).

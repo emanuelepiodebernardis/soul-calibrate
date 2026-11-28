@@ -141,13 +141,15 @@
       "answers_right": 0.7548241553104357,
       "not_sure": 0.0,
       "reading_right": 0.6561986863711001,
-      "confusion_end": 0.37051142934212705
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 6.163074712643678
      },
      "others": {
       "answers_right": 0.8513318726622138,
       "not_sure": 0.0,
       "reading_right": 0.6836808422791081,
-      "confusion_end": 0.18732322088701986
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 5.996387283236994
      }
     },
     "+ ask what it is like (pleasant? energy?)": {
@@ -155,13 +157,15 @@
       "answers_right": 0.8939077437079326,
       "not_sure": 0.06222799849796121,
       "reading_right": 0.703407224958949,
-      "confusion_end": 0.37051142934212705
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 6.116738505747127
      },
      "others": {
       "answers_right": 0.9245372363583961,
       "not_sure": 0.037006099853811814,
       "reading_right": 0.6961533168180566,
-      "confusion_end": 0.18732322088701986
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 5.983261078998074
      }
     },
     "+ body first (signals shown before asking)": {
@@ -169,13 +173,15 @@
       "answers_right": 0.9241958435407808,
       "not_sure": 0.03889513967566226,
       "reading_right": 0.6982758620689655,
-      "confusion_end": 0.37051142934212705
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 6.169181034482759
      },
      "others": {
       "answers_right": 0.9387166521578748,
       "not_sure": 0.02308132694986858,
       "reading_right": 0.6951039086154692,
-      "confusion_end": 0.18732322088701986
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 5.9896435452793835
      }
     },
     "+ weigh answers by reliability": {
@@ -183,13 +189,15 @@
       "answers_right": 0.9205286219850921,
       "not_sure": 0.04005397855476185,
       "reading_right": 0.7095135467980296,
-      "confusion_end": 0.37051142934212705
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 6.110632183908046
      },
      "others": {
       "answers_right": 0.9394652140847624,
       "not_sure": 0.023124660575002964,
       "reading_right": 0.7073699421965318,
-      "confusion_end": 0.18732322088701986
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 5.885958574181117
      }
     },
     "+ understanding layer over 8 weeks": {
@@ -197,13 +205,15 @@
       "answers_right": 0.9295935531288678,
       "not_sure": 0.03149747725422181,
       "reading_right": 0.702791461412151,
-      "confusion_end": 0.23320380074488148
+      "confusion_end": 0.23320380074488148,
+      "questions_per_week": 6.142241379310345
      },
      "others": {
       "answers_right": 0.9437203131022668,
       "not_sure": 0.018946365248040813,
       "reading_right": 0.6985962014863749,
-      "confusion_end": 0.13360342761327815
+      "confusion_end": 0.13360342761327815,
+      "questions_per_week": 5.913656069364162
      }
     }
    },
@@ -213,13 +223,15 @@
       "answers_right": 0.7548241553104357,
       "not_sure": 0.0,
       "reading_right": 0.6561986863711001,
-      "confusion_end": 0.37051142934212705
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 6.163074712643678
      },
      "others": {
       "answers_right": 0.8513318726622138,
       "not_sure": 0.0,
       "reading_right": 0.6836808422791081,
-      "confusion_end": 0.18732322088701986
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 5.996387283236994
      }
     },
     "+ ask what it is like (pleasant? energy?)": {
@@ -227,13 +239,15 @@
       "answers_right": 0.8231843957140772,
       "not_sure": 0.0940469383735234,
       "reading_right": 0.6820607553366174,
-      "confusion_end": 0.37051142934212705
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 6.214439655172414
      },
      "others": {
       "answers_right": 0.8641809981604737,
       "not_sure": 0.0551622043631234,
       "reading_right": 0.6718793008532893,
-      "confusion_end": 0.18732322088701986
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 6.0608140655105975
      }
     },
     "+ body first (signals shown before asking)": {
@@ -241,13 +255,15 @@
       "answers_right": 0.8437566512494415,
       "not_sure": 0.07403549757575992,
       "reading_right": 0.6897577996715928,
-      "confusion_end": 0.37051142934212705
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 6.215158045977011
      },
      "others": {
       "answers_right": 0.8779935584663742,
       "not_sure": 0.045530842842447905,
       "reading_right": 0.6803949903660886,
-      "confusion_end": 0.18732322088701986
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 6.043352601156069
      }
     },
     "+ weigh answers by reliability": {
@@ -255,13 +271,15 @@
       "answers_right": 0.8432337437845999,
       "not_sure": 0.07768550466118071,
       "reading_right": 0.6951457307060755,
-      "confusion_end": 0.37051142934212705
+      "confusion_end": 0.37051142934212705,
+      "questions_per_week": 6.204382183908046
      },
      "others": {
       "answers_right": 0.8761456481972391,
       "not_sure": 0.04544591983431705,
       "reading_right": 0.6879816955684007,
-      "confusion_end": 0.18732322088701986
+      "confusion_end": 0.18732322088701986,
+      "questions_per_week": 5.967244701348748
      }
     },
     "+ understanding layer over 8 weeks": {
@@ -269,13 +287,15 @@
       "answers_right": 0.8510900046221003,
       "not_sure": 0.06977050424553541,
       "reading_right": 0.6990455665024631,
-      "confusion_end": 0.30744100594494783
+      "confusion_end": 0.30744100594494783,
+      "questions_per_week": 6.218390804597701
      },
      "others": {
       "answers_right": 0.8819459530539577,
       "not_sure": 0.04284916612886315,
       "reading_right": 0.6846958436553813,
-      "confusion_end": 0.16247015880545504
+      "confusion_end": 0.16247015880545504,
+      "questions_per_week": 5.972182080924855
      }
     }
    }

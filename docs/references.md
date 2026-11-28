@@ -125,3 +125,17 @@ Compiled by Emanuele De Bernardis, November 2026. Grouped by the module that use
 - Dragut, Lacuesta, Gaya-Morey, Buades-Rubio (2026). Evaluating multimodal emotion recognition in proactive conversational agents: A user study. [arXiv:2605.20200](https://arxiv.org/abs/2605.20200)
 - Gibbs & Candès (2021). Adaptive Conformal Inference Under Distribution Shift. *NeurIPS*. [arXiv:2106.00170](https://arxiv.org/abs/2106.00170)
 - Hoque & Picard. Acted vs. natural frustration and delight: many people smile in natural frustration. [MIT Media Lab](https://www.media.mit.edu/publications/acted-vs-natural-frustration-and-delight-many-people-smile-in-natural-frustration/)
+
+## Lenses, goals and reappraisal (docs/31)
+
+- Brooks, A. W. (2014). Get excited: reappraising pre-performance anxiety as excitement. Journal of Experimental Psychology: General 143(3).
+- Yeager, D. S., Bryan, C. J., Gross, J. J., Murray, J. S., Krettek Cobb, D., Santos, P. H. F., Gravelding, H., Johnson, M. & Jamieson, J. P. (2022). A synergistic mindsets intervention protects adolescents from stress. Nature 607.
+- Bosshard, M. & Gomez, P. (2024). Effectiveness of stress arousal reappraisal and stress-is-enhancing mindset interventions on task performance outcomes: a meta-analysis of randomized controlled trials. Scientific Reports 14.
+- Behnke, M., Lakens, D., Petrova, K. et al. (2024). Applying a synergistic mindsets intervention to an esports context. Royal Society Open Science 11.
+- Jones, G., Hanton, S. & Swain, A. (1994). Intensity and interpretation of anxiety symptoms in elite and non-elite sports performers. Personality and Individual Differences 17(5).
+- Polman, R. & Borkoles, E. (2011). The fallacy of directional anxiety. International Journal of Sport Psychology 42(3).
+- Barrett, L. F. (2017). The theory of constructed emotion: an active inference account of interoception and categorization. Social Cognitive and Affective Neuroscience 12(1).
+- Hofer, G. (2009). Tarot cards: an investigation of their benefit as a tool for self reflection. MA thesis, University of Victoria.
+- Brackett, M. et al. The Mood Meter (RULER) and the How We Feel app, Yale Center for Emotional Intelligence.
+- Pew Research Center (2025). Survey on astrology, tarot and fortune tellers (fall 2024). The Harris Poll (2024). Astrology Survey.
+- Ferretti, A., Greenberg, S. & Nnaemeka, E. (Clearer Thinking). How accurate are popular personality test frameworks at predicting life outcomes?

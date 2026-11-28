@@ -13,7 +13,7 @@ asks "does this feel right?" or stays quiet, and so when the bracelet should pul
 phone without breaking "never used for training", and measures every model against the user's own answers.
 
 **Almost all numbers in this repository come from synthetic people.** They show how the method behaves, not how real
-users are. The exception is the understanding layer, simulated on the profiles of 462 real people from five open
+users are. The exception is the understanding layer and the lenses (docs/30, docs/31), simulated on the profiles of 462 real people from five open
 experience-sampling studies; the first checks on real data are E31 (real voice) and E32 (the pulse) in [docs/16](docs/16-experiments.md).
 
 ## Contents
@@ -239,6 +239,27 @@ quarter of people who find it hardest rise from 0.75 to 0.89 (0.82 conservative)
 
 ![Answers from people who do not know what they feel](sim/results/fig12_answers.png)
 
+### One reading, many ways to see it: lenses, goals and sharing
+
+The reading stays the same. What the person chooses around it changes:
+
+- **Lens, how it is said:** science (signals and numbers), feeling (words, body, weather), cards (images to read
+  oneself into) or zodiac (the language of the chart, as a mirror, never a forecast). Every answer, in any lens,
+  maps back to the same choice, so the engine learns the same thing.
+- **Goal, what they want:** understand themselves, live with less stress, keep an eye on how they are, or make the
+  most of challenges. The goal decides what is switched on: the understanding layer, the question "is it pushing
+  you or holding you back?" (elite athletes read the same arousal as helpful), and, before a challenge,
+  high-energy tension offered as fuel instead of calm (Brooks 2014; Yeager et al., Nature 2022).
+- **Sharing, how much they give:** from readings only to two questions a day. This alone sets how many questions
+  are asked.
+
+The weekly overview is a score and a memory, not a judgement: how much was pleasant, how much energy, how many
+feelings were named, how the person came back, and what the week held in their own situations. On the 462 real
+profiles, a question every other day already lifts the reading from 0.58 to 0.68. With the goal "understand
+myself", tense/low confusion falls from 0.37 to 0.27 as the person shares more. → [docs/31-lenses-goals-and-sharing.md](docs/31-lenses-goals-and-sharing.md)
+
+![Sharing and goal](sim/results/fig13_sharing.png)
+
 ### Tuning the pulse to each person
 
 Products that calm with vibration are triggered on demand (doppel, TouchPoints, Apollo) or automatically against a
@@ -265,6 +286,7 @@ in a JSON file on the phone.
 | `archetypes` | prototype: archetypes from a consenting cohort, new people matched after 4 days | [25](docs/25-coarse-to-fine-and-archetypes.md) |
 | `support.SupportPolicy` | when and how the bracelet pulses; held-out moments; rhythm, live-heart-rate heartbeat and resonance breathing learned per person | [26](docs/26-when-to-pulse.md), [27](docs/27-voice-and-vibration.md) |
 | `channels_sim`, `haptics_sim` | synthetic checks: voice, words, face and body; voice check-ins; tuning the pulse | [27](docs/27-voice-and-vibration.md) |
+| `presentation` | one reading in four lenses (science, feeling, cards, zodiac), goals and sharing that calibrate the engine, the direction question and reappraisal before a challenge, the weekly overview as score and memory | [31](docs/31-lenses-goals-and-sharing.md) |
 | `understanding` | understanding layer: need gate, granularity index, reflective prompts with an optional lens; for people who do not know what they feel, questions on what it is like, body first and answer reliability; checked on 462 people from open ESM data | [30](docs/30-understanding-layer.md) |
 | `anchors.SignatureModel` | voice-and-body signatures from one fixed sentence: enrollment, daily anchor, tagged readings; what changes in the person | [29](docs/29-voice-signatures.md) |
 
@@ -301,7 +323,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
 - **Reading audit:** the language model writes the reading but never decides it. → [docs/14](docs/14-reading-audit.md)
 - **Privacy and regulation:** personal learning on the device, shared training only with separate consent;
   emotion recognition is high-risk under the EU AI Act. → [docs/09](docs/09-privacy-and-regulation.md)
-- **Experiment plan:** E1–E43, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
+- **Experiment plan:** E1–E46, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
 
 ## 7. What is not done yet
 
@@ -309,14 +331,14 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
   generated audio, signatures included (RAVDESS actors read the same sentences in every emotion); it needs a machine
 with internet to download emotion2vec+ and RAVDESS: `realvoice/`.
 - **The pulse's effect.** It is assumed in the checks; it has to be measured on a consenting cohort (E32), with
-  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40) and people who do not know what they feel (E41–E43).
+  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40) people who do not know what they feel (E41–E43), and lenses, goals and reappraisal (E44–E46).
 - **Still on paper:** the enrollment screens in the app (the logic is in `anchors.py`), the reading audit batteries, the cohort pilot, the
   micro-randomised trials, support for "low", and an engine with more than four states (`detail.py` works on top).
 
 ## 8. How the ideas connect: knowledge graph
 
-The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 1,364 concepts and
-4,152 links across documents and code, grouped into areas. Read left to right: where an idea comes from
+The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 1,468 concepts and
+4,457 links across documents and code, grouped into areas. Read left to right: where an idea comes from
 (evidence), how it becomes part of the loop, how it is evaluated, and where it is built in code. Each circle is an
 area, each line the links between two areas (thicker = more); every area's two strongest links are drawn, so none is
 left without a line, and arcs on the left of a column join areas of the same group.
@@ -327,7 +349,7 @@ Each round of the graph pointed at the next fix: active questions turned out to 
 (so answer rate is the first metric); the situation memory and the personal head were joined; the coarse-to-fine
 question and the glucose-monitor idea got code and a test; the pulse and then voice and vibration became among the most
 connected documents, because they are where the reading, the budget and the evaluation meet; the voice-and-body signature moved from beside the engine to one of its bridges (docs/29: 100 links into 20 areas);
-in the last round the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel and answers weighed by how far each person's answers can be trusted. **Open the interactive map
+the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; in the last round the lenses, goals and sharing (docs/31) added two areas, the four lenses and the evidence on anxiety or excitement. **Open the interactive map
 [`graph/map.html`](graph/map.html)** (works offline) to follow any concept to its sources and its code.
 → [graph/README.md](graph/README.md), [graph/GRAPH_REPORT.md](graph/GRAPH_REPORT.md)
 
@@ -360,6 +382,7 @@ in the last round the understanding layer joined 19 areas (docs/30), with its ow
 | | | [28 Speech front end](docs/28-speech-front-end.md) |
 | | | [29 Voice signatures](docs/29-voice-signatures.md) |
 | | | [30 Understanding layer](docs/30-understanding-layer.md) |
+| | | [31 Lenses, goals and sharing](docs/31-lenses-goals-and-sharing.md) |
 
 Start with `docs/00-problem.md`, then follow the links, or start from the map.
 
@@ -377,7 +400,7 @@ python run_user_control.py --seeds 5 --out results  # chosen hours, free notes, 
 python run_states.py --seeds 5 --out results        # four vs eight states
 python run_progressive.py --seeds 5 --out results   # coarse to fine
 cd ../engine
-python -m pytest -q tests                           # 28 tests
+python -m pytest -q tests                           # 29 tests
 python -m soulcal demo --out examples/demo_out      # today vs the engine
 python -m soulcal archetypes --out examples/demo_out
 python -m soulcal support --out examples/demo_out   # when the bracelet pulses
@@ -385,9 +408,11 @@ python -m soulcal channels --out examples/demo_out  # voice, words, face and bod
 python -m soulcal haptics --out examples/demo_out   # tuning the pulse
 python -m soulcal anchors --out examples/demo_out   # voice-and-body signatures, alone and in the engine
 python -m soulcal understanding --out examples/demo_out   # the understanding layer and the answers, 462 people from open data
+python -m soulcal lenses --out examples/demo_out   # one reading in four lenses, goals, sharing, the weekly overview
 python -m soulcal bench --readings my.csv           # SOUL-Bench on your own readings
 cd ../sim && python plot_support.py && python plot_channels.py && python plot_anchors.py && python plot_understanding.py ../engine/soulcal/data/esm_profiles.json ../engine/examples/demo_out/understanding.json results/fig11_understanding_layer.png
-python plot_answers.py ../engine/examples/demo_out/understanding.json results/fig12_answers.png   # figures 8-12
+python plot_answers.py ../engine/examples/demo_out/understanding.json results/fig12_answers.png
+python plot_sharing.py ../engine/examples/demo_out/lenses.json results/fig13_sharing.png   # figures 8-13
 cd .. && python -m pytest -q realvoice/tests            # E31 protocol, no download
 python realvoice/e31_real_voice.py --data path/to/RAVDESS --encoder emotion2vec   # E31 on real voice
 python graph/build_overview.py                      # graph overview image

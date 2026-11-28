@@ -11,12 +11,12 @@ simulation code and results in `sim/`, and the engine in `engine/soulcal/` with 
 | `graph.json` | the graph data (nodes, links, communities) |
 | `build_map.py` | rebuilds `map.html` from `graph.json` with a precomputed layout |
 
-At the last build (round 11): 1364 nodes, 4152 links, 46 communities (42 with three or more nodes), from 51 documents
-and 46 code files: the docs, the simulation and the `soulcal` engine.
+At the last build (round 12): 1468 nodes, 4457 links, 52 communities (48 with three or more nodes), from 53 documents
+and 48 code files: the docs, the simulation and the `soulcal` engine.
 
 ## What the graph found
 
-Built eleven times while the project grew; each round pointed at the next fix.
+Built twelve times while the project grew; each round pointed at the next fix.
 
 | Round | What the graph showed | What was done |
 | --- | --- | --- |
@@ -31,10 +31,11 @@ Built eleven times while the project grew; each round pointed at the next fix.
 | 9 (+ voice-and-body signatures) | docs/29 links 12 areas (37 links) and turns the enrollment sentences and the 5-second session anchor, on paper since round 1, into code, joined with tagged readings in one area; voluntary modes connect it to the question budget. New gaps: the signature model sits beside the engine (its probabilities still have to be passed into the voice channel), and the real-voice check (E31) does not yet use signatures: emotion2vec+ features are the natural input | `anchors.SignatureModel`, `anchors.MODES`, E35–E36 |
 | 10 (+ one reading: the signature in the engine) | Both round-9 gaps closed: `SoulEngine.enroll`, `anchor` and `tag` and the engine check sit with the signature code, `_use_signature` joins the engine's personal baseline, and docs/29 now has 100 links into 20 areas (from 37 into 12), so the signature is no longer beside the engine but one of its bridges. E31's signature arms tie the real-voice check to the fixed-sentence protocol. Still open: everything is synthetic; with a strong speech model, whether the signature should replace or add to the generic voice reading has to be measured again | `SoulEngine.enroll/anchor/tag`, `Reading.voice_features`, `anchors_sim.engine_check`, E31 signature arms |
 | 11 (+ understanding yourself) | docs/30 links 19 areas (196 links). The understanding layer splits into four areas: the concept (from the conversation with Nightlet's founder), its code (`NeedGate`, `prompt`), its results on 462 real people, and a new area for people who do not know what they feel, joined to the evidence on emotional granularity and to the risks of cold start. Answer reliability sits next to SOUL-Bench and the engine core: answers are now weighed by how much each person's answers can be trusted, not taken as truth. Still open: all effects are simulated on real profiles; the reading gains only 4-5 points, so the value is in better answers and in the person, to be measured in E37–E43 | `understanding.py`, `understanding_sim.py`, `AnswerReliability`, `compose`, `body_first`, E37–E43 |
+| 12 (+ lenses, goals and sharing) | docs/31 links 15 areas (151 links). Two new areas: the four lenses, joined to the understanding layer, to people who do not know what they feel and to the risks (a lens must never predict); and the evidence on anxiety or excitement (athletes, reappraisal, constructed emotion), joined to the understanding results. The lens code sits with the engine's commands. Still open: no lens has been tried on people; reappraisal effects are small (d = 0.23) and must be measured (E44–E46) | `presentation.py`, `settings_check`, E44–E46 |
 
 Still only on paper (no code yet): the enrollment and anchor screens in the app (their logic is in `anchors.py`), the reading audit batteries, the
 private cohort pilot, the measured effect and tuning of the pulse (E32, E34), voice check-ins on real people
-(E33), signatures on real people (E35, E36), the understanding layer and the scaffolded questions on real people (E37–E43), the micro-randomised trials, and running the real-voice check (E31,
+(E33), signatures on real people (E35, E36), the understanding layer, the scaffolded questions and the lenses on real people (E37–E46), the micro-randomised trials, and running the real-voice check (E31,
 ready in `realvoice/`). Most need real users or Nightlet's app; E31 only needs public speech data and a GPU.
 
 ## Rebuild

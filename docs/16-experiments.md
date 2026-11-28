@@ -49,6 +49,9 @@ Each experiment states the result that would prove the idea wrong. E11–E18 clo
 | E41 | What it is like vs its name | cohort, micro-randomised, low differentiation | asking pleasant/energy instead of the name raises agreement with the reading | no difference ([[30-understanding-layer]]) |
 | E42 | Body first | cohort, sham-controlled | showing one's signal before the question raises answer agreement and heartbeat-counting accuracy | no difference from sham ([[30-understanding-layer]]) |
 | E43 | Awareness over time | cohort, high alexithymia | TAS-20 falls and differentiation rises over 16 weeks | no change against self-monitoring only ([[30-understanding-layer]]) |
+| E44 | Reappraisal before a challenge | cohort, micro-randomised | the "fuel" message before a challenge improves how it went and raises the share of "pushing" | no difference from the calming message ([[31-lenses-goals-and-sharing]]) |
+| E45 | Lens and answers | cohort, randomised starting lens | a chosen lens raises answer rate and lowers "not sure" and tense/low confusion | no difference ([[31-lenses-goals-and-sharing]]) |
+| E46 | Goal and sharing | cohort | the "understand" goal at equal sharing lowers confusion; people who share little stay | no difference by goal, or people who share little stop ([[31-lenses-goals-and-sharing]]) |
 
 ## Before the interview (done)
 

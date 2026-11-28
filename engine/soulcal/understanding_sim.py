@@ -181,7 +181,7 @@ ANSWER_ROUNDS = {
 }
 
 
-def _person_answers(rng, prof, level: int, eff, days=56, per_day=4):
+def _person_answers(rng, prof, level: int, eff, days=56, per_day=4, max_q: float = 1.0):
     from .understanding import AnswerReliability
     n = days * per_day
     p_neg = 0.6 * (1 - prof["neg_diff"])
@@ -199,6 +199,7 @@ def _person_answers(rng, prof, level: int, eff, days=56, per_day=4):
         day = t // per_day
         if t % per_day == 0:
             asked_today = 0
+            allow = int(max_q) if max_q >= 1 else int(np.floor((day + 1) * max_q)) - int(np.floor(day * max_q))
         x_na = m + phi * (x_na - m) + rng.normal(0, na_sd * np.sqrt(1 - phi ** 2))
         anx = anx if rng.random() < 0.7 else rng.random() < 0.55
         s = (2 if anx else 3) if x_na > 0.25 else (1 if pa[t] > 0.55 else 0)
@@ -209,7 +210,7 @@ def _person_answers(rng, prof, level: int, eff, days=56, per_day=4):
         if day >= 42:
             scored += 1
             correct += read == s
-        if not ((margin < 1.5 or read in NEG) and asked_today < 1 and rng.random() < 0.7):
+        if not ((margin < 1.5 or read in NEG) and asked_today < allow and rng.random() < 0.7):
             continue
         asked_today += 1
         confusion = p_neg if s in NEG else 0.12
@@ -238,7 +239,8 @@ def _person_answers(rng, prof, level: int, eff, days=56, per_day=4):
         if level >= 4 and s in NEG:
             p_neg *= (1 - eff["granularity_gain"])
     return {"answers_right": right / max(answered, 1), "not_sure": skipped / max(answered + skipped, 1),
-            "reading_right": correct / max(scored, 1), "confusion_end": p_neg}
+            "reading_right": correct / max(scored, 1), "confusion_end": p_neg,
+            "questions_per_week": (answered + skipped) / (days / 7)}
 
 
 def answers_check(seeds: int = 3, profiles: list[dict] | None = None) -> dict:
@@ -258,4 +260,34 @@ def answers_check(seeds: int = 3, profiles: list[dict] | None = None) -> dict:
             res[cond] = {key: {k: float(np.mean([r[k] for r in rows[g]])) for k in rows[g][0]}
                          for g, key in ((True, "hard"), (False, "others"))}
         out["rounds"][rname] = res
+    return out
+
+
+# --------------------------------------------------------------------------- the person's choices (docs/31)
+SETTINGS_SHARING = {"Readings only": 0.0, "A question every other day": 0.5, "One a day": 1.0, "Open (two a day)": 2.0}
+SETTINGS_GOALS = {  # how each goal configures the questions (presentation.configure): level of answers_check
+    "Keep an eye on how I am": 3,           # easy questions, body first, answers weighed; no understanding layer
+    "Understand myself better": 4,          # + weigh answers by reliability + understanding layer
+}
+
+
+def settings_check(seeds: int = 3, profiles: list[dict] | None = None) -> dict:
+    """How much the person shares, and what they want, change how fast the reading becomes theirs.
+    Round 2 (conservative) effects; the number of questions is the person's choice alone, whatever the goal."""
+    prof = profiles or load_profiles()
+    dif = np.array([p["neg_diff"] for p in prof])
+    hard = dif <= np.percentile(dif, 25)
+    eff = ANSWER_ROUNDS["Round 2 (conservative)"]
+    out = {"people": len(prof), "round": "Round 2 (conservative)", "goals": {}}
+    for gname, lvl in SETTINGS_GOALS.items():
+        res = {}
+        for sname, q in SETTINGS_SHARING.items():
+            rows = {True: [], False: []}
+            for s in range(seeds):
+                rng = np.random.default_rng(3000 + s)
+                for i, p in enumerate(prof):
+                    rows[bool(hard[i])].append(_person_answers(rng, p, lvl, eff, max_q=q))
+            res[sname] = {key: {k: float(np.mean([r[k] for r in rows[g]])) for k in rows[g][0]}
+                          for g, key in ((True, "hard"), (False, "others"))}
+        out["goals"][gname] = res
     return out
