@@ -22,6 +22,8 @@ python -m soulcal understanding --out examples/demo_out # the understanding laye
 python -m soulcal lenses --out examples/demo_out        # one reading in four lenses, goals, sharing, weekly overview
 python -m soulcal care --out examples/demo_out          # two layers of care: care graph, a plan, 12-week simulation
 python -m soulcal ladder --out examples/demo_out        # small steps first: first steps, two people's year, one year simulated
+python -m soulcal body --out examples/demo_out          # what the body can say: states, load vs cortisol, the mirror
+python -m soulcal asking --out examples/demo_out        # one tap, many answers: four weeks asked three ways
 ```
 
 Two layers of care (docs/33): `care.layer1_offers(state, ...)` for everyone; `care.plan(care.Intake(flags, scores))`
@@ -31,6 +33,13 @@ for people who go deeper, `care.suggest_from_readings(states, nights, calm_now)`
 Small steps first (docs/34): `care_ladder.Ladder(severity)` proposes `first_choices()`; each week `offer(week)`,
 `accept(track, rung, week)` and `record_week(days_done)`; steps that became habits are in `Ladder.habits`;
 `days_seen(step, week_signals)` confirms what the bracelet sees and `questions_this_week(ladder)` asks the rest.
+
+What the body can say (docs/35): `body_states.axes(window, norms)` gives activation and recovery, `BodyLoad` the slow
+load, `StateMap` the four states (population first, then the person's own), `PICTURES` the picture answers;
+`CortisolAnchor` is for research with saliva samples, and `NOT_ESTIMATED` lists what is never shown (oxytocin,
+cortisol values). One tap, many answers (docs/36): `ingestion.choose(asks, doubts)` picks what settles most per
+second; `field_cell(row, col)` reads a tap on the mood field; `AdaptiveCheck` asks check items until the decision
+is clear.
 
 Voice-and-body signatures (docs/29): `engine.enroll(x)`, `engine.anchor(x)`, `engine.tag("tense", x)`, then
 `Reading(..., voice_features=x)`; the signature becomes the engine's voice channel.

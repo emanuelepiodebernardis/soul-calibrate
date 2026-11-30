@@ -312,6 +312,36 @@ more it keeps far more people (87% vs 47% at 90 days), gives less in the first t
 
 ![Small steps first](sim/results/fig15_ladder.png)
 
+### What the body can say, and one tap that answers many questions
+
+Can the bracelet read cortisol or oxytocin, and so tell directly whether a moment is stressful or happy? The
+research says no to oxytocin (not even blood or saliva values are reliable markers) and no to cortisol as a value
+(the wrist sees the fast sympathetic response; cortisol is the slow axis, with a 20–30 minute lag and a strong
+daily rhythm). Emotions have no body fingerprint either. What the body does say, against the person's own norms, is
+**how activated**, **how recovered**, and **how much load** they carry over hours and nights. A state map turns that
+into the four states: it starts from what most bodies do and learns each person's own map from their answers. In
+simulation, activation is read right 81% of the time and pleasantness 72%, as the meta-analyses predict; four states
+62% after four weeks. The load tracks cortisol beyond the daily rhythm only in part (r of about 0.3), so hormones stay
+a research sub-study with saliva anchors and are never shown as values. Answers can be pictures: tap the figure that
+looks like you now, in any lens. For people who find it hard to say, the app can mirror: "your body looks like the
+moments you picked *tense*. Is it like that?"
+→ [docs/35-what-the-body-can-say.md](docs/35-what-the-body-can-say.md)
+
+Every open question (the state now, a step done, contact, sleep, whether a check score is above its cut-off) is
+treated as a doubt, and every way of asking as something that can settle several doubts at once. The bracelet
+answers first; then the app picks what settles most per second:
+
+* one tap on a 3 × 3 mood field gives pleasure, activation, intensity and a label;
+* a one-second "like this?" when the map is sure;
+* one evening card already filled in, where the person only fixes what is wrong;
+* an adaptive check that starts from the daily taps and stops when the decision is clear.
+
+In simulation this takes a third of the time (59 vs 191 seconds a week), labels twice as many moments and asks 3.3
+check items instead of 9, with the same or better decisions.
+→ [docs/36-one-tap-many-answers.md](docs/36-one-tap-many-answers.md)
+
+![What the body can say, and one tap, many answers](sim/results/fig16_body_and_asking.png)
+
 ### Tuning the pulse to each person
 
 Products that calm with vibration are triggered on demand (doppel, TouchPoints, Apollo) or automatically against a
@@ -344,6 +374,10 @@ in a JSON file on the phone.
 | `care_sim` | 12 weeks, six designs of care, calibrated on published effects; ablations, sleep first vs mood first, sensitivity | [33](docs/33-two-layers-of-care.md) |
 | `care_ladder` | small steps first: eight tracks in three rungs, first step by help per effort, readiness, load ceiling, habits, pauses, "enough" | [34](docs/34-small-steps-first.md) |
 | `care_ladder_sim` | one year, ladder vs programmes for one problem or many, at 60/90/120 days and one year; ablations and sensitivity | [34](docs/34-small-steps-first.md) |
+| `body_states` | activation, recovery and body load against the person's norms; the four-state map (population, then personal); picture answers; the mirror; the cortisol anchor (research); what is not estimated | [35](docs/35-what-the-body-can-say.md) |
+| `body_states_sim` | 28 days: states from the body, activation vs pleasantness, load vs cortisol, the mirror, answers a day, sensitivity | [35](docs/35-what-the-body-can-say.md) |
+| `ingestion` | doubts and asks, the chooser (most settled per second), the mood field and its lenses, the adaptive check | [36](docs/36-one-tap-many-answers.md) |
+| `ingestion_sim` | four weeks asked three ways: seconds, labels, facts known, check items and decisions; sensitivity | [36](docs/36-one-tap-many-answers.md) |
 | `presentation` | one reading in four lenses (science, feeling, cards, zodiac), goals and sharing that calibrate the engine, the direction question and reappraisal before a challenge, the weekly overview as score and memory | [31](docs/31-lenses-goals-and-sharing.md) |
 | `understanding` | understanding layer: need gate, granularity index, reflective prompts with an optional lens; for people who do not know what they feel, questions on what it is like, body first and answer reliability; checked on 462 people from open ESM data | [30](docs/30-understanding-layer.md) |
 | `anchors.SignatureModel` | voice-and-body signatures from one fixed sentence: enrollment, daily anchor, tagged readings; what changes in the person | [29](docs/29-voice-signatures.md) |
@@ -445,6 +479,8 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | | | [32 The app](docs/32-the-app.md) |
 | | | [33 Two layers of care](docs/33-two-layers-of-care.md) |
 | | | [34 Small steps first](docs/34-small-steps-first.md) |
+| | | [35 What the body can say](docs/35-what-the-body-can-say.md) |
+| | | [36 One tap, many answers](docs/36-one-tap-many-answers.md) |
 
 Start with `docs/00-problem.md`, then follow the links, or start from the map.
 

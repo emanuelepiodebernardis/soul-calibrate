@@ -185,3 +185,29 @@ Compiled by Emanuele De Bernardis, November 2026. Grouped by the module that use
 - Schleider, J. L. & Weisz, J. R. (2017). Little treatments, promising effects? Meta-analysis of single-session interventions for youth psychiatric problems. Journal of the American Academy of Child & Adolescent Psychiatry 56(2), 107-115.
 - Irregular sleep timing and anxiety and depressive symptoms: World Journal of Biological Psychiatry (2024); wearable cohort of about 23,000 people (2026).
 - Behavioural activation, graded task assignment (Martell, Dimidjian & Herman-Dunn, Behavioral Activation for Depression, 2010).
+
+## What the body can say (docs/35)
+
+- Dickerson, S. S. & Kemeny, M. E. (2004). Acute stressors and cortisol responses: a theoretical integration and synthesis of laboratory research. Psychological Bulletin 130(3), 355-391.
+- Campbell, J. & Ehlert, U. (2012). Acute psychosocial stress: does the emotional stress response correspond with physiological responses? Psychoneuroendocrinology 37(8), 1111-1134.
+- Stalder, T., Steudte-Schmiedgen, S., Alexander, N. et al. (2017). Stress-related and basic determinants of hair cortisol in humans: a meta-analysis. Psychoneuroendocrinology 77, 261-274.
+- Wang, B., Zhao, C., Wang, Z. et al. (2022). Wearable aptamer-field-effect transistor sensing system for noninvasive cortisol monitoring. Science Advances 8(1), eabk0967.
+- Differentiating physical and psychological stress using wearable physiological signals and salivary cortisol (2026). arXiv:2604.12671 (preprint).
+- Martins, D., Gabay, A. S., Mehta, M. & Paloyelis, Y. (2020). Salivary and plasmatic oxytocin are not reliable trait markers of the physiology of the oxytocin system in humans. eLife 9, e62456.
+- Szeto, A., McCabe, P. M., Nation, D. A. et al. (2011). Evaluation of enzyme immunoassay and radioimmunoassay methods for the measurement of plasma oxytocin. Psychosomatic Medicine 73(5), 393-400.
+- Gan, H.-W., Leeson, C., Aitkenhead, H. & Dattani, M. (2023). Inaccuracies in plasma oxytocin extraction and enzyme immunoassay techniques. Comprehensive Psychoneuroendocrinology 15, 100188.
+- Siegel, E. H., Sands, M. K., Van den Noortgate, W. et al. (2018). Emotion fingerprints or emotion populations? A meta-analytic investigation of autonomic features of emotion categories. Psychological Bulletin 144(4), 343-393.
+- Behnke, M., Kreibig, S. D., Kaczmarek, L. D., Assink, M. & Gross, J. J. (2022). Autonomic nervous system activity during positive emotions: a meta-analytic review. Emotion Review 14(2), 132-160.
+- Brown, C. L., Van Doren, N., Ford, B. Q. et al. (2020). Coherence between subjective experience and physiology in emotion: individual differences and implications for well-being. Emotion 20(5), 818-829.
+- Quadt, L., Garfinkel, S. N., Mulcahy, J. S. et al. (2021). Interoceptive training to target anxiety in autistic adults (ADIE): a single-center, superiority randomized controlled trial. EClinicalMedicine 39, 101042.
+- Desmet, P. M. A., Vastenburg, M. H. & Romero, N. (2016). Mood measurement with Pick-A-Mood: review of current methods and design of a pictorial self-report scale. Journal of Design Research 14(3), 241-279.
+- Bradley, M. M. & Lang, P. J. (1994). Measuring emotion: the Self-Assessment Manikin and the Semantic Differential. Journal of Behavior Therapy and Experimental Psychiatry 25(1), 49-59.
+
+## One tap, many answers (docs/36)
+
+- Russell, J. A., Weiss, A. & Mendelsohn, G. A. (1989). Affect Grid: a single-item scale of pleasure and arousal. Journal of Personality and Social Psychology 57(3), 493-502.
+- Killgore, W. D. S. (1998). The Affect Grid: a moderately valid, nonspecific measure of pleasure and arousal. Psychological Reports 83(2), 639-642.
+- Gibbons, R. D., Weiss, D. J., Pilkonis, P. A. et al. (2012). Development of a computerized adaptive test for depression. Archives of General Psychiatry 69(11), 1104-1112.
+- Daily PHQ-2 and the PHQ-9 on smartphones (547 people): Journal of Medical Internet Research (2018) 20(6), e10001.
+- Pollak, J. P., Adams, P. & Gay, G. (2011). PAM: a photographic affect meter for frequent, in situ measurement of affect. Proceedings of CHI 2011, 725-734.
+

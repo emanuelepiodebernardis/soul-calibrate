@@ -171,6 +171,8 @@ stand out.
 | E57 | The keystone | cohort with sleep plus mood or worry, randomised first step | a fixed wake-up time first improves PHQ-9 and GAD-7, not only ISI | it only helps sleep |
 | E58 | Offered, not imposed | micro-randomised offers | offered steps are accepted and kept more than assigned ones, and pausing does not lead to leaving | no difference, or pauses predict leaving |
 
+How the app asks for what the ladder needs, with the fewest actions: [[36-one-tap-many-answers]].
+
 ## 8. Limits
 
 * A model, not evidence. It combines published effects with assumptions about engagement that are stated in

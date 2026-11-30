@@ -167,6 +167,8 @@ three or more times on 2 days suggests panic. Each is asked about, never added; 
 
 How much to offer and in what order, week by week, for one problem or many: [[34-small-steps-first]].
 
+What the body can and cannot say about stress and feelings: [[35-what-the-body-can-say]]; how the app asks: [[36-one-tap-many-answers]].
+
 ## 8. Limits
 
 * The effect sizes come from trials, often with guidance, screening and motivated volunteers; the model's 80%

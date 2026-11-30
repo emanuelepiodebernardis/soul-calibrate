@@ -77,6 +77,9 @@ THEMES = {
     "Ladder code (small steps first)": "care", "Ladder simulation code": "care", "Ladder rules and drop-out model": "care",
     "Care and small-steps experiments": "care", "Ladder: steps, habits and what the bracelet sees": "care",
     "Small steps: tracks, rungs and evidence": "care",
+    "What the body can say: evidence, design, experiments": "care", "One tap, many answers: doubts, asks, experiments": "care",
+    "Body code: axes, state map, cortisol anchor": "code", "Body simulation code": "code",
+    "Asking code: doubts, chooser, adaptive check": "code", "Asking simulation code": "code",
 }
 def short(name: str, n: int = 40) -> str:
     """Label as drawn: long names are cut so they do not run into the next column."""
@@ -85,13 +88,15 @@ def short(name: str, n: int = 40) -> str:
 
 def theme(name: str) -> str:
     """Theme of an area; split areas carry a suffix such as " (2)" or " (file)" after the base name."""
+    import re
+    name = re.sub(r" \d+$", "", name)
     while name not in THEMES and " (" in name:
         name = name.rsplit(" (", 1)[0]
     return THEMES.get(name, "eval")
 
 
 COLORS = {"why": "#2f7d8c", "loop": "#c4622d", "care": "#2e8b57", "eval": "#6b5ca5", "code": "#8a8478"}
-NAMES = {"why": "Evidence and context", "loop": "The loop: decide, ask, learn, pulse", "care": "Two layers of care, small steps first",
+NAMES = {"why": "Evidence and context", "loop": "The loop: decide, ask, learn, pulse", "care": "Care, small steps, the body and asking",
          "eval": "Evaluation and authorship",
          "code": "Code"}
 

@@ -68,6 +68,13 @@ repository records the date of each part.
    steps offered only when the last ones are becoming habits, a load ceiling borrowed from sports science, pauses
    without blame and a rule for "enough", with a one-year simulation and its sensitivity. → `docs/34`,
    `care_ladder.py`, `care_ladder_sim.py`
+24. **What the body can say:** what the readings can and cannot tell (no hormone values, no emotion fingerprints),
+   activation, recovery and body load against personal norms, a state map that moves from the population to the
+   person, picture answers in any lens, the mirror for people who find it hard to say, and a saliva-anchored
+   cortisol sub-study. → `docs/35`, `body_states.py`, `body_states_sim.py`
+25. **One tap, many answers:** every open question as a doubt, every way of asking as something that settles several
+   at once, the bracelet first, a chooser by uncertainty settled per second, the mood field, "like this?", the
+   pre-filled evening card and the adaptive check. → `docs/36`, `ingestion.py`, `ingestion_sim.py`
 
 ## Credits
 

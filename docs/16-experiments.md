@@ -64,6 +64,14 @@ Each experiment states the result that would prove the idea wrong. E11–E18 clo
 | E56 | Ladder vs programmes | cohort with 2+ problems, randomised | engagement at 90 days at least 15 points higher, gain at 120 days not lower | lower gain at 120 days with no engagement benefit ([[34-small-steps-first]]) |
 | E57 | The keystone | cohort with sleep plus mood or worry, randomised first step | a fixed wake-up time first improves PHQ-9 and GAD-7, not only ISI | it only helps sleep ([[34-small-steps-first]]) |
 | E58 | Offered, not imposed | micro-randomised offers | offered steps are accepted and kept more than assigned ones; pauses do not lead to leaving | no difference, or pauses predict leaving ([[34-small-steps-first]]) |
+| E59 | Does the body load track the slow axis? | 100 people, saliva cortisol 4 times a day on 2 days, twice; bracelet throughout | load predicts cortisol beyond the daily rhythm (partial r ≥ 0.2) | partial r near 0 ([[35-what-the-body-can-say]]) |
+| E60 | Does the load track lasting stress? | hair cortisol at start and month 3 | load over 3 months correlates with hair cortisol change | no relation ([[35-what-the-body-can-say]]) |
+| E61 | Activation vs pleasantness | 4 weeks of picture answers with the bracelet | activation read ≥ 0.75, pleasantness clearly lower, personal map beats population by week 4 | pleasantness read as well as activation ([[35-what-the-body-can-say]]) |
+| E62 | The mirror | high alexithymia (TAS-20), randomised to mirror or not | answers more consistent, granularity up at 8 weeks, no rise in worry about the body | more worry, or answers copy the hint ([[35-what-the-body-can-say]]) |
+| E63 | Mood field vs words | randomised, 4 weeks | answers more often, same agreement with PANAS-style items, no more drop-out | lower agreement, or unclear to people ([[36-one-tap-many-answers]]) |
+| E64 | The evening card's default bias | micro-randomised: unseen lines blank vs pre-filled | wrong pre-filled lines not accepted more often | wrong lines accepted ([[36-one-tap-many-answers]]) |
+| E65 | The adaptive check | full PHQ-9 / GAD-7 answered; adaptive rule replayed | same cut-off decision in ≥ 95% with half the items or fewer | decisions differ near the cut-off ([[36-one-tap-many-answers]]) |
+| E66 | Doubts settled per second | log every ask and what it settled | chooser beats a fixed schedule on facts known per second, retention not lower | no difference ([[36-one-tap-many-answers]]) |
 
 ## Before the interview (done)
 
