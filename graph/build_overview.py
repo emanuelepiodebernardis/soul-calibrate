@@ -20,6 +20,20 @@ from matplotlib.path import Path  # noqa: E402
 
 # areas grouped into a few themes, so the picture reads at a glance
 THEMES = {
+    "Lenses code: presentation and traditions": "code", "Experiment plan, risks and checks": "eval",
+    "Care graph: concerns, processes, programmes": "care", "Personal baseline and patterns code": "code",
+    "Coarse-to-fine and states simulation": "code", "App, bridge to people, suggestions": "care",
+    "Architecture, labels and consent": "why", "Care planner code and tests": "care", "Care simulation (code)": "care",
+    "Two layers of care: evidence and results": "care", "Lenses: astrology and personality evidence": "why",
+    "Lenses: reappraisal and situation memory": "loop", "Engine API map": "code", "Reflection layer guardrails": "eval",
+    "Ideas from prior work: deviation and audit": "eval", "Voice and vibration products": "why",
+    "Lenses: autonomy, why and not me": "loop", "Fusion head and why it rests on": "code",
+    "Calm now, prevention and care entry points": "care", "Public data only (situations results)": "eval",
+    "Risks: measurement and confounders": "eval", "Random questions and selection bias": "eval",
+    "Calm now and support policy (docs)": "loop", "README: engine and understanding modules": "code",
+    "README: SOUL-Bench and modules": "eval", "Understanding layer code (dosing)": "code",
+    "README: signatures and products": "loop", "Wellbeing, not diagnosis": "why", "Real-voice sources": "why",
+    "Engine API map: reflection and patterns": "code", "Question budget presets": "loop",
     "Problem and evidence": "why", "Clinical practice": "why", "Vibration products and rhythms": "why",
     "When the bracelet pulses: evidence": "why", "Privacy and regulation": "why", "Analogous systems": "why",
     "Cohort, archetype path and analogies": "why", "Biofeedback and vibration evidence": "why",
@@ -60,8 +74,9 @@ THEMES = {
     "Lenses code (presentation)": "code",
     "Engine overview and commands": "code", "Signature checks (code)": "code", "Engine baseline and conformal code": "code",
 }
-COLORS = {"why": "#2f7d8c", "loop": "#c4622d", "eval": "#6b5ca5", "code": "#8a8478"}
-NAMES = {"why": "Evidence and context", "loop": "The loop: decide, ask, learn, pulse", "eval": "Evaluation and authorship",
+COLORS = {"why": "#2f7d8c", "loop": "#c4622d", "care": "#2e8b57", "eval": "#6b5ca5", "code": "#8a8478"}
+NAMES = {"why": "Evidence and context", "loop": "The loop: decide, ask, learn, pulse", "care": "Two layers of care",
+         "eval": "Evaluation and authorship",
          "code": "Code"}
 
 
@@ -81,7 +96,7 @@ def main(src: str, out: str) -> None:
     for (a, b), k in w.items():
         G.add_edge(a, b, weight=k)
     # columns from evidence to code, so the picture reads left to right: where an idea comes from, where it is built
-    order = ["why", "loop", "eval", "code"]
+    order = ["why", "loop", "care", "eval", "code"]
     cols = {t: sorted([c for c in G.nodes if THEMES.get(c, "eval") == t], key=lambda c: -size[c]) for t in order}
     pos = {}
     for _ in range(4):                                   # barycentre ordering to reduce crossings
@@ -97,7 +112,7 @@ def main(src: str, out: str) -> None:
         n = len(cols[t])
         for j, c in enumerate(cols[t]):
             pos[c] = (i * 1.0, 0.5 - j / max(n - 1, 1) if n > 1 else 0.0)
-    fig, ax = plt.subplots(figsize=(17, 11))
+    fig, ax = plt.subplots(figsize=(21, 11))
     # which links to draw: every area's two strongest links, so none is left without a line, plus the strongest overall
     shown = set(sorted(w, key=lambda p: -w[p])[:40])
     for c in G.nodes:
@@ -131,7 +146,7 @@ def main(src: str, out: str) -> None:
                  "\n(circle = area, number = concepts in it; line = links between two areas, thicker = more links; "
                  f"each area's two strongest links shown, {len(shown)} of {len(w)})", loc="left",
                  fontsize=13, color="#2b2925", pad=12)
-    ax.set_xlim(-0.32, 3.75)
+    ax.set_xlim(-0.32, len(order) - 1 + 0.75)
     ax.set_ylim(-0.56, 0.68)
     ax.axis("off")
     fig.tight_layout()

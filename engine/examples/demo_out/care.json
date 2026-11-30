@@ -1,0 +1,656 @@
+{
+ "calibration": {
+  "sleep_on_sleep": 0.7945273603456879,
+  "sleep_on_low_mood": 0.4979569356305193,
+  "target_sleep": 0.76,
+  "target_low_mood": 0.48,
+  "app_with_symptoms": 0.52,
+  "app_unselected": 0.20774104600635993,
+  "target_with_symptoms": 0.52,
+  "target_unselected": 0.21,
+  "floor_gap": 1.4,
+  "comorbid_sleep_low": 0.11245
+ },
+ "summary": {
+  "control": {
+   "people_layer2": 4695,
+   "gain_problems": 0.0,
+   "gain_worst": 0.0,
+   "reliable_worst": 0.0,
+   "all_below_cut": 0.0,
+   "minutes_week": 0.0,
+   "dropout": 0.0,
+   "person_review": 0.0,
+   "wasted_weeks": 0.0,
+   "gain_layer1_people": 0.0,
+   "gain_no_problem": 0.0,
+   "by_problems": {
+    "1": {
+     "people": 1789,
+     "gain_worst": 0.0,
+     "gain_problems": 0.0,
+     "minutes_week": 0.0,
+     "dropout": 0.0
+    },
+    "2": {
+     "people": 1314,
+     "gain_worst": 0.0,
+     "gain_problems": 0.0,
+     "minutes_week": 0.0,
+     "dropout": 0.0
+    },
+    "3+": {
+     "people": 1592,
+     "gain_worst": 0.0,
+     "gain_problems": 0.0,
+     "minutes_week": 0.0,
+     "dropout": 0.0
+    }
+   }
+  },
+  "layer1": {
+   "people_layer2": 4695,
+   "gain_problems": 0.12046481703456224,
+   "gain_worst": 0.12950738216664998,
+   "reliable_worst": 0.0,
+   "all_below_cut": 0.06645367412140575,
+   "minutes_week": 0.0,
+   "dropout": 0.0,
+   "person_review": 0.0,
+   "wasted_weeks": 0.0,
+   "gain_layer1_people": 0.1108279267407367,
+   "gain_no_problem": 0.018201406676315493,
+   "by_problems": {
+    "1": {
+     "people": 1789,
+     "gain_worst": 0.10992885331074408,
+     "gain_problems": 0.10992885331074408,
+     "minutes_week": 0.0,
+     "dropout": 0.0
+    },
+    "2": {
+     "people": 1314,
+     "gain_worst": 0.12640125690026696,
+     "gain_problems": 0.11373015477576565,
+     "minutes_week": 0.0,
+     "dropout": 0.0
+    },
+    "3+": {
+     "people": 1592,
+     "gain_worst": 0.15407235498275731,
+     "gain_problems": 0.1267922982530574,
+     "minutes_week": 0.0,
+     "dropout": 0.0
+    }
+   }
+  },
+  "generic": {
+   "people_layer2": 4695,
+   "gain_problems": 0.4465372680490201,
+   "gain_worst": 0.4510430018389985,
+   "reliable_worst": 0.31352502662406817,
+   "all_below_cut": 0.27412140575079874,
+   "minutes_week": 33.33777067802627,
+   "dropout": 0.10607028753993611,
+   "person_review": 0.19787007454739083,
+   "wasted_weeks": 0.0,
+   "gain_layer1_people": 0.1108279267407367,
+   "gain_no_problem": 0.023741517302269866,
+   "by_problems": {
+    "1": {
+     "people": 1789,
+     "gain_worst": 0.3293498713781206,
+     "gain_problems": 0.3293498713781206,
+     "minutes_week": 26.057387739891936,
+     "dropout": 0.07490217998882057
+    },
+    "2": {
+     "people": 1314,
+     "gain_worst": 0.44899084484027046,
+     "gain_problems": 0.40745005745170493,
+     "minutes_week": 34.034119736174524,
+     "dropout": 0.1004566210045662
+    },
+    "3+": {
+     "people": 1592,
+     "gain_worst": 0.5894886957402796,
+     "gain_problems": 0.5006178501290035,
+     "minutes_week": 40.94430485762144,
+     "dropout": 0.1457286432160804
+    }
+   }
+  },
+  "all_at_once": {
+   "people_layer2": 4695,
+   "gain_problems": 0.49576017778399045,
+   "gain_worst": 0.5237238619643874,
+   "reliable_worst": 0.3908413205537806,
+   "all_below_cut": 0.33397231096911606,
+   "minutes_week": 34.702431664891726,
+   "dropout": 0.13780617678381257,
+   "person_review": 0.08562300319488818,
+   "wasted_weeks": 0.25217910818044054,
+   "gain_layer1_people": 0.1108279267407367,
+   "gain_no_problem": 0.023607372913028637,
+   "by_problems": {
+    "1": {
+     "people": 1789,
+     "gain_worst": 0.38093931421281796,
+     "gain_problems": 0.38093931421281796,
+     "minutes_week": 20.136482206074156,
+     "dropout": 0.05925097820011179
+    },
+    "2": {
+     "people": 1314,
+     "gain_worst": 0.5077519875562491,
+     "gain_problems": 0.44422331311073154,
+     "minutes_week": 32.18543886352106,
+     "dropout": 0.11187214611872145
+    },
+    "3+": {
+     "people": 1592,
+     "gain_worst": 0.6973599165497214,
+     "gain_problems": 0.5547721939353325,
+     "minutes_week": 53.148293551088784,
+     "dropout": 0.24748743718592964
+    }
+   }
+  },
+  "planner": {
+   "people_layer2": 4695,
+   "gain_problems": 0.5033644827294811,
+   "gain_worst": 0.5323015865600104,
+   "reliable_worst": 0.40063897763578277,
+   "all_below_cut": 0.3343982960596379,
+   "minutes_week": 32.47532836350727,
+   "dropout": 0.11693290734824281,
+   "person_review": 0.0792332268370607,
+   "wasted_weeks": 0.19837967893345954,
+   "gain_layer1_people": 0.1108279267407367,
+   "gain_no_problem": 0.023607372913028637,
+   "by_problems": {
+    "1": {
+     "people": 1789,
+     "gain_worst": 0.38091886635118405,
+     "gain_problems": 0.38091886635118405,
+     "minutes_week": 20.074529532327183,
+     "dropout": 0.05869200670765791
+    },
+    "2": {
+     "people": 1314,
+     "gain_worst": 0.502004734053823,
+     "gain_problems": 0.43895116438437276,
+     "minutes_week": 31.335933536276,
+     "dropout": 0.1095890410958904
+    },
+    "3+": {
+     "people": 1592,
+     "gain_worst": 0.7274232892275483,
+     "gain_problems": 0.5705967210105954,
+     "minutes_week": 47.3510783082077,
+     "dropout": 0.1884422110552764
+    }
+   }
+  },
+  "planner_reading": {
+   "people_layer2": 4695,
+   "gain_problems": 0.5289681467765084,
+   "gain_worst": 0.5616674657271842,
+   "reliable_worst": 0.4355697550585729,
+   "all_below_cut": 0.35676251331203407,
+   "minutes_week": 34.827919772807945,
+   "dropout": 0.12545260915867945,
+   "person_review": 0.07859424920127796,
+   "wasted_weeks": 0.18985682167790793,
+   "gain_layer1_people": 0.26224592243351835,
+   "gain_no_problem": 0.023607372913028637,
+   "by_problems": {
+    "1": {
+     "people": 1789,
+     "gain_worst": 0.3925245599519015,
+     "gain_problems": 0.3925245599519015,
+     "minutes_week": 20.878516862306686,
+     "dropout": 0.05980994969256568
+    },
+    "2": {
+     "people": 1314,
+     "gain_worst": 0.5345506165094353,
+     "gain_problems": 0.46574772870681247,
+     "minutes_week": 34.5291095890411,
+     "dropout": 0.11948249619482496
+    },
+    "3+": {
+     "people": 1592,
+     "gain_worst": 0.7741223641594093,
+     "gain_problems": 0.5999932221775442,
+     "minutes_week": 50.75010469011725,
+     "dropout": 0.2041457286432161
+    }
+   }
+  }
+ },
+ "ablation": {
+  "all_at_once": {
+   "gain_worst": 0.5237238619643874,
+   "gain_problems": 0.49576017778399045,
+   "minutes_week": 34.702431664891726,
+   "dropout": 0.13780617678381257,
+   "three_plus": {
+    "people": 1592,
+    "gain_worst": 0.6973599165497214,
+    "gain_problems": 0.5547721939353325,
+    "minutes_week": 53.148293551088784,
+    "dropout": 0.24748743718592964
+   }
+  },
+  "planner": {
+   "gain_worst": 0.5323015865600104,
+   "gain_problems": 0.5033644827294811,
+   "minutes_week": 32.47532836350727,
+   "dropout": 0.11693290734824281,
+   "three_plus": {
+    "people": 1592,
+    "gain_worst": 0.7274232892275483,
+    "gain_problems": 0.5705967210105954,
+    "minutes_week": 47.3510783082077,
+    "dropout": 0.1884422110552764
+   }
+  },
+  "planner_severity": {
+   "gain_worst": 0.5312004847945673,
+   "gain_problems": 0.5018589166842287,
+   "minutes_week": 32.57170749023785,
+   "dropout": 0.11778487752928647,
+   "three_plus": {
+    "people": 1592,
+    "gain_worst": 0.7244876867569482,
+    "gain_problems": 0.5680486842606562,
+    "minutes_week": 47.65206239530989,
+    "dropout": 0.19095477386934673
+   }
+  },
+  "planner_max1": {
+   "gain_worst": 0.5238717328631103,
+   "gain_problems": 0.4797567920113671,
+   "minutes_week": 25.69826056088037,
+   "dropout": 0.07965921192758253,
+   "three_plus": {
+    "people": 1592,
+    "gain_worst": 0.7138157788229986,
+    "gain_problems": 0.5398448652907708,
+    "minutes_week": 34.060929648241206,
+    "dropout": 0.114321608040201
+   }
+  },
+  "planner_severity_max1": {
+   "gain_worst": 0.5244899285240306,
+   "gain_problems": 0.4754629602641124,
+   "minutes_week": 25.75062122825701,
+   "dropout": 0.07944621938232162,
+   "three_plus": {
+    "people": 1592,
+    "gain_worst": 0.71529933908768,
+    "gain_problems": 0.5322922383842082,
+    "minutes_week": 34.21587102177555,
+    "dropout": 0.11369346733668342
+   }
+  },
+  "planner_max3": {
+   "gain_worst": 0.5268975015380655,
+   "gain_problems": 0.49969464237361627,
+   "minutes_week": 34.24254526091587,
+   "dropout": 0.13226837060702876,
+   "three_plus": {
+    "people": 1592,
+    "gain_worst": 0.7067193624029993,
+    "gain_problems": 0.5617154068096496,
+    "minutes_week": 51.792033082077054,
+    "dropout": 0.23115577889447236
+   }
+  }
+ },
+ "sequence": {
+  "sleep first": {
+   "sleep": 0.8009236589717322,
+   "low_mood": 0.7416416955861578,
+   "worry": 0.44166082926566635
+  },
+  "mood first": {
+   "sleep": 0.2135796423924621,
+   "low_mood": 0.6728123867740541,
+   "worry": 0.11777622113751113
+  },
+  "people": 2218
+ },
+ "sensitivity": [
+  {
+   "burden": 0.0,
+   "flag_sensitivity": 0.6,
+   "app_vs_trial": 0.8,
+   "generic_worst": 0.44857609333940407,
+   "all_at_once_worst": 0.5185102160142957,
+   "planner_worst": 0.5160378727969162,
+   "planner_reading_worst": 0.5712447058668322,
+   "generic_minutes": 31.372036262203626,
+   "all_at_once_minutes": 27.966933984193396,
+   "planner_minutes": 27.409925615992563,
+   "planner_reading_minutes": 30.691248256624824,
+   "generic_dropout": 0.09344490934449093,
+   "all_at_once_dropout": 0.10390516039051603,
+   "planner_dropout": 0.09902370990237098,
+   "planner_reading_dropout": 0.11227336122733612
+  },
+  {
+   "burden": 0.0,
+   "flag_sensitivity": 0.6,
+   "app_vs_trial": 1.0,
+   "generic_worst": 0.4568984823749729,
+   "all_at_once_worst": 0.5434967545495125,
+   "planner_worst": 0.5372862609894592,
+   "planner_reading_worst": 0.595505898560826,
+   "generic_minutes": 23.797071129707113,
+   "all_at_once_minutes": 23.307182705718272,
+   "planner_minutes": 22.685960018596006,
+   "planner_reading_minutes": 25.416957229195727,
+   "generic_dropout": 0.06694560669456066,
+   "all_at_once_dropout": 0.08507670850767085,
+   "planner_dropout": 0.08298465829846582,
+   "planner_reading_dropout": 0.09274755927475593
+  },
+  {
+   "burden": 0.0,
+   "flag_sensitivity": 0.75,
+   "app_vs_trial": 0.8,
+   "generic_worst": 0.463817107500115,
+   "all_at_once_worst": 0.555865724625984,
+   "planner_worst": 0.5557859979631117,
+   "planner_reading_worst": 0.5885472837401923,
+   "generic_minutes": 33.805285868392666,
+   "all_at_once_minutes": 30.715210355987054,
+   "planner_minutes": 29.95307443365696,
+   "planner_reading_minutes": 31.87405609492988,
+   "generic_dropout": 0.0964401294498382,
+   "all_at_once_dropout": 0.11650485436893204,
+   "planner_dropout": 0.10679611650485436,
+   "planner_reading_dropout": 0.11585760517799353
+  },
+  {
+   "burden": 0.0,
+   "flag_sensitivity": 0.75,
+   "app_vs_trial": 1.0,
+   "generic_worst": 0.4712879151862624,
+   "all_at_once_worst": 0.5838240339455156,
+   "planner_worst": 0.5797020996225614,
+   "planner_reading_worst": 0.6150583353542002,
+   "generic_minutes": 25.401833872707655,
+   "all_at_once_minutes": 25.657497303128366,
+   "planner_minutes": 24.829827400215752,
+   "planner_reading_minutes": 26.489212513484354,
+   "generic_dropout": 0.06925566343042071,
+   "all_at_once_dropout": 0.0970873786407767,
+   "planner_dropout": 0.08932038834951456,
+   "planner_reading_dropout": 0.09449838187702266
+  },
+  {
+   "burden": 0.0,
+   "flag_sensitivity": 0.9,
+   "app_vs_trial": 0.8,
+   "generic_worst": 0.47145090040963233,
+   "all_at_once_worst": 0.584790034911615,
+   "planner_worst": 0.5876635396264688,
+   "planner_reading_worst": 0.5986046819398516,
+   "generic_minutes": 35.33624849215923,
+   "all_at_once_minutes": 32.858866103739444,
+   "planner_minutes": 31.92425613188581,
+   "planner_reading_minutes": 32.70556895858464,
+   "generic_dropout": 0.10072376357056695,
+   "all_at_once_dropout": 0.13268998793727382,
+   "planner_dropout": 0.11519903498190591,
+   "planner_reading_dropout": 0.11881785283474065
+  },
+  {
+   "burden": 0.0,
+   "flag_sensitivity": 0.9,
+   "app_vs_trial": 1.0,
+   "generic_worst": 0.47922993495140975,
+   "all_at_once_worst": 0.6137168059053578,
+   "planner_worst": 0.6113319327383335,
+   "planner_reading_worst": 0.6231002397971179,
+   "generic_minutes": 26.414857257740245,
+   "all_at_once_minutes": 27.414304382790515,
+   "planner_minutes": 26.464616003216722,
+   "planner_reading_minutes": 27.089867310012064,
+   "generic_dropout": 0.07177322074788903,
+   "all_at_once_dropout": 0.109167671893848,
+   "planner_dropout": 0.09589867310012062,
+   "planner_reading_dropout": 0.09891435464414958
+  },
+  {
+   "burden": 0.35,
+   "flag_sensitivity": 0.6,
+   "app_vs_trial": 0.8,
+   "generic_worst": 0.44857609333940407,
+   "all_at_once_worst": 0.49875105128559055,
+   "planner_worst": 0.5008281244236982,
+   "planner_reading_worst": 0.5500853341145038,
+   "generic_minutes": 31.372036262203626,
+   "all_at_once_minutes": 30.990818224081824,
+   "planner_minutes": 29.63883077638308,
+   "planner_reading_minutes": 33.748547187354724,
+   "generic_dropout": 0.09344490934449093,
+   "all_at_once_dropout": 0.1192468619246862,
+   "planner_dropout": 0.11157601115760112,
+   "planner_reading_dropout": 0.12622036262203626
+  },
+  {
+   "burden": 0.35,
+   "flag_sensitivity": 0.6,
+   "app_vs_trial": 1.0,
+   "generic_worst": 0.4568984823749729,
+   "all_at_once_worst": 0.523391680788106,
+   "planner_worst": 0.5229248824152253,
+   "planner_reading_worst": 0.5772496288930795,
+   "generic_minutes": 23.797071129707113,
+   "all_at_once_minutes": 26.68526266852627,
+   "planner_minutes": 25.451534170153415,
+   "planner_reading_minutes": 29.210832171083215,
+   "generic_dropout": 0.06694560669456066,
+   "all_at_once_dropout": 0.10320781032078104,
+   "planner_dropout": 0.09623430962343096,
+   "planner_reading_dropout": 0.10948396094839609
+  },
+  {
+   "burden": 0.35,
+   "flag_sensitivity": 0.75,
+   "app_vs_trial": 0.8,
+   "generic_worst": 0.463817107500115,
+   "all_at_once_worst": 0.5287243729269403,
+   "planner_worst": 0.5354689419304021,
+   "planner_reading_worst": 0.5649464305835639,
+   "generic_minutes": 33.805285868392666,
+   "all_at_once_minutes": 34.653451995685,
+   "planner_minutes": 32.674487594390506,
+   "planner_reading_minutes": 35.14320388349515,
+   "generic_dropout": 0.0964401294498382,
+   "all_at_once_dropout": 0.13980582524271845,
+   "planner_dropout": 0.12103559870550162,
+   "planner_reading_dropout": 0.13009708737864079
+  },
+  {
+   "burden": 0.35,
+   "flag_sensitivity": 0.75,
+   "app_vs_trial": 1.0,
+   "generic_worst": 0.4712879151862624,
+   "all_at_once_worst": 0.5573426780684083,
+   "planner_worst": 0.5638036604393588,
+   "planner_reading_worst": 0.5968451880666726,
+   "generic_minutes": 25.401833872707655,
+   "all_at_once_minutes": 30.118932038834952,
+   "planner_minutes": 28.307443365695793,
+   "planner_reading_minutes": 30.593851132686083,
+   "generic_dropout": 0.06925566343042071,
+   "all_at_once_dropout": 0.1203883495145631,
+   "planner_dropout": 0.10355987055016182,
+   "planner_reading_dropout": 0.11197411003236246
+  },
+  {
+   "burden": 0.35,
+   "flag_sensitivity": 0.9,
+   "app_vs_trial": 0.8,
+   "generic_worst": 0.47145090040963233,
+   "all_at_once_worst": 0.5487107319240938,
+   "planner_worst": 0.5633179224231715,
+   "planner_reading_worst": 0.5742724493348682,
+   "generic_minutes": 35.33624849215923,
+   "all_at_once_minutes": 37.5872034579815,
+   "planner_minutes": 35.034680337756335,
+   "planner_reading_minutes": 36.09645154804986,
+   "generic_dropout": 0.10072376357056695,
+   "all_at_once_dropout": 0.16043425814234016,
+   "planner_dropout": 0.13027744270205066,
+   "planner_reading_dropout": 0.13329312424607961
+  },
+  {
+   "burden": 0.35,
+   "flag_sensitivity": 0.9,
+   "app_vs_trial": 1.0,
+   "generic_worst": 0.47922993495140975,
+   "all_at_once_worst": 0.5798876806145205,
+   "planner_worst": 0.5931394276620432,
+   "planner_reading_worst": 0.6045424551848421,
+   "generic_minutes": 26.414857257740245,
+   "all_at_once_minutes": 32.85710695617209,
+   "planner_minutes": 30.461901889827104,
+   "planner_reading_minutes": 31.438982710092482,
+   "generic_dropout": 0.07177322074788903,
+   "all_at_once_dropout": 0.13811821471652594,
+   "planner_dropout": 0.11158021712907117,
+   "planner_reading_dropout": 0.11519903498190591
+  },
+  {
+   "burden": 0.7,
+   "flag_sensitivity": 0.6,
+   "app_vs_trial": 0.8,
+   "generic_worst": 0.44857609333940407,
+   "all_at_once_worst": 0.4823532433597398,
+   "planner_worst": 0.48934660528802765,
+   "planner_reading_worst": 0.5330773816146446,
+   "generic_minutes": 31.372036262203626,
+   "all_at_once_minutes": 32.87017666201766,
+   "planner_minutes": 31.18607624360762,
+   "planner_reading_minutes": 35.62558112505811,
+   "generic_dropout": 0.09344490934449093,
+   "all_at_once_dropout": 0.12761506276150628,
+   "planner_dropout": 0.11645746164574616,
+   "planner_reading_dropout": 0.13110181311018132
+  },
+  {
+   "burden": 0.7,
+   "flag_sensitivity": 0.6,
+   "app_vs_trial": 1.0,
+   "generic_worst": 0.4568984823749729,
+   "all_at_once_worst": 0.5075895836295665,
+   "planner_worst": 0.5109167361140948,
+   "planner_reading_worst": 0.5588002281440821,
+   "generic_minutes": 23.797071129707113,
+   "all_at_once_minutes": 28.75610181311018,
+   "planner_minutes": 27.06735239423524,
+   "planner_reading_minutes": 31.387726638772662,
+   "generic_dropout": 0.06694560669456066,
+   "all_at_once_dropout": 0.11436541143654114,
+   "planner_dropout": 0.10390516039051603,
+   "planner_reading_dropout": 0.1192468619246862
+  },
+  {
+   "burden": 0.7,
+   "flag_sensitivity": 0.75,
+   "app_vs_trial": 0.8,
+   "generic_worst": 0.463817107500115,
+   "all_at_once_worst": 0.5046256981843543,
+   "planner_worst": 0.5182927656158222,
+   "planner_reading_worst": 0.544431041268357,
+   "generic_minutes": 33.805285868392666,
+   "all_at_once_minutes": 36.98462783171521,
+   "planner_minutes": 34.40641855447681,
+   "planner_reading_minutes": 37.051510248112194,
+   "generic_dropout": 0.0964401294498382,
+   "all_at_once_dropout": 0.15016181229773462,
+   "planner_dropout": 0.12750809061488674,
+   "planner_reading_dropout": 0.13592233009708737
+  },
+  {
+   "burden": 0.7,
+   "flag_sensitivity": 0.75,
+   "app_vs_trial": 1.0,
+   "generic_worst": 0.4712879151862624,
+   "all_at_once_worst": 0.5353219494899616,
+   "planner_worst": 0.5456704536127451,
+   "planner_reading_worst": 0.5753052279362957,
+   "generic_minutes": 25.401833872707655,
+   "all_at_once_minutes": 32.66208198489752,
+   "planner_minutes": 30.237864077669904,
+   "planner_reading_minutes": 32.93122977346278,
+   "generic_dropout": 0.06925566343042071,
+   "all_at_once_dropout": 0.13527508090614887,
+   "planner_dropout": 0.1145631067961165,
+   "planner_reading_dropout": 0.12362459546925567
+  },
+  {
+   "burden": 0.7,
+   "flag_sensitivity": 0.9,
+   "app_vs_trial": 0.8,
+   "generic_worst": 0.47145090040963233,
+   "all_at_once_worst": 0.5178452466851571,
+   "planner_worst": 0.5409564016978469,
+   "planner_reading_worst": 0.5515329129378659,
+   "generic_minutes": 35.33624849215923,
+   "all_at_once_minutes": 40.30885605146763,
+   "planner_minutes": 36.87801568154403,
+   "planner_reading_minutes": 38.082780458383596,
+   "generic_dropout": 0.10072376357056695,
+   "all_at_once_dropout": 0.17370325693606756,
+   "planner_dropout": 0.13751507840772015,
+   "planner_reading_dropout": 0.1405307599517491
+  },
+  {
+   "burden": 0.7,
+   "flag_sensitivity": 0.9,
+   "app_vs_trial": 1.0,
+   "generic_worst": 0.47922993495140975,
+   "all_at_once_worst": 0.5528489968655259,
+   "planner_worst": 0.5726730349452972,
+   "planner_reading_worst": 0.5838224093174806,
+   "generic_minutes": 26.414857257740245,
+   "all_at_once_minutes": 35.90294531564133,
+   "planner_minutes": 32.70406111781263,
+   "planner_reading_minutes": 33.853287092882994,
+   "generic_dropout": 0.07177322074788903,
+   "all_at_once_dropout": 0.15621230398069963,
+   "planner_dropout": 0.12424607961399277,
+   "planner_reading_dropout": 0.1272617611580217
+  }
+ ],
+ "plan": {
+  "active": [
+   "sleep",
+   "social"
+  ],
+  "queue": [
+   "activation"
+  ],
+  "clusters": [
+   [
+    "sleep",
+    "low_mood"
+   ],
+   [
+    "social_anxiety"
+   ]
+  ],
+  "why": [
+   "low_mood: shares processes with sleep (overlap 0.47); the sleep programme reaches it (47%); its own programme follows if the check still says so.",
+   "sleep leads its cluster ['sleep', 'low_mood']: highest leverage (severity x what it shares).",
+   "2 separate tracks: concerns that share little are not forced into one programme."
+  ]
+ }
+}

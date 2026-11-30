@@ -20,7 +20,12 @@ python -m soulcal haptics --out examples/demo_out       # tuning the pulse to th
 python -m soulcal anchors --out examples/demo_out       # voice-and-body signatures, alone and inside the engine
 python -m soulcal understanding --out examples/demo_out # the understanding layer, people from open ESM data
 python -m soulcal lenses --out examples/demo_out        # one reading in four lenses, goals, sharing, weekly overview
+python -m soulcal care --out examples/demo_out          # two layers of care: care graph, a plan, 12-week simulation
 ```
+
+Two layers of care (docs/33): `care.layer1_offers(state, ...)` for everyone; `care.plan(care.Intake(flags, scores))`
+for people who go deeper, `care.suggest_from_readings(states, nights, calm_now)` for problems to ask about, and
+`care.review(...)` every two weeks; `care.graph()` exports the care graph.
 
 Voice-and-body signatures (docs/29): `engine.enroll(x)`, `engine.anchor(x)`, `engine.tag("tense", x)`, then
 `Reading(..., voice_features=x)`; the signature becomes the engine's voice channel.

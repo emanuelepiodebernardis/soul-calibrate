@@ -61,6 +61,9 @@ repository records the date of each part.
 21. **The app and Calm now:** nine screens joining reading, lens, questions, calm, challenges, the week and the bridge
    to people; a Calm now button on every screen that starts the learned rhythm at once, never held out, with its
    outcomes kept apart from automatic pulses. → `docs/32`, `support.calm_now`
+22. **Two layers of care:** a care graph of concerns, processes, techniques, programmes and checks; light help for
+   everyone (Layer 1) and flags, checks, clusters, a queue and reviews for people who go deeper (Layer 2), with a
+   12-week simulation calibrated on published effects. → `docs/33`, `care.py`, `care_sim.py`
 
 ## Credits
 

@@ -154,3 +154,21 @@ Compiled by Emanuele De Bernardis, November 2026. Grouped by the module that use
 - Homan, K. (2026). Designing for distressed users: why mental health apps shouldn't follow every UI fashion. Smashing Magazine.
 - SAMHSA trauma-informed principles (safety; trustworthiness and transparency; peer support; collaboration; empowerment, voice and choice; cultural issues), as applied to mental-health conversational agents in Kollig et al. (2026), JMIR Mental Health 13:e77876.
 - Design critiques of Co-Star and Finch (Pratt Institute IXD, 2023-2025): minimalist journal feel; stark black and white found depressing; progressive disclosure in onboarding.
+
+## Two layers of care (docs/33)
+
+- Linardon, J., Torous, J., Firth, J., Cuijpers, P., Messer, M. & Fuller-Tyszkiewicz, M. (2024). Current evidence on the efficacy of mental health smartphone apps for symptoms of depression and anxiety. A meta-analysis of 176 randomized controlled trials. World Psychiatry 23(1), 139-149.
+- Buntrock, C., Harrer, M., Sprenger, A. A. et al. (2024). Psychological interventions to prevent the onset of major depression in adults: a systematic review and individual participant data meta-analysis. The Lancet Psychiatry.
+- Weisz, J. R., Chorpita, B. F., Palinkas, L. A. et al. (2012). Testing standard and modular designs for psychotherapy treating depression, anxiety, and conduct problems in youth. Archives of General Psychiatry 69(3), 274-282.
+- Johansson, R., Sjöberg, E., Sjögren, M. et al. (2012). Tailored vs. standardized internet-based cognitive behavior therapy for depression and comorbid symptoms: a randomized controlled trial. PLoS ONE 7(5), e36905.
+- Barlow, D. H., Farchione, T. J., Bullis, J. R. et al. (2017). The Unified Protocol for transdiagnostic treatment of emotional disorders compared with diagnosis-specific protocols for anxiety disorders: a randomized clinical trial. JAMA Psychiatry 74(9), 875-884.
+- Titov, N., Dear, B. F., Schwencke, G. et al. (2011). Transdiagnostic internet treatment for anxiety and depression: a randomised controlled trial. Behaviour Research and Therapy 49, 441-452.
+- Hayes, S. C. & Hofmann, S. G. (2021). "Third-wave" cognitive and behavioral therapies and the emergence of a process-based approach to intervention in psychiatry. World Psychiatry 20(3).
+- Henry, A. L., Miller, C. B., Emsley, R. et al. Insomnia as a mediating therapeutic target for depressive symptoms: a sub-analysis of participant data from two large randomized controlled trials of a digital sleep intervention. Journal of Sleep Research, doi:10.1111/jsr.13140.
+- Freeman, D., Sheaves, B., Goodwin, G. M. et al. (2017). The effects of improving sleep on mental health (OASIS): a randomised controlled trial with mediation analysis. The Lancet Psychiatry 4(10), 749-758.
+- Pauley, D., Cuijpers, P., Papola, D., Miguel, C. & Karyotaki, E. (2021). Two decades of digital interventions for anxiety disorders: a systematic review and meta-analysis of treatment effectiveness. Psychological Medicine.
+- Connor, K. M., Kobak, K. A., Churchill, L. E., Katzelnick, D. & Davidson, J. R. (2001). Mini-SPIN: a brief screening assessment for generalized social anxiety disorder. Depression and Anxiety.
+- van Straten, A., Hill, J., Richards, D. A. & Cuijpers, P. (2015). Stepped care treatment delivery for depression: a systematic review and meta-analysis. Psychological Medicine 45(2), 231-246.
+- Bastiaansen, J. A., Ornée, D. A., Meurs, M. & Oldehinkel, A. J. (2022). An evaluation of the efficacy of two add-on ecological momentary intervention modules for depression in a pragmatic randomized controlled trial (ZELF-i). Psychological Medicine 52(13).
+- Karyotaki, E., Kleiboer, A., Smit, F. et al. (2015). Predictors of treatment dropout in self-guided web-based interventions for depression: an individual patient data meta-analysis. Psychological Medicine 45(13), 2717-2726.
+- Symptom network studies with insomnia as a bridge between depression and anxiety, e.g. Macau residents during COVID-19 (PMC9112609); nurses with night shifts (PMC9760836).

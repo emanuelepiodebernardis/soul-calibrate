@@ -11,12 +11,12 @@ simulation code and results in `sim/`, and the engine in `engine/soulcal/` with 
 | `graph.json` | the graph data (nodes, links, communities) |
 | `build_map.py` | rebuilds `map.html` from `graph.json` with a precomputed layout |
 
-At the last build (round 13): 1574 nodes, 4767 links, 73 communities (69 with three or more nodes), from 53 documents
-and 50 code files: the docs, the simulation and the `soulcal` engine.
+At the last build (round 14): 1868 nodes, 5397 links, 79 communities (71 with three or more nodes), from 56 documents
+and 63 code files: the docs, the simulation and the `soulcal` engine.
 
 ## What the graph found
 
-Built thirteen times while the project grew; each round pointed at the next fix.
+Built fourteen times while the project grew; each round pointed at the next fix.
 
 | Round | What the graph showed | What was done |
 | --- | --- | --- |
@@ -33,10 +33,11 @@ Built thirteen times while the project grew; each round pointed at the next fix.
 | 11 (+ understanding yourself) | docs/30 links 19 areas (196 links). The understanding layer splits into four areas: the concept (from the conversation with Nightlet's founder), its code (`NeedGate`, `prompt`), its results on 462 real people, and a new area for people who do not know what they feel, joined to the evidence on emotional granularity and to the risks of cold start. Answer reliability sits next to SOUL-Bench and the engine core: answers are now weighed by how much each person's answers can be trusted, not taken as truth. Still open: all effects are simulated on real profiles; the reading gains only 4-5 points, so the value is in better answers and in the person, to be measured in E37–E43 | `understanding.py`, `understanding_sim.py`, `AnswerReliability`, `compose`, `body_first`, E37–E43 |
 | 12 (+ lenses, goals and sharing) | docs/31 links 15 areas (151 links). Two new areas: the four lenses, joined to the understanding layer, to people who do not know what they feel and to the risks (a lens must never predict); and the evidence on anxiety or excitement (athletes, reappraisal, constructed emotion), joined to the understanding results. The lens code sits with the engine's commands. Still open: no lens has been tried on people; reappraisal effects are small (d = 0.23) and must be measured (E44–E46) | `presentation.py`, `settings_check`, E44–E46 |
 | 13 (+ cards and stars as people read them, one loop, who decides) | docs/31 links 25 areas (305 links, from 151 into 15). The symbolic lenses merge with the reflection layer that was there from the start (`astro.py`, "the reflection layer never feeds the reading", the separation battery, the Barnum effect, answer reliability): astrology was already a guarded mirror, now it also says the reading. Sharing merges with the question-budget presets and user controls into one area, autonomy. The tarot cards join the understanding results and the people who do not know what they feel; the lens-session code joins the signature and engine-input code, the traditions code joins the astrology code. Two areas split out of the old ones (cold start and reading audit; drift and life change). Still open: the pull of a symbolic lens on answers, the mirror and the "why" must be measured on people (E47, E48) | `traditions.py`, `lens_session.py`, `SoulEngine.answer(weight)`, `lens_pull_check`, E47–E48 |
+| 14 (+ two layers of care) | The care work forms six areas of its own (care graph, the doc and its results, planner code, simulation code, Calm now and entry points, and one joining the app, the bridge to people and the need gate), linked to 26 existing areas by 96 links: affect labelling and alarm fatigue, HRV biofeedback and the breathing pacer, Calm now, the weekly overview, the bridge to people, routine outcome monitoring, micro-randomised trials, the lenses. One gap: the engine's reading fed nothing into the care planner, which took suggested problems as input but had no code producing them. Re-extracting changed documents gave sparser nodes than earlier rounds, so their round-13 nodes were kept beside the new ones | `care.suggest_from_readings` (readings, nights and Calm now presses -> problems to ask about, never added), the care graph put into the project graph and bridged by hand to the concepts it reuses (INFERRED edges), E49–E54 |
 
 Still only on paper (no code yet): the enrollment and anchor screens in the app (their logic is in `anchors.py`), the reading audit batteries, the
 private cohort pilot, the measured effect and tuning of the pulse (E32, E34), voice check-ins on real people
-(E33), signatures on real people (E35, E36), the understanding layer, the scaffolded questions, the lenses, the mirror and the explanations on real people (E37–E48), the micro-randomised trials, and running the real-voice check (E31,
+(E33), signatures on real people (E35, E36), the understanding layer, the scaffolded questions, the lenses, the mirror and the explanations on real people (E37–E48), the micro-randomised trials, the two layers of care on people (E49–E54), and running the real-voice check (E31,
 ready in `realvoice/`). Most need real users or Nightlet's app; E31 only needs public speech data and a GPU.
 
 ## Rebuild

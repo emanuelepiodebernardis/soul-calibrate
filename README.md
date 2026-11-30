@@ -277,6 +277,24 @@ app reaches you, before a challenge, and when hard days last. A **Calm now** but
 starts a breathing pacer at the person's learned rhythm, or a slow heartbeat on the wrist below their heart rate,
 with no reading, no cap and no hold-out. Pressing it often suggests calling someone. → [docs/32-the-app.md](docs/32-the-app.md)
 
+### Two layers of care: keeping an eye, and going deeper
+
+Apps for depression help people with symptoms far more than anyone (g = 0.52 vs 0.21 across 176 trials). So the
+app has two layers on one knowledge graph of concerns, processes, techniques, programmes and checks.
+**Layer 1** gives everyone the light form of each technique (name it, Calm now, a tip when awake at night, one
+small action, Drafts, the week). **Layer 2** is for people who know they have a problem or want to look at one:
+they flag sleep, low mood, worry, social anxiety, panic or stress; a short validated check confirms each flag;
+problems that share causes are treated together (sleep first when sleep and low mood go together), problems that
+do not are separate tracks (social anxiety apart from sleep); at most two programmes at once, a review every two
+weeks, a person when there is no progress by week 6, and any sign of risk goes to people. In a 12-week
+simulation built from published effects (it reproduces its four calibration targets), flags beat one generic
+programme (0.53 vs 0.45 on the worst problem, 0.73 vs 0.59 with three or more), the planner loses fewer people
+than every programme at once (19% vs 25% with three or more), and adding the problems the reading suggests gives
+the most (0.56; 0.77 with three or more). The graph's order alone adds little: its value is in coverage, the
+sleep-first rule and structure. → [docs/33-two-layers-of-care.md](docs/33-two-layers-of-care.md)
+
+![Two layers of care](sim/results/fig14_care.png)
+
 ### Tuning the pulse to each person
 
 Products that calm with vibration are triggered on demand (doppel, TouchPoints, Apollo) or automatically against a
@@ -305,6 +323,8 @@ in a JSON file on the phone.
 | `channels_sim`, `haptics_sim` | synthetic checks: voice, words, face and body; voice check-ins; tuning the pulse | [27](docs/27-voice-and-vibration.md) |
 | `traditions` | the tarot (Waite-Smith: suits, elements, reversals, spreads, a card for each confirmed feeling) and astrology (elements, modalities, sun and moon) as their audience reads them; the sign beside the person's data element | [31](docs/31-lenses-goals-and-sharing.md) |
 | `lens_session` | the loop joined: engine reading, lens, why it rests on, answers weighed per lens, "not me" | [31](docs/31-lenses-goals-and-sharing.md) |
+| `care` | the care graph (concerns, processes, techniques, programmes, checks); Layer-1 light offers; the Layer-2 planner (flags, checks, clusters, leverage, at most two at once, review every two weeks, risk to people) | [33](docs/33-two-layers-of-care.md) |
+| `care_sim` | 12 weeks, six designs of care, calibrated on published effects; ablations, sleep first vs mood first, sensitivity | [33](docs/33-two-layers-of-care.md) |
 | `presentation` | one reading in four lenses (science, feeling, cards, zodiac), goals and sharing that calibrate the engine, the direction question and reappraisal before a challenge, the weekly overview as score and memory | [31](docs/31-lenses-goals-and-sharing.md) |
 | `understanding` | understanding layer: need gate, granularity index, reflective prompts with an optional lens; for people who do not know what they feel, questions on what it is like, body first and answer reliability; checked on 462 people from open ESM data | [30](docs/30-understanding-layer.md) |
 | `anchors.SignatureModel` | voice-and-body signatures from one fixed sentence: enrollment, daily anchor, tagged readings; what changes in the person | [29](docs/29-voice-signatures.md) |
@@ -342,7 +362,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
 - **Reading audit:** the language model writes the reading but never decides it. → [docs/14](docs/14-reading-audit.md)
 - **Privacy and regulation:** personal learning on the device, shared training only with separate consent;
   emotion recognition is high-risk under the EU AI Act. → [docs/09](docs/09-privacy-and-regulation.md)
-- **Experiment plan:** E1–E48, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
+- **Experiment plan:** E1–E54, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
 
 ## 7. What is not done yet
 
@@ -350,15 +370,16 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
   generated audio, signatures included (RAVDESS actors read the same sentences in every emotion); it needs a machine
 with internet to download emotion2vec+ and RAVDESS: `realvoice/`.
 - **The pulse's effect.** It is assumed in the checks; it has to be measured on a consenting cohort (E32), with
-  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48).
+  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), and the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54).
 - **Still on paper:** the enrollment screens in the app (the logic is in `anchors.py`), the reading audit batteries, the cohort pilot, the
   micro-randomised trials, support for "low", and an engine with more than four states (`detail.py` works on top).
 
 ## 8. How the ideas connect: knowledge graph
 
-The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 1,574 concepts and
-4,767 links across documents and code, grouped into areas. Read left to right: where an idea comes from
-(evidence), how it becomes part of the loop, how it is evaluated, and where it is built in code. Each circle is an
+The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 1,868 concepts and
+5,397 links across documents and code, grouped into areas. Read left to right: where an idea comes from
+(evidence), how it becomes part of the loop, the two layers of care built on it, how it is evaluated, and where it
+is built in code. Each circle is an
 area, each line the links between two areas (thicker = more); every area's two strongest links are drawn, so none is
 left without a line, and arcs on the left of a column join areas of the same group.
 
@@ -368,7 +389,7 @@ Each round of the graph pointed at the next fix: active questions turned out to 
 (so answer rate is the first metric); the situation memory and the personal head were joined; the coarse-to-fine
 question and the glucose-monitor idea got code and a test; the pulse and then voice and vibration became among the most
 connected documents, because they are where the reading, the budget and the evaluation meet; the voice-and-body signature moved from beside the engine to one of its bridges (docs/29: 100 links into 20 areas);
-the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; the lenses, goals and sharing (docs/31) added two areas; in the last round the symbolic lenses merged with the reflection layer and its guardrails that were there from the start, and sharing with the question budget, so the lenses were joined to the engine instead of built beside it. **Open the interactive map
+the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; the lenses, goals and sharing (docs/31) added two areas; in the last round the symbolic lenses merged with the reflection layer and its guardrails that were there from the start, and sharing with the question budget, so the lenses were joined to the engine instead of built beside it. The latest round added the two layers of care as their own column: the care graph (concerns, processes, programmes, checks) is linked to affect labelling, HRV biofeedback and Calm now, the weekly overview, the bridge to people, outcome monitoring and micro-randomised trials that were already in the project; the graph showed that nothing joined the reading to the care planner, so `care.suggest_from_readings` now turns the engine's own readings, nights and Calm now presses into problems to *ask* about. **Open the interactive map
 [`graph/map.html`](graph/map.html)** (works offline) to follow any concept to its sources and its code.
 → [graph/README.md](graph/README.md), [graph/GRAPH_REPORT.md](graph/GRAPH_REPORT.md)
 
@@ -403,6 +424,7 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | | | [30 Understanding layer](docs/30-understanding-layer.md) |
 | | | [31 Lenses, goals and sharing](docs/31-lenses-goals-and-sharing.md) |
 | | | [32 The app](docs/32-the-app.md) |
+| | | [33 Two layers of care](docs/33-two-layers-of-care.md) |
 
 Start with `docs/00-problem.md`, then follow the links, or start from the map.
 
@@ -420,7 +442,7 @@ python run_user_control.py --seeds 5 --out results  # chosen hours, free notes, 
 python run_states.py --seeds 5 --out results        # four vs eight states
 python run_progressive.py --seeds 5 --out results   # coarse to fine
 cd ../engine
-python -m pytest -q tests                           # 32 tests
+python -m pytest -q tests                           # 40 tests
 python -m soulcal demo --out examples/demo_out      # today vs the engine
 python -m soulcal archetypes --out examples/demo_out
 python -m soulcal support --out examples/demo_out   # when the bracelet pulses
@@ -429,10 +451,12 @@ python -m soulcal haptics --out examples/demo_out   # tuning the pulse
 python -m soulcal anchors --out examples/demo_out   # voice-and-body signatures, alone and in the engine
 python -m soulcal understanding --out examples/demo_out   # the understanding layer and the answers, 462 people from open data
 python -m soulcal lenses --out examples/demo_out   # one reading in four lenses, goals, sharing, the weekly overview
+python -m soulcal care --out examples/demo_out     # two layers of care: the care graph, a plan, the 12-week simulation
 python -m soulcal bench --readings my.csv           # SOUL-Bench on your own readings
 cd ../sim && python plot_support.py && python plot_channels.py && python plot_anchors.py && python plot_understanding.py ../engine/soulcal/data/esm_profiles.json ../engine/examples/demo_out/understanding.json results/fig11_understanding_layer.png
 python plot_answers.py ../engine/examples/demo_out/understanding.json results/fig12_answers.png
-python plot_sharing.py ../engine/examples/demo_out/lenses.json results/fig13_sharing.png   # figures 8-13
+python plot_sharing.py ../engine/examples/demo_out/lenses.json results/fig13_sharing.png
+python plot_care.py ../engine/examples/demo_out/care.json results/fig14_care.png   # figures 8-14
 cd .. && python -m pytest -q realvoice/tests            # E31 protocol, no download
 python realvoice/e31_real_voice.py --data path/to/RAVDESS --encoder emotion2vec   # E31 on real voice
 python graph/build_overview.py                      # graph overview image

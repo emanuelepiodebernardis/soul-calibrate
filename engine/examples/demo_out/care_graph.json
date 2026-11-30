@@ -1,0 +1,632 @@
+{
+ "nodes": [
+  {
+   "id": "process:sleep_disruption",
+   "type": "process",
+   "label": "Sleep that is short, broken or at irregular times"
+  },
+  {
+   "id": "process:low_reward",
+   "type": "process",
+   "label": "Fewer rewarding moments; withdrawing from what used to help"
+  },
+  {
+   "id": "process:repetitive_thinking",
+   "type": "process",
+   "label": "Worry about what may come, rumination about what was"
+  },
+  {
+   "id": "process:avoidance",
+   "type": "process",
+   "label": "Staying away from what is feared, which keeps the fear"
+  },
+  {
+   "id": "process:hyperarousal",
+   "type": "process",
+   "label": "A body that stays on alert: fast heart, tension, startle"
+  },
+  {
+   "id": "process:low_awareness",
+   "type": "process",
+   "label": "Finding it hard to tell feelings apart or name them"
+  },
+  {
+   "id": "measure:ISI",
+   "type": "measure",
+   "label": "Insomnia Severity Index"
+  },
+  {
+   "id": "measure:PHQ-9",
+   "type": "measure",
+   "label": "Patient Health Questionnaire"
+  },
+  {
+   "id": "measure:GAD-7",
+   "type": "measure",
+   "label": "Generalized Anxiety Disorder scale"
+  },
+  {
+   "id": "measure:Mini-SPIN",
+   "type": "measure",
+   "label": "Mini Social Phobia Inventory"
+  },
+  {
+   "id": "measure:PDSS-SR",
+   "type": "measure",
+   "label": "Panic Disorder Severity Scale, self-report"
+  },
+  {
+   "id": "measure:PSS-10",
+   "type": "measure",
+   "label": "Perceived Stress Scale"
+  },
+  {
+   "id": "technique:affect_labeling",
+   "type": "technique",
+   "label": "affect labeling",
+   "layer1": "Name it: one word for what you feel, chosen by you",
+   "clinical_gate": false
+  },
+  {
+   "id": "technique:resonance_breathing",
+   "type": "technique",
+   "label": "resonance breathing",
+   "layer1": "Calm now: the bracelet paces about six breaths a minute",
+   "clinical_gate": false
+  },
+  {
+   "id": "technique:weekly_feedback",
+   "type": "technique",
+   "label": "weekly feedback",
+   "layer1": "The week: patterns, never grades, ending in one concrete step",
+   "clinical_gate": false
+  },
+  {
+   "id": "technique:stimulus_control",
+   "type": "technique",
+   "label": "stimulus control",
+   "layer1": "Awake for a while? Get up, low light, come back when sleepy",
+   "clinical_gate": false
+  },
+  {
+   "id": "technique:sleep_diary",
+   "type": "technique",
+   "label": "sleep diary",
+   "layer1": "Sleep from the bracelet, shown without a score",
+   "clinical_gate": false
+  },
+  {
+   "id": "technique:sleep_restriction",
+   "type": "technique",
+   "label": "sleep restriction",
+   "layer1": null,
+   "clinical_gate": true
+  },
+  {
+   "id": "technique:activity_scheduling",
+   "type": "technique",
+   "label": "activity scheduling",
+   "layer1": "One small action that lifted you before",
+   "clinical_gate": false
+  },
+  {
+   "id": "technique:worry_time",
+   "type": "technique",
+   "label": "worry time",
+   "layer1": "Drafts: write it now, keep it, read it tomorrow",
+   "clinical_gate": false
+  },
+  {
+   "id": "technique:cognitive_restructuring",
+   "type": "technique",
+   "label": "cognitive restructuring",
+   "layer1": null,
+   "clinical_gate": false
+  },
+  {
+   "id": "technique:social_exposure",
+   "type": "technique",
+   "label": "social exposure",
+   "layer1": null,
+   "clinical_gate": false
+  },
+  {
+   "id": "technique:interoceptive_exposure",
+   "type": "technique",
+   "label": "interoceptive exposure",
+   "layer1": null,
+   "clinical_gate": true
+  },
+  {
+   "id": "technique:human_support",
+   "type": "technique",
+   "label": "human support",
+   "layer1": "A person or a service, one tap away",
+   "clinical_gate": false
+  },
+  {
+   "id": "programme:sleep",
+   "type": "programme",
+   "label": "Sleep (digital CBT for insomnia)",
+   "effect": 0.76,
+   "source": "Henry et al. 2021, J Sleep Res (Sleepio, insomnia + PHQ-9 >= 10)"
+  },
+  {
+   "id": "programme:activation",
+   "type": "programme",
+   "label": "Behavioural activation",
+   "effect": 0.52,
+   "source": "Linardon et al. 2024: apps, depression, samples with symptoms"
+  },
+  {
+   "id": "programme:worry",
+   "type": "programme",
+   "label": "Worry and generalised anxiety (internet CBT)",
+   "effect": 0.62,
+   "source": "Pauley et al. 2021, Psychol Med: digital, generalised anxiety"
+  },
+  {
+   "id": "programme:social",
+   "type": "programme",
+   "label": "Social anxiety (internet CBT with exposure)",
+   "effect": 0.76,
+   "source": "Pauley et al. 2021, Psychol Med: digital, social anxiety"
+  },
+  {
+   "id": "programme:panic",
+   "type": "programme",
+   "label": "Panic (internet CBT with interoceptive exposure)",
+   "effect": 1.08,
+   "source": "Pauley et al. 2021, Psychol Med: digital, panic disorder"
+  },
+  {
+   "id": "programme:stress",
+   "type": "programme",
+   "label": "Stress (breathing biofeedback and worry time)",
+   "effect": 0.4,
+   "source": "assumption: small acute effects of apps on stress (Linardon et al. 2024, Health Psychol Rev); HRV biofeedback g = 0.83 in elevated samples (Goessl 2017)"
+  },
+  {
+   "id": "concern:sleep",
+   "type": "concern",
+   "label": "I sleep badly"
+  },
+  {
+   "id": "concern:low_mood",
+   "type": "concern",
+   "label": "I feel low, things have lost their taste"
+  },
+  {
+   "id": "concern:worry",
+   "type": "concern",
+   "label": "I worry a lot and can't stop"
+  },
+  {
+   "id": "concern:social_anxiety",
+   "type": "concern",
+   "label": "Being with people makes me anxious"
+  },
+  {
+   "id": "concern:panic",
+   "type": "concern",
+   "label": "I have sudden waves of panic"
+  },
+  {
+   "id": "concern:stress",
+   "type": "concern",
+   "label": "I'm under constant stress"
+  }
+ ],
+ "links": [
+  {
+   "source": "technique:affect_labeling",
+   "target": "process:low_awareness",
+   "relation": "works_on",
+   "weight": 1.0
+  },
+  {
+   "source": "technique:affect_labeling",
+   "target": "process:hyperarousal",
+   "relation": "works_on",
+   "weight": 0.3
+  },
+  {
+   "source": "technique:resonance_breathing",
+   "target": "process:hyperarousal",
+   "relation": "works_on",
+   "weight": 1.0
+  },
+  {
+   "source": "technique:weekly_feedback",
+   "target": "process:low_awareness",
+   "relation": "works_on",
+   "weight": 0.6
+  },
+  {
+   "source": "technique:weekly_feedback",
+   "target": "process:low_reward",
+   "relation": "works_on",
+   "weight": 0.3
+  },
+  {
+   "source": "technique:stimulus_control",
+   "target": "process:sleep_disruption",
+   "relation": "works_on",
+   "weight": 1.0
+  },
+  {
+   "source": "technique:sleep_diary",
+   "target": "process:sleep_disruption",
+   "relation": "works_on",
+   "weight": 0.4
+  },
+  {
+   "source": "technique:sleep_restriction",
+   "target": "process:sleep_disruption",
+   "relation": "works_on",
+   "weight": 1.2
+  },
+  {
+   "source": "technique:activity_scheduling",
+   "target": "process:low_reward",
+   "relation": "works_on",
+   "weight": 1.0
+  },
+  {
+   "source": "technique:activity_scheduling",
+   "target": "process:avoidance",
+   "relation": "works_on",
+   "weight": 0.3
+  },
+  {
+   "source": "technique:worry_time",
+   "target": "process:repetitive_thinking",
+   "relation": "works_on",
+   "weight": 1.0
+  },
+  {
+   "source": "technique:worry_time",
+   "target": "process:sleep_disruption",
+   "relation": "works_on",
+   "weight": 0.3
+  },
+  {
+   "source": "technique:cognitive_restructuring",
+   "target": "process:repetitive_thinking",
+   "relation": "works_on",
+   "weight": 0.8
+  },
+  {
+   "source": "technique:cognitive_restructuring",
+   "target": "process:avoidance",
+   "relation": "works_on",
+   "weight": 0.3
+  },
+  {
+   "source": "technique:social_exposure",
+   "target": "process:avoidance",
+   "relation": "works_on",
+   "weight": 1.0
+  },
+  {
+   "source": "technique:social_exposure",
+   "target": "process:hyperarousal",
+   "relation": "works_on",
+   "weight": 0.3
+  },
+  {
+   "source": "technique:interoceptive_exposure",
+   "target": "process:hyperarousal",
+   "relation": "works_on",
+   "weight": 0.8
+  },
+  {
+   "source": "technique:interoceptive_exposure",
+   "target": "process:avoidance",
+   "relation": "works_on",
+   "weight": 0.6
+  },
+  {
+   "source": "programme:sleep",
+   "target": "technique:stimulus_control",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:sleep",
+   "target": "technique:sleep_restriction",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:sleep",
+   "target": "technique:sleep_diary",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:sleep",
+   "target": "technique:worry_time",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:activation",
+   "target": "technique:activity_scheduling",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:activation",
+   "target": "technique:weekly_feedback",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:worry",
+   "target": "technique:worry_time",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:worry",
+   "target": "technique:cognitive_restructuring",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:worry",
+   "target": "technique:resonance_breathing",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:social",
+   "target": "technique:social_exposure",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:social",
+   "target": "technique:cognitive_restructuring",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:panic",
+   "target": "technique:interoceptive_exposure",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:panic",
+   "target": "technique:cognitive_restructuring",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:stress",
+   "target": "technique:resonance_breathing",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:stress",
+   "target": "technique:worry_time",
+   "relation": "uses"
+  },
+  {
+   "source": "programme:stress",
+   "target": "technique:activity_scheduling",
+   "relation": "uses"
+  },
+  {
+   "source": "concern:sleep",
+   "target": "measure:ISI",
+   "relation": "checked_by"
+  },
+  {
+   "source": "concern:sleep",
+   "target": "programme:sleep",
+   "relation": "treated_by"
+  },
+  {
+   "source": "concern:sleep",
+   "target": "process:sleep_disruption",
+   "relation": "rests_on",
+   "weight": 1.0
+  },
+  {
+   "source": "concern:sleep",
+   "target": "process:hyperarousal",
+   "relation": "rests_on",
+   "weight": 0.5
+  },
+  {
+   "source": "concern:sleep",
+   "target": "process:repetitive_thinking",
+   "relation": "rests_on",
+   "weight": 0.4
+  },
+  {
+   "source": "concern:low_mood",
+   "target": "measure:PHQ-9",
+   "relation": "checked_by"
+  },
+  {
+   "source": "concern:low_mood",
+   "target": "programme:activation",
+   "relation": "treated_by"
+  },
+  {
+   "source": "concern:low_mood",
+   "target": "process:low_reward",
+   "relation": "rests_on",
+   "weight": 1.0
+  },
+  {
+   "source": "concern:low_mood",
+   "target": "process:repetitive_thinking",
+   "relation": "rests_on",
+   "weight": 0.6
+  },
+  {
+   "source": "concern:low_mood",
+   "target": "process:sleep_disruption",
+   "relation": "rests_on",
+   "weight": 0.5
+  },
+  {
+   "source": "concern:low_mood",
+   "target": "process:avoidance",
+   "relation": "rests_on",
+   "weight": 0.4
+  },
+  {
+   "source": "concern:worry",
+   "target": "measure:GAD-7",
+   "relation": "checked_by"
+  },
+  {
+   "source": "concern:worry",
+   "target": "programme:worry",
+   "relation": "treated_by"
+  },
+  {
+   "source": "concern:worry",
+   "target": "process:repetitive_thinking",
+   "relation": "rests_on",
+   "weight": 1.0
+  },
+  {
+   "source": "concern:worry",
+   "target": "process:hyperarousal",
+   "relation": "rests_on",
+   "weight": 0.6
+  },
+  {
+   "source": "concern:worry",
+   "target": "process:sleep_disruption",
+   "relation": "rests_on",
+   "weight": 0.4
+  },
+  {
+   "source": "concern:social_anxiety",
+   "target": "measure:Mini-SPIN",
+   "relation": "checked_by"
+  },
+  {
+   "source": "concern:social_anxiety",
+   "target": "programme:social",
+   "relation": "treated_by"
+  },
+  {
+   "source": "concern:social_anxiety",
+   "target": "process:avoidance",
+   "relation": "rests_on",
+   "weight": 1.0
+  },
+  {
+   "source": "concern:social_anxiety",
+   "target": "process:hyperarousal",
+   "relation": "rests_on",
+   "weight": 0.5
+  },
+  {
+   "source": "concern:social_anxiety",
+   "target": "process:repetitive_thinking",
+   "relation": "rests_on",
+   "weight": 0.4
+  },
+  {
+   "source": "concern:panic",
+   "target": "measure:PDSS-SR",
+   "relation": "checked_by"
+  },
+  {
+   "source": "concern:panic",
+   "target": "programme:panic",
+   "relation": "treated_by"
+  },
+  {
+   "source": "concern:panic",
+   "target": "process:hyperarousal",
+   "relation": "rests_on",
+   "weight": 1.0
+  },
+  {
+   "source": "concern:panic",
+   "target": "process:avoidance",
+   "relation": "rests_on",
+   "weight": 0.7
+  },
+  {
+   "source": "concern:stress",
+   "target": "measure:PSS-10",
+   "relation": "checked_by"
+  },
+  {
+   "source": "concern:stress",
+   "target": "programme:stress",
+   "relation": "treated_by"
+  },
+  {
+   "source": "concern:stress",
+   "target": "process:hyperarousal",
+   "relation": "rests_on",
+   "weight": 0.7
+  },
+  {
+   "source": "concern:stress",
+   "target": "process:repetitive_thinking",
+   "relation": "rests_on",
+   "weight": 0.5
+  },
+  {
+   "source": "concern:stress",
+   "target": "process:sleep_disruption",
+   "relation": "rests_on",
+   "weight": 0.4
+  },
+  {
+   "source": "concern:sleep",
+   "target": "concern:low_mood",
+   "relation": "shares",
+   "weight": 0.47
+  },
+  {
+   "source": "concern:sleep",
+   "target": "concern:worry",
+   "relation": "shares",
+   "weight": 0.75
+  },
+  {
+   "source": "concern:sleep",
+   "target": "concern:stress",
+   "relation": "shares",
+   "weight": 0.84
+  },
+  {
+   "source": "concern:low_mood",
+   "target": "concern:worry",
+   "relation": "shares",
+   "weight": 0.49
+  },
+  {
+   "source": "concern:worry",
+   "target": "concern:social_anxiety",
+   "relation": "shares",
+   "weight": 0.48
+  },
+  {
+   "source": "concern:worry",
+   "target": "concern:stress",
+   "relation": "shares",
+   "weight": 0.92
+  },
+  {
+   "source": "concern:social_anxiety",
+   "target": "concern:panic",
+   "relation": "shares",
+   "weight": 0.83
+  },
+  {
+   "source": "concern:social_anxiety",
+   "target": "concern:stress",
+   "relation": "shares",
+   "weight": 0.49
+  },
+  {
+   "source": "concern:panic",
+   "target": "concern:stress",
+   "relation": "shares",
+   "weight": 0.6
+  }
+ ]
+}

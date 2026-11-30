@@ -54,6 +54,12 @@ Each experiment states the result that would prove the idea wrong. E11–E18 clo
 | E46 | Goal and sharing | cohort | the "understand" goal at equal sharing lowers confusion; people who share little stay | no difference by goal, or people who share little stop ([[31-lenses-goals-and-sharing]]) |
 | E47 | The mirror | cohort, randomised | showing the data element beside the sign stops self-descriptions drifting toward the sign | no drift with the sign alone, or drift even with the mirror ([[31-lenses-goals-and-sharing]]) |
 | E48 | Why and not me | cohort, randomised | "this rests on…" raises trust that the reading makes sense, with a lower "not me" rate over time | no difference in trust or contest rate ([[31-lenses-goals-and-sharing]]) |
+| E49 | Do people flag their real problems? | cohort, Layer 2 | flags agree with ISI, PHQ-9, GAD-7 and Mini-SPIN (sensitivity ≥ 0.7, false flags ≤ 0.1) | flags miss most problems the checks find ([[33-two-layers-of-care]]) |
+| E50 | Burden of programmes at once | cohort, randomised one vs two at a time | engagement falls less than 35% with a second programme, and gains on the worst problem do not drop | completion collapses with two, or one at a time loses nothing ([[33-two-layers-of-care]]) |
+| E51 | Sleep first or mood first | cohort with poor sleep and low mood, randomised order | sleep first improves both ISI and PHQ-9 at 12 weeks more than mood first | mood first is equal or better on PHQ-9 ([[33-two-layers-of-care]]) |
+| E52 | The reading's suggestions | cohort | suggested problems are confirmed by the checks in most cases and people accept them | low precision, or people feel watched ([[33-two-layers-of-care]]) |
+| E53 | Layer 1 below the threshold | cohort, 6 months | light help lowers the share moving into Layer 2 and onsets on the checks | no difference from no Layer 1 ([[33-two-layers-of-care]]) |
+| E54 | Layer 2 benchmark | cohort, randomised waiting arm | target problems improve by g ≈ 0.5 on the checks | g well below 0.3 ([[33-two-layers-of-care]]) |
 
 ## Before the interview (done)
 
