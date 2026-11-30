@@ -52,6 +52,34 @@ flowchart LR
 Every answer, and every one-tap "not quite" (dotted line), improves the next reading of the same person and the
 same kind of moment. The language model only writes the words of a reading; it never decides what the reading is.
 
+The same loop, with everything around it: how inputs enter, which layer handles them, and what comes back.
+
+```mermaid
+flowchart TB
+    subgraph IN[Inputs]
+      I1[Bracelet: heart rate, HRV,<br/>movement, sleep, skin]
+      I2[Expression: voice note,<br/>words, face]
+      I3[Taps: mood field,<br/>'like this?', evening card]
+      I4[Context: goal, lens,<br/>sharing, hours, flags]
+    end
+    I1 --> N[Personal norms and baseline]
+    I2 --> N
+    N --> BA[Body: activation, recovery, load]
+    N --> EX[Expression: which way]
+    BA --> F[Fusion, situation memory,<br/>state map: four states]
+    EX --> F
+    I3 --> F
+    F --> D{Decision: speak, ask, quiet}
+    D --> U[Understanding: lenses, mirror,<br/>words, the week]
+    D --> P[Pulse and Calm now]
+    I4 --> C
+    F --> C[Care: Layer 1 for everyone,<br/>Layer 2 checks, programmes, small steps]
+    C --> A[Asking: open questions as doubts,<br/>the fewest taps that settle the most]
+    A --> I3
+    C --> M[Measuring: moment, week,<br/>validated checks, held-out pulses]
+    M -.-> C
+```
+
 ## 1. The problem
 
 - In the largest in-the-wild smartphone study (560 people), prosody predicted momentary valence at ρ = 0.02.
@@ -381,6 +409,8 @@ in a JSON file on the phone.
 | `presentation` | one reading in four lenses (science, feeling, cards, zodiac), goals and sharing that calibrate the engine, the direction question and reappraisal before a challenge, the weekly overview as score and memory | [31](docs/31-lenses-goals-and-sharing.md) |
 | `understanding` | understanding layer: need gate, granularity index, reflective prompts with an optional lens; for people who do not know what they feel, questions on what it is like, body first and answer reliability; checked on 462 people from open ESM data | [30](docs/30-understanding-layer.md) |
 | `anchors.SignatureModel` | voice-and-body signatures from one fixed sentence: enrollment, daily anchor, tagged readings; what changes in the person | [29](docs/29-voice-signatures.md) |
+| `schema`, `baseline`, `model`, `astro` | readings and profiles (CSV in and out), the rolling personal baseline, the per-user head, the optional astrology layer | [22](docs/22-engine.md) |
+| `synthetic`, `run`, `support_sim`, `anchors_sim`, `understanding_sim` | synthetic people and the demos behind DEMO, SUPPORT, ANCHORS and the understanding layer | [22](docs/22-engine.md), [26](docs/26-when-to-pulse.md), [29](docs/29-voice-signatures.md), [30](docs/30-understanding-layer.md) |
 
 | Engine demo, 20 synthetic people | Accuracy, week 6 | Accuracy when speaking |
 | --- | --- | --- |
@@ -402,7 +432,10 @@ eng.save("user-42.json")                     # stays on the device
 Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/examples/demo_out/PATTERNS.md) ·
 [ARCHETYPES](engine/examples/demo_out/ARCHETYPES.md) · [SUPPORT](engine/examples/demo_out/SUPPORT.md) ·
 [CHANNELS](engine/examples/demo_out/CHANNELS.md) · [HAPTICS](engine/examples/demo_out/HAPTICS.md) ·
-[ANCHORS](engine/examples/demo_out/ANCHORS.md).
+[ANCHORS](engine/examples/demo_out/ANCHORS.md) · [CARE](engine/examples/demo_out/CARE.md) ·
+[LADDER](engine/examples/demo_out/LADDER.md) · [BODY](engine/examples/demo_out/BODY.md) ·
+[ASKING](engine/examples/demo_out/ASKING.md) · [LENSES](engine/examples/demo_out/LENSES.md) ·
+[UNDERSTANDING](engine/examples/demo_out/UNDERSTANDING.md).
 → [docs/22-engine.md](docs/22-engine.md)
 
 ## 6. How it is evaluated and tested
@@ -415,7 +448,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
 - **Reading audit:** the language model writes the reading but never decides it. → [docs/14](docs/14-reading-audit.md)
 - **Privacy and regulation:** personal learning on the device, shared training only with separate consent;
   emotion recognition is high-risk under the EU AI Act. → [docs/09](docs/09-privacy-and-regulation.md)
-- **Experiment plan:** E1–E54, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
+- **Experiment plan:** E1–E66, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
 
 ## 7. What is not done yet
 
@@ -423,7 +456,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
   generated audio, signatures included (RAVDESS actors read the same sentences in every emotion); it needs a machine
 with internet to download emotion2vec+ and RAVDESS: `realvoice/`.
 - **The pulse's effect.** It is assumed in the checks; it has to be measured on a consenting cohort (E32), with
-  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), and the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54).
+  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54), small steps: what small rungs carry, ladder vs programmes, the keystone and offered steps (E55–E58), what the body can say: load vs saliva and hair cortisol, activation vs pleasantness, the mirror (E59–E62), and asking: the mood field, the evening card's default bias, the adaptive check and doubts settled per second (E63–E66).
 - **Still on paper:** the enrollment screens in the app (the logic is in `anchors.py`), the reading audit batteries, the cohort pilot, the
   micro-randomised trials, support for "low", and an engine with more than four states (`detail.py` works on top).
 
