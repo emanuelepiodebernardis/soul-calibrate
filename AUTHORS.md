@@ -64,6 +64,10 @@ repository records the date of each part.
 22. **Two layers of care:** a care graph of concerns, processes, techniques, programmes and checks; light help for
    everyone (Layer 1) and flags, checks, clusters, a queue and reviews for people who go deeper (Layer 2), with a
    12-week simulation calibrated on published effects. → `docs/33`, `care.py`, `care_sim.py`
+23. **Small steps first:** one engine for one problem or many; eight tracks in three rungs, a keystone first step,
+   steps offered only when the last ones are becoming habits, a load ceiling borrowed from sports science, pauses
+   without blame and a rule for "enough", with a one-year simulation and its sensitivity. → `docs/34`,
+   `care_ladder.py`, `care_ladder_sim.py`
 
 ## Credits
 

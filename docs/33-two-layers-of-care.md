@@ -165,6 +165,8 @@ three or more times on 2 days suggests panic. Each is asked about, never added; 
 | E53 | Layer 1 in people below the threshold: does light help prevent the step up? | Share moving to Layer 2 in 6 months; onset on the checks |
 | E54 | Benchmarks: does Layer 2 reach g ≈ 0.5 on its target problems? | Validated checks every two weeks, against a randomised waiting arm |
 
+How much to offer and in what order, week by week, for one problem or many: [[34-small-steps-first]].
+
 ## 8. Limits
 
 * The effect sizes come from trials, often with guidance, screening and motivated volunteers; the model's 80%

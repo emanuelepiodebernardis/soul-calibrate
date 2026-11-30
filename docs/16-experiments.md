@@ -60,6 +60,10 @@ Each experiment states the result that would prove the idea wrong. E11–E18 clo
 | E52 | The reading's suggestions | cohort | suggested problems are confirmed by the checks in most cases and people accept them | low precision, or people feel watched ([[33-two-layers-of-care]]) |
 | E53 | Layer 1 below the threshold | cohort, 6 months | light help lowers the share moving into Layer 2 and onsets on the checks | no difference from no Layer 1 ([[33-two-layers-of-care]]) |
 | E54 | Layer 2 benchmark | cohort, randomised waiting arm | target problems improve by g ≈ 0.5 on the checks | g well below 0.3 ([[33-two-layers-of-care]]) |
+| E55 | How much do small steps carry? | cohort, randomised: rungs 1–2 only vs full programme, 8 weeks | rungs 1–2 reach at least half the programme's gain on the check | well under a third ([[34-small-steps-first]]) |
+| E56 | Ladder vs programmes | cohort with 2+ problems, randomised | engagement at 90 days at least 15 points higher, gain at 120 days not lower | lower gain at 120 days with no engagement benefit ([[34-small-steps-first]]) |
+| E57 | The keystone | cohort with sleep plus mood or worry, randomised first step | a fixed wake-up time first improves PHQ-9 and GAD-7, not only ISI | it only helps sleep ([[34-small-steps-first]]) |
+| E58 | Offered, not imposed | micro-randomised offers | offered steps are accepted and kept more than assigned ones; pauses do not lead to leaving | no difference, or pauses predict leaving ([[34-small-steps-first]]) |
 
 ## Before the interview (done)
 

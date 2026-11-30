@@ -172,3 +172,16 @@ Compiled by Emanuele De Bernardis, November 2026. Grouped by the module that use
 - Bastiaansen, J. A., Ornée, D. A., Meurs, M. & Oldehinkel, A. J. (2022). An evaluation of the efficacy of two add-on ecological momentary intervention modules for depression in a pragmatic randomized controlled trial (ZELF-i). Psychological Medicine 52(13).
 - Karyotaki, E., Kleiboer, A., Smit, F. et al. (2015). Predictors of treatment dropout in self-guided web-based interventions for depression: an individual patient data meta-analysis. Psychological Medicine 45(13), 2717-2726.
 - Symptom network studies with insomnia as a bridge between depression and anxiety, e.g. Macau residents during COVID-19 (PMC9112609); nurses with night shifts (PMC9760836).
+
+## Small steps first (docs/34)
+
+- Baumel, A., Muench, F., Edan, S. & Kane, J. M. (2019). Objective user engagement with mental health apps: systematic search and panel-based usage analysis. Journal of Medical Internet Research 21(9), e14567.
+- Lally, P., van Jaarsveld, C. H. M., Potts, H. W. W. & Wardle, J. (2010). How are habits formed: modelling habit formation in the real world. European Journal of Social Psychology 40(6), 998-1009.
+- Gollwitzer, P. M. & Sheeran, P. (2006). Implementation intentions and goal achievement: a meta-analysis of effects and processes. Advances in Experimental Social Psychology 38, 69-119.
+- Noetel, M., Sanders, T., Gallardo-Gómez, D. et al. (2024). Effect of exercise for depression: systematic review and network meta-analysis of randomised controlled trials. BMJ 384, e075847.
+- Jacka, F. N., O'Neil, A., Opie, R. et al. (2017). A randomised controlled trial of dietary improvement for adults with major depression (the 'SMILES' trial). BMC Medicine 15, 23.
+- Gabbett, T. J. (2016). The training-injury prevention paradox: should athletes be training smarter and harder? British Journal of Sports Medicine 50(5), 273-280.
+- Lutz, W., Hofmann, S. G., Rubel, J. et al. (2014/2017). Patterns of early change and their relationship to outcome and early treatment termination in psychotherapy; early response as predictor of long-term remission.
+- Schleider, J. L. & Weisz, J. R. (2017). Little treatments, promising effects? Meta-analysis of single-session interventions for youth psychiatric problems. Journal of the American Academy of Child & Adolescent Psychiatry 56(2), 107-115.
+- Irregular sleep timing and anxiety and depressive symptoms: World Journal of Biological Psychiatry (2024); wearable cohort of about 23,000 people (2026).
+- Behavioural activation, graded task assignment (Martell, Dimidjian & Herman-Dunn, Behavioral Activation for Depression, 2010).

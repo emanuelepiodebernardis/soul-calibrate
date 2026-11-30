@@ -73,9 +73,25 @@ THEMES = {
     "Selection bias": "eval", "Model-agnostic input": "loop", "Engine demo commands": "code",
     "Lenses code (presentation)": "code",
     "Engine overview and commands": "code", "Signature checks (code)": "code", "Engine baseline and conformal code": "code",
+    "Care graph and small-steps evidence": "care", "Small steps: experiments and Calm now": "care",
+    "Ladder code (small steps first)": "care", "Ladder simulation code": "care", "Ladder rules and drop-out model": "care",
+    "Care and small-steps experiments": "care", "Ladder: steps, habits and what the bracelet sees": "care",
+    "Small steps: tracks, rungs and evidence": "care",
 }
+def short(name: str, n: int = 40) -> str:
+    """Label as drawn: long names are cut so they do not run into the next column."""
+    return name if len(name) <= n else name[: n - 1].rstrip() + "…"
+
+
+def theme(name: str) -> str:
+    """Theme of an area; split areas carry a suffix such as " (2)" or " (file)" after the base name."""
+    while name not in THEMES and " (" in name:
+        name = name.rsplit(" (", 1)[0]
+    return THEMES.get(name, "eval")
+
+
 COLORS = {"why": "#2f7d8c", "loop": "#c4622d", "care": "#2e8b57", "eval": "#6b5ca5", "code": "#8a8478"}
-NAMES = {"why": "Evidence and context", "loop": "The loop: decide, ask, learn, pulse", "care": "Two layers of care",
+NAMES = {"why": "Evidence and context", "loop": "The loop: decide, ask, learn, pulse", "care": "Two layers of care, small steps first",
          "eval": "Evaluation and authorship",
          "code": "Code"}
 
@@ -97,7 +113,7 @@ def main(src: str, out: str) -> None:
         G.add_edge(a, b, weight=k)
     # columns from evidence to code, so the picture reads left to right: where an idea comes from, where it is built
     order = ["why", "loop", "care", "eval", "code"]
-    cols = {t: sorted([c for c in G.nodes if THEMES.get(c, "eval") == t], key=lambda c: -size[c]) for t in order}
+    cols = {t: sorted([c for c in G.nodes if theme(c) == t], key=lambda c: -size[c]) for t in order}
     pos = {}
     for _ in range(4):                                   # barycentre ordering to reduce crossings
         for i, t in enumerate(order):
@@ -105,7 +121,7 @@ def main(src: str, out: str) -> None:
                 pos[c] = (i * 1.0, -j / max(len(cols[t]) - 1, 1))
         for t in order:
             def bary(c):
-                nb = [(pos[n][1], G[c][n]["weight"]) for n in G.neighbors(c) if THEMES.get(n, "eval") != t]
+                nb = [(pos[n][1], G[c][n]["weight"]) for n in G.neighbors(c) if theme(n) != t]
                 return sum(y * k for y, k in nb) / sum(k for _, k in nb) if nb else pos[c][1]
             cols[t] = sorted(cols[t], key=bary, reverse=True)
     for i, t in enumerate(order):
@@ -135,9 +151,9 @@ def main(src: str, out: str) -> None:
         ax.add_patch(PathPatch(path, fc="none", ec="#8f8879", lw=lw, alpha=0.28 + 0.4 * (k / kmax) ** 0.5, zorder=1,
                                capstyle="round"))
     for c in G.nodes:
-        t = THEMES.get(c, "eval")
+        t = theme(c)
         ax.scatter(*pos[c], s=28 * size[c], color=COLORS[t], alpha=0.9, edgecolor="white", linewidth=1.5, zorder=2)
-        ax.text(pos[c][0] + 0.035, pos[c][1], f"{c} ({size[c]})", ha="left", va="center", fontsize=10,
+        ax.text(pos[c][0] + 0.035, pos[c][1], f"{short(c)} ({size[c]})", ha="left", va="center", fontsize=10,
                 color="#2b2925", zorder=3, bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85))
     for i, t in enumerate(order):
         ax.text(i * 1.0, 0.62, NAMES[t], ha="left", fontsize=13, color=COLORS[t], weight="bold")

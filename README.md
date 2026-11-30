@@ -295,6 +295,23 @@ sleep-first rule and structure. → [docs/33-two-layers-of-care.md](docs/33-two-
 
 ![Two layers of care](sim/results/fig14_care.png)
 
+### Small steps first
+
+A person who flags three problems does not get three programmes. Like training for a marathon, Layer 2 starts with
+one small step that already helps (a fixed wake-up time, one small thing that used to feel good, a 10-minute walk),
+written as an if-then sentence, and offers the next only when the current steps happen on 3 days in 7 for two
+weeks. Each step starts at a third of its effort; the week's total grows by at most 30%; at most three steps; a step
+that has become a habit leaves the list; a step that lapses is paused without blame; and the app stops offering when
+what is left would add little. Steps the bracelet can see (the wake-up time, a walk, a breathing session) are
+confirmed without asking, so the weekly question covers only the rest. The engine is the same for one problem or many: what changes is the first step (a
+keystone, the fixed wake-up time, for 71% of people with three or more problems). In a one-year simulation, with one
+problem small steps first gives more at every horizon from 90 days (0.72 vs 0.47 SD at one year); with three or
+more it keeps far more people (87% vs 47% at 90 days), gives less in the first three months and the most at one year
+(1.04 vs 0.96). How much rests on how much small steps carry is shown, and is the first thing to measure.
+→ [docs/34-small-steps-first.md](docs/34-small-steps-first.md)
+
+![Small steps first](sim/results/fig15_ladder.png)
+
 ### Tuning the pulse to each person
 
 Products that calm with vibration are triggered on demand (doppel, TouchPoints, Apollo) or automatically against a
@@ -325,6 +342,8 @@ in a JSON file on the phone.
 | `lens_session` | the loop joined: engine reading, lens, why it rests on, answers weighed per lens, "not me" | [31](docs/31-lenses-goals-and-sharing.md) |
 | `care` | the care graph (concerns, processes, techniques, programmes, checks); Layer-1 light offers; the Layer-2 planner (flags, checks, clusters, leverage, at most two at once, review every two weeks, risk to people) | [33](docs/33-two-layers-of-care.md) |
 | `care_sim` | 12 weeks, six designs of care, calibrated on published effects; ablations, sleep first vs mood first, sensitivity | [33](docs/33-two-layers-of-care.md) |
+| `care_ladder` | small steps first: eight tracks in three rungs, first step by help per effort, readiness, load ceiling, habits, pauses, "enough" | [34](docs/34-small-steps-first.md) |
+| `care_ladder_sim` | one year, ladder vs programmes for one problem or many, at 60/90/120 days and one year; ablations and sensitivity | [34](docs/34-small-steps-first.md) |
 | `presentation` | one reading in four lenses (science, feeling, cards, zodiac), goals and sharing that calibrate the engine, the direction question and reappraisal before a challenge, the weekly overview as score and memory | [31](docs/31-lenses-goals-and-sharing.md) |
 | `understanding` | understanding layer: need gate, granularity index, reflective prompts with an optional lens; for people who do not know what they feel, questions on what it is like, body first and answer reliability; checked on 462 people from open ESM data | [30](docs/30-understanding-layer.md) |
 | `anchors.SignatureModel` | voice-and-body signatures from one fixed sentence: enrollment, daily anchor, tagged readings; what changes in the person | [29](docs/29-voice-signatures.md) |
@@ -425,6 +444,7 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | | | [31 Lenses, goals and sharing](docs/31-lenses-goals-and-sharing.md) |
 | | | [32 The app](docs/32-the-app.md) |
 | | | [33 Two layers of care](docs/33-two-layers-of-care.md) |
+| | | [34 Small steps first](docs/34-small-steps-first.md) |
 
 Start with `docs/00-problem.md`, then follow the links, or start from the map.
 
