@@ -1,5 +1,7 @@
 # 33. Two layers of care: keeping an eye, and going deeper
 
+> **Direction (docs/37).** The techniques here stay; the clinical framing does not. Read "programme" as a path anyone can choose, "check" and "cut-off" as an optional reflection that never gates, and "referral" as signposting. → [docs/37](37-clinically-inspired-open-to-all.md)
+
 SOUL-Calibrate began as a reading: how is this person, right now? Docs 30 to 32 added how the reading is
 understood and shown. This document adds what the app *offers* in return, and it organises everything around
 one finding from the literature: **mental-health apps help people who have symptoms much more than people who

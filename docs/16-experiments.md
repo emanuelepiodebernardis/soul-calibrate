@@ -72,6 +72,8 @@ Each experiment states the result that would prove the idea wrong. E11–E18 clo
 | E64 | The evening card's default bias | micro-randomised: unseen lines blank vs pre-filled | wrong pre-filled lines not accepted more often | wrong lines accepted ([[36-one-tap-many-answers]]) |
 | E65 | The adaptive check | full PHQ-9 / GAD-7 answered; adaptive rule replayed | same cut-off decision in ≥ 95% with half the items or fewer | decisions differ near the cut-off ([[36-one-tap-many-answers]]) |
 | E66 | Doubts settled per second | log every ask and what it settled | chooser beats a fixed schedule on facts known per second, retention not lower | no difference ([[36-one-tap-many-answers]]) |
+| E67 | Open vs gated way in | randomise the way in for new users | more people with a problem start and stay; gain not lower | the open way dilutes the help ([[37-clinically-inspired-open-to-all]]) |
+| E68 | Signposting | log high reflections and what followed | more who need it contact a professional; retention not lower | signposting drives people away ([[37-clinically-inspired-open-to-all]]) |
 
 ## Before the interview (done)
 

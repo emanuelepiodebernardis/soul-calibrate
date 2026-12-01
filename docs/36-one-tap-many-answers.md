@@ -1,5 +1,7 @@
 # 36. One tap, many answers: how the app asks
 
+> **Direction (docs/37).** The techniques here stay; the clinical framing does not. Read "programme" as a path anyone can choose, "check" and "cut-off" as an optional reflection that never gates, and "referral" as signposting. → [docs/37](37-clinically-inspired-open-to-all.md)
+
 Everything built so far needs something from the person:
 
 * a label for the state map (docs/05, docs/35);

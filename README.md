@@ -368,6 +368,17 @@ In simulation this takes a third of the time (59 vs 191 seconds a week), labels 
 check items instead of 9, with the same or better decisions.
 → [docs/36-one-tap-many-answers.md](docs/36-one-tap-many-answers.md)
 
+### Clinically inspired, open to everyone
+
+The techniques come from clinical research; the clinic stays out. Anyone can choose a path (Sleep more deeply,
+Find your spark again, Quiet a busy mind, Feel easier with people, Ride the waves, Carry less stress), each built on
+a tested technique in its everyday form. Validated questionnaires become optional reflections that order paths and
+show progress, never gates. When a reflection is high, or a path does not help in six weeks, the app says that
+talking to a professional could help; signs of risk go to a person first. Two full clinical techniques stay with
+professionals. In simulation the open way in reaches 88% of people with a problem instead of 80%, with the same
+gain for those reached and a small, cheap gain for the curious. No diagnosis, no treatment claim.
+→ [docs/37-clinically-inspired-open-to-all.md](docs/37-clinically-inspired-open-to-all.md)
+
 ![What the body can say, and one tap, many answers](sim/results/fig16_body_and_asking.png)
 
 ### Tuning the pulse to each person
@@ -406,6 +417,8 @@ in a JSON file on the phone.
 | `body_states_sim` | 28 days: states from the body, activation vs pleasantness, load vs cortisol, the mirror, answers a day, sensitivity | [35](docs/35-what-the-body-can-say.md) |
 | `ingestion` | doubts and asks, the chooser (most settled per second), the mood field and its lenses, the adaptive check | [36](docs/36-one-tap-many-answers.md) |
 | `ingestion_sim` | four weeks asked three ways: seconds, labels, facts known, check items and decisions; sensitivity | [36](docs/36-one-tap-many-answers.md) |
+| `paths` | open paths anyone can choose, everyday forms of each technique, professional-only steps, optional reflections, signposting | [37](docs/37-clinically-inspired-open-to-all.md) |
+| `paths_sim` | open vs gated way in: people reached, gain at 90 days and one year, cost for the curious | [37](docs/37-clinically-inspired-open-to-all.md) |
 | `presentation` | one reading in four lenses (science, feeling, cards, zodiac), goals and sharing that calibrate the engine, the direction question and reappraisal before a challenge, the weekly overview as score and memory | [31](docs/31-lenses-goals-and-sharing.md) |
 | `understanding` | understanding layer: need gate, granularity index, reflective prompts with an optional lens; for people who do not know what they feel, questions on what it is like, body first and answer reliability; checked on 462 people from open ESM data | [30](docs/30-understanding-layer.md) |
 | `anchors.SignatureModel` | voice-and-body signatures from one fixed sentence: enrollment, daily anchor, tagged readings; what changes in the person | [29](docs/29-voice-signatures.md) |
@@ -434,7 +447,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
 [CHANNELS](engine/examples/demo_out/CHANNELS.md) · [HAPTICS](engine/examples/demo_out/HAPTICS.md) ·
 [ANCHORS](engine/examples/demo_out/ANCHORS.md) · [CARE](engine/examples/demo_out/CARE.md) ·
 [LADDER](engine/examples/demo_out/LADDER.md) · [BODY](engine/examples/demo_out/BODY.md) ·
-[ASKING](engine/examples/demo_out/ASKING.md) · [LENSES](engine/examples/demo_out/LENSES.md) ·
+[ASKING](engine/examples/demo_out/ASKING.md) · [OPEN](engine/examples/demo_out/OPEN.md) · [LENSES](engine/examples/demo_out/LENSES.md) ·
 [UNDERSTANDING](engine/examples/demo_out/UNDERSTANDING.md).
 → [docs/22-engine.md](docs/22-engine.md)
 
@@ -448,7 +461,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
 - **Reading audit:** the language model writes the reading but never decides it. → [docs/14](docs/14-reading-audit.md)
 - **Privacy and regulation:** personal learning on the device, shared training only with separate consent;
   emotion recognition is high-risk under the EU AI Act. → [docs/09](docs/09-privacy-and-regulation.md)
-- **Experiment plan:** E1–E66, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
+- **Experiment plan:** E1–E68, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
 
 ## 7. What is not done yet
 
@@ -456,7 +469,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
   generated audio, signatures included (RAVDESS actors read the same sentences in every emotion); it needs a machine
 with internet to download emotion2vec+ and RAVDESS: `realvoice/`.
 - **The pulse's effect.** It is assumed in the checks; it has to be measured on a consenting cohort (E32), with
-  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54), small steps: what small rungs carry, ladder vs programmes, the keystone and offered steps (E55–E58), what the body can say: load vs saliva and hair cortisol, activation vs pleasantness, the mirror (E59–E62), and asking: the mood field, the evening card's default bias, the adaptive check and doubts settled per second (E63–E66).
+  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54), small steps: what small rungs carry, ladder vs programmes, the keystone and offered steps (E55–E58), what the body can say: load vs saliva and hair cortisol, activation vs pleasantness, the mirror (E59–E62), and asking: the mood field, the evening card's default bias, the adaptive check and doubts settled per second (E63–E66), and the open way in and signposting (E67–E68).
 - **Still on paper:** the enrollment screens in the app (the logic is in `anchors.py`), the reading audit batteries, the cohort pilot, the
   micro-randomised trials, support for "low", and an engine with more than four states (`detail.py` works on top).
 
@@ -514,6 +527,7 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | | | [34 Small steps first](docs/34-small-steps-first.md) |
 | | | [35 What the body can say](docs/35-what-the-body-can-say.md) |
 | | | [36 One tap, many answers](docs/36-one-tap-many-answers.md) |
+| | | [37 Clinically inspired, open to everyone](docs/37-clinically-inspired-open-to-all.md) |
 
 Start with `docs/00-problem.md`, then follow the links, or start from the map.
 

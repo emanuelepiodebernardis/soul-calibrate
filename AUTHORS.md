@@ -75,6 +75,9 @@ repository records the date of each part.
 25. **One tap, many answers:** every open question as a doubt, every way of asking as something that settles several
    at once, the bracelet first, a chooser by uncertainty settled per second, the mood field, "like this?", the
    pre-filled evening card and the adaptive check. → `docs/36`, `ingestion.py`, `ingestion_sim.py`
+26. **Clinically inspired, open to everyone:** the mechanisms of the clinic without the clinic; paths anyone can
+   choose, everyday forms of each technique, professional-only steps, reflections that never gate, signposting
+   instead of referral, and open vs gated access simulated. → `docs/37`, `paths.py`, `paths_sim.py`
 
 ## Credits
 

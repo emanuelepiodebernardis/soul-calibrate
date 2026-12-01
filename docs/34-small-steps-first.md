@@ -1,5 +1,7 @@
 # 34. Small steps first: one engine for one problem or many
 
+> **Direction (docs/37).** The techniques here stay; the clinical framing does not. Read "programme" as a path anyone can choose, "check" and "cut-off" as an optional reflection that never gates, and "referral" as signposting. → [docs/37](37-clinically-inspired-open-to-all.md)
+
 Docs/33 answered *what* to offer in Layer 2: a validated check for each flag, programmes with trial evidence, and
 problems that share causes treated together. This document answers *how much, and in what order, week by week*.
 It starts from the person who flags three problems. Docs/33 already showed that three programmes at once lose

@@ -1,0 +1,84 @@
+{
+ "summary": {
+  "gated": {
+   "people_with_a_problem": 1408,
+   "reached_share": 0.7997159090909091,
+   "people_on_a_path": 1126,
+   "gain_problem_all_90 days": 0.44585610234839784,
+   "gain_problem_reached_90 days": 0.5575181102189557,
+   "gain_problem_all_1 year": 0.6560823870765016,
+   "gain_problem_reached_1 year": 0.8203943170548084,
+   "curious_people": 0
+  },
+  "open": {
+   "people_with_a_problem": 1408,
+   "reached_share": 0.8806818181818182,
+   "people_on_a_path": 1694,
+   "gain_problem_all_90 days": 0.48688634068917835,
+   "gain_problem_reached_90 days": 0.552851586847067,
+   "gain_curious_90 days": 0.08083085137255193,
+   "minutes_curious_90 days": 28.294818864362956,
+   "gain_problem_all_1 year": 0.7222188016334994,
+   "gain_problem_reached_1 year": 0.8200678005644898,
+   "gain_curious_1 year": 0.11885475762222454,
+   "minutes_curious_1 year": 2.0201331690896818,
+   "curious_people": 454
+  }
+ },
+ "examples": {
+  "chosen: stress": {
+   "route_to_people": false,
+   "paths": [
+    "stress"
+   ],
+   "first_steps": [
+    "Same wake-up time, every day (within 30 minutes) (sleep)",
+    "Drafts: put tonight's worry in a note for tomorrow (worry)"
+   ],
+   "signpost": [],
+   "from_clinic": {
+    "stress": "Paced breathing (HRV biofeedback), worry time, small restoring actions"
+   },
+   "why": [
+    "Carry less stress: Paced breathing (HRV biofeedback), worry time, small restoring actions."
+   ]
+  },
+  "chosen: sleep, mood, worry; PHQ-9 14": {
+   "route_to_people": false,
+   "paths": [
+    "worry",
+    "sleep",
+    "low_mood"
+   ],
+   "first_steps": [
+    "Same wake-up time, every day (within 30 minutes) (sleep)",
+    "Drafts: put tonight's worry in a note for tomorrow (worry)"
+   ],
+   "signpost": [
+    "Find your spark again: what you describe is something professionals help with well. If you'd like, here is how to find one; your path stays here too."
+   ],
+   "from_clinic": {
+    "worry": "CBT for worry: worry time, Drafts for the night, questioning the thought",
+    "sleep": "CBT for insomnia: a steady wake-up time, getting up when awake for long, a wind-down",
+    "low_mood": "Behavioural activation: small actions that used to feel good, planned and noticed"
+   },
+   "why": [
+    "Quiet a busy mind: CBT for worry: worry time, Drafts for the night, questioning the thought.",
+    "Sleep more deeply: CBT for insomnia: a steady wake-up time, getting up when awake for long, a wind-down.",
+    "Find your spark again: Behavioural activation: small actions that used to feel good, planned and noticed."
+   ]
+  },
+  "chosen: waves; risk": {
+   "route_to_people": true,
+   "paths": [],
+   "first_steps": [],
+   "signpost": [
+    "You don't have to carry this alone: here is someone to talk to now."
+   ],
+   "from_clinic": {},
+   "why": [
+    "A sign of risk: a person and a service first; no path answers it."
+   ]
+  }
+ }
+}
