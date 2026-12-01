@@ -47,7 +47,10 @@ class Settings:
     question_hours: tuple | None = None
 
     def __post_init__(self):
-        assert self.goal in GOALS and self.lens in LENS_NAMES and self.sharing in SHARING
+        for name, v, allowed in (("goal", self.goal, GOALS), ("lens", self.lens, LENS_NAMES),
+                                 ("sharing", self.sharing, SHARING)):
+            if v not in allowed:
+                raise ValueError(f"unknown {name} {v!r}; expected one of {list(allowed)}")
 
 
 @dataclass

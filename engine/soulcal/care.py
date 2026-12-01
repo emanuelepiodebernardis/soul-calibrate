@@ -226,8 +226,11 @@ class Intake:
     suggested: list[str] = field(default_factory=list)   # concerns the reading suggests; offered, never added
 
     def __post_init__(self):
-        assert all(f in CONCERNS for f in self.flags + self.suggested)
-        assert self.pinned is None or self.pinned in self.flags
+        unknown = [f for f in self.flags + self.suggested if f not in CONCERNS]
+        if unknown:
+            raise ValueError(f"unknown concerns {unknown}; expected some of {list(CONCERNS)}")
+        if self.pinned is not None and self.pinned not in self.flags:
+            raise ValueError(f"pinned {self.pinned!r} is not among the flags")
 
 
 @dataclass

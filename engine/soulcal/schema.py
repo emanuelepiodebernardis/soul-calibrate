@@ -121,6 +121,131 @@ def read_csv(path: str | Path) -> list[Reading]:
     return out
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Checking what comes in (docs/38): every input is checked once, at the door, and the rest of the engine can trust it
+# ---------------------------------------------------------------------------------------------------------------
+
+PLAUSIBLE = {  # values outside these are sensor faults or unit mistakes, not people
+    "heart_rate": (25.0, 230.0),     # bpm
+    "hrv_rmssd": (1.0, 300.0),       # ms
+    "skin_temp": (20.0, 42.0),       # °C at the wrist
+    "motion": (0.0, 50.0),           # any non-negative activity index
+}
+
+
+def _finite(v) -> bool:
+    try:
+        return v is not None and float(v) == float(v) and abs(float(v)) != float("inf")
+    except (TypeError, ValueError):
+        return False
+
+
+def _clean_probs(name: str, p: dict | None, problems: list[str]) -> dict[str, float] | None:
+    if p is None:
+        return None
+    unknown = [k for k in p if k not in STATES]
+    if unknown:
+        problems.append(f"{name}: unknown states {unknown} ignored (expected {STATES})")
+    vals = {s: float(p[s]) if _finite(p.get(s)) else 0.0 for s in STATES}
+    if any(_finite(p.get(s)) and float(p[s]) < 0 for s in STATES):
+        problems.append(f"{name}: negative probabilities set to 0")
+        vals = {s: max(v, 0.0) for s, v in vals.items()}
+    total = sum(vals.values())
+    if total <= 0:
+        problems.append(f"{name}: no usable probability, channel dropped")
+        return None
+    if abs(total - 1) > 0.02:
+        problems.append(f"{name}: probabilities summed to {total:.2f}, renormalised")
+    return {s: v / total for s, v in vals.items()}
+
+
+def clean_reading(r: Reading) -> tuple[Reading, list[str]]:
+    """A copy of the reading that the engine can trust, and what was fixed.
+
+    Probabilities are clipped and renormalised (a channel with nothing usable is dropped); body values that are not
+    finite or outside :data:`PLAUSIBLE` become missing, never clipped into range (a fault is not a calm person); an
+    unknown self-report is dropped. Nothing is invented: a fix only removes or rescales.
+    """
+    problems: list[str] = []
+    if not r.user_id:
+        raise ValueError("a reading needs a user_id")
+    if not isinstance(r.timestamp, datetime):
+        raise ValueError(f"timestamp must be a datetime, got {type(r.timestamp).__name__}")
+    out = Reading(r.user_id, r.timestamp, voice_features=r.voice_features)
+    for c in CHANNELS:
+        setattr(out, c, _clean_probs(c, r.channel(c), problems))
+    for k in PHYSIO:
+        v = getattr(r, k)
+        if v is None:
+            continue
+        lo, hi = PLAUSIBLE[k]
+        if not _finite(v) or not lo <= float(v) <= hi:
+            problems.append(f"{k}={v!r} outside {lo}-{hi}: treated as missing")
+            continue
+        setattr(out, k, float(v))
+    if r.self_report is not None:
+        if r.self_report in STATES:
+            out.self_report = r.self_report
+        else:
+            problems.append(f"self_report {r.self_report!r} unknown: dropped")
+    if r.voice_features is not None and not all(_finite(x) for x in r.voice_features):
+        problems.append("voice_features with non-finite values: dropped")
+        out.voice_features = None
+    return out, problems
+
+
+def check_reading(r: Reading) -> list[str]:
+    """What :func:`clean_reading` would fix; empty when the reading is fine as it is."""
+    return clean_reading(r)[1]
+
+
+def read_csv_checked(path: str | Path) -> tuple[list[Reading], list[str]]:
+    """Like :func:`read_csv`, but a bad row never stops the file: each problem is reported with its line number and
+    the row is cleaned (or skipped when it has no user or no valid timestamp)."""
+    out, problems = [], []
+    with open(path, newline="", encoding="utf-8") as f:
+        for line, row in enumerate(csv.DictReader(f), start=2):
+            uid, ts = (row.get("user_id") or "").strip(), (row.get("timestamp") or "").strip()
+            if not uid or not ts:
+                problems.append(f"line {line}: missing user_id or timestamp, skipped")
+                continue
+            try:
+                when = datetime.fromisoformat(ts)
+                raw = Reading(uid, when, face=_raw_probs(row, "face"), voice=_raw_probs(row, "voice"),
+                              text=_raw_probs(row, "text"), self_report=(row.get("self_report") or "").strip() or None,
+                              **{k: _num_or_nan(row, k) for k in PHYSIO})
+            except ValueError as e:
+                problems.append(f"line {line}: {e}, skipped")
+                continue
+            r, fixed = clean_reading(raw)
+            problems += [f"line {line}: {p}" for p in fixed]
+            out.append(r)
+    zones = {r.timestamp.tzinfo is None for r in out}
+    if len(zones) > 1:
+        problems.append("timestamps mix local time and time zones: order within a day may be wrong")
+    out.sort(key=lambda r: (r.user_id, r.timestamp.replace(tzinfo=None)))
+    return out, problems
+
+
+def _raw_probs(row: dict[str, str], prefix: str) -> dict[str, float] | None:
+    vals = {s: (row.get(f"{prefix}_{s}") or "").strip() for s in STATES}
+    if not any(vals.values()):
+        return None
+    return {s: _to_float(v) if v else 0.0 for s, v in vals.items()}
+
+
+def _to_float(v: str) -> float:
+    try:
+        return float(v)
+    except ValueError:
+        return float("nan")
+
+
+def _num_or_nan(row: dict[str, str], key: str) -> float | None:
+    v = (row.get(key) or "").strip()
+    return _to_float(v) if v else None
+
+
 def write_csv(readings: list[Reading], path: str | Path) -> None:
     cols = ["user_id", "timestamp"] + [f"{c}_{s}" for c in CHANNELS for s in STATES] + list(PHYSIO) + ["self_report"]
     with open(path, "w", newline="", encoding="utf-8") as f:

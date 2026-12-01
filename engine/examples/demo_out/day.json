@@ -1,0 +1,54 @@
+{
+ "actions": {
+  "ask": 21,
+  "speak": 20,
+  "quiet": 22
+ },
+ "touch": {
+  "none": 51,
+  "offer": 10,
+  "pulse": 2
+ },
+ "fixed_inputs": 0,
+ "last_day": [
+  {
+   "time": "19:03",
+   "in": "voice",
+   "action": "ask",
+   "text": "Bright and moving, like a windy sunny day.",
+   "body": "",
+   "touch": "none: not tense, or not sure enough",
+   "offers": [
+    "Name it: one word for what you feel, chosen by you"
+   ]
+  },
+  {
+   "time": "21:37",
+   "in": "body",
+   "action": "quiet",
+   "text": "",
+   "body": "Your body looks settled, recovering well. How does it feel to you?",
+   "touch": "none: not tense, or not sure enough",
+   "offers": []
+  },
+  {
+   "time": "23:29",
+   "in": "text, voice, face, body",
+   "action": "speak",
+   "text": "Heavy and slow, like a grey morning.",
+   "body": "Your body looks settled, recovering well. How does it feel to you?",
+   "touch": "none: not tense, or not sure enough",
+   "offers": [
+    "Name it: one word for what you feel, chosen by you",
+    "One small action that lifted you before"
+   ]
+  }
+ ],
+ "evening": {
+  "card": [],
+  "asks": [],
+  "suggestions": [],
+  "signpost": [],
+  "route_to_people": false
+ }
+}

@@ -72,19 +72,19 @@ class OpenPlan:
 def open_plan(chosen: list[str], reflections: dict[str, float] | None = None, pinned: str | None = None,
               risk: bool = False) -> OpenPlan:
     """A plan for anyone who chose one or more paths. Reflections (validated scores) are optional."""
-    assert all(c in TOPICS for c in chosen)
+    unknown = [c for c in chosen if c not in TOPICS]
+    if unknown:
+        raise ValueError(f"unknown paths {unknown}; expected some of {list(TOPICS)}")
+    if pinned is not None and pinned not in chosen:
+        raise ValueError(f"pinned {pinned!r} is not among the chosen paths")
     reflections = reflections or {}
     if risk:
         return OpenPlan(True, [], [], ["You don't have to carry this alone: here is someone to talk to now."], {},
                         ["A sign of risk: a person and a service first; no path answers it."])
     # order: the person's pin first; then what the paths share (a bridge helps more than one), then reflections
-    def weight(c):
-        sev = care._severity(c, reflections)
-        sev = 0.5 if sev is None else sev
-        return (c != pinned, -sev * (1 + sum(care.overlap(c, o) for o in chosen if o != c)))
-    order = sorted(chosen, key=weight)
-    severity = {c: (care._severity(c, reflections) if care._severity(c, reflections) is not None else 0.5) + 0.5
-                for c in chosen}
+    severity = severity_of(chosen, reflections)
+    order = sorted(chosen, key=lambda c: (c != pinned, -(severity[c] - NEUTRAL_OFFSET) *
+                                          (1 + sum(care.overlap(c, o) for o in chosen if o != c))))
     firsts = L.Ladder(severity).first_choices()
     sign = []
     for c in chosen:
@@ -94,6 +94,23 @@ def open_plan(chosen: list[str], reflections: dict[str, float] | None = None, pi
                         "If you'd like, here is how to find one; your path stays here too.")
     why = [f"{TOPICS[c]['title']}: {TOPICS[c]['from']}." for c in order]
     return OpenPlan(False, order, firsts, sign, {c: TOPICS[c]["from"] for c in order}, why)
+
+
+NEUTRAL = 0.5          # how much a chosen path weighs when no reflection says more
+NEUTRAL_OFFSET = 0.5   # every chosen path weighs at least this in the small-steps engine: choosing is enough
+
+
+def severity_of(chosen: list[str], reflections: dict[str, float] | None = None) -> dict[str, float]:
+    """What each chosen path weighs for the small-steps engine: a neutral weight, raised by a reflection if any."""
+    reflections = reflections or {}
+    unknown = [m for m in reflections if m not in care.MEASURES]
+    if unknown:
+        raise ValueError(f"unknown reflections {unknown}; expected some of {list(care.MEASURES)}")
+    out = {}
+    for c in chosen:
+        sev = care._severity(c, reflections)
+        out[c] = (NEUTRAL if sev is None else min(max(sev, 0.0), 1.0)) + NEUTRAL_OFFSET
+    return out
 
 
 def everyday_form(technique: str) -> str | None:

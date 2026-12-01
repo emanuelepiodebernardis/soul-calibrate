@@ -60,10 +60,13 @@ flowchart TB
       I1[Bracelet: heart rate, HRV,<br/>movement, sleep, skin]
       I2[Expression: voice note,<br/>words, face]
       I3[Taps: mood field,<br/>'like this?', evening card]
-      I4[Context: goal, lens,<br/>sharing, hours, flags]
+      I4[Context: goal, lens, sharing,<br/>hours, chosen paths]
     end
-    I1 --> N[Personal norms and baseline]
-    I2 --> N
+    I1 --> G[Checked at the door:<br/>clean_reading]
+    I2 --> G
+    G --> R{Sign of risk?}
+    R -- yes --> PE[A person and a service,<br/>nothing else]
+    R -- no --> N[Personal norms and baseline]
     N --> BA[Body: activation, recovery, load]
     N --> EX[Expression: which way]
     BA --> F[Fusion, situation memory,<br/>state map: four states]
@@ -73,10 +76,10 @@ flowchart TB
     D --> U[Understanding: lenses, mirror,<br/>words, the week]
     D --> P[Pulse and Calm now]
     I4 --> C
-    F --> C[Care: Layer 1 for everyone,<br/>Layer 2 checks, programmes, small steps]
+    F --> C[Care: light offers, open paths<br/>anyone can choose, small steps]
     C --> A[Asking: open questions as doubts,<br/>the fewest taps that settle the most]
     A --> I3
-    C --> M[Measuring: moment, week,<br/>validated checks, held-out pulses]
+    C --> M[Measuring: moment, week,<br/>optional reflections, held-out pulses]
     M -.-> C
 ```
 
@@ -379,6 +382,16 @@ professionals. In simulation the open way in reaches 88% of people with a proble
 gain for those reached and a small, cheap gain for the curious. No diagnosis, no treatment claim.
 → [docs/37-clinically-inspired-open-to-all.md](docs/37-clinically-inspired-open-to-all.md)
 
+### One loop from inputs to outputs
+
+The parts above meet in one place, `Companion`, in the order a day runs. Every input (words, voice, face, body,
+answers, Calm now, chosen paths, a sign of risk) is checked once at the door: probabilities renormalised, body values
+outside plausible ranges treated as missing, never clipped, and each fix reported. Then the body is read against the
+engine's own baseline, the reading is said in the person's lens, the wrist gets a pulse, an offer or nothing with its
+reason, and light offers fit the moment. In the evening, one card asks only what the bracelet could not see, and the
+readings point to paths, offered, never assigned. A sign of risk stops everything until a person clears it.
+→ [docs/38-one-loop-from-inputs-to-outputs.md](docs/38-one-loop-from-inputs-to-outputs.md)
+
 ![What the body can say, and one tap, many answers](sim/results/fig16_body_and_asking.png)
 
 ### Tuning the pulse to each person
@@ -418,11 +431,12 @@ in a JSON file on the phone.
 | `ingestion` | doubts and asks, the chooser (most settled per second), the mood field and its lenses, the adaptive check | [36](docs/36-one-tap-many-answers.md) |
 | `ingestion_sim` | four weeks asked three ways: seconds, labels, facts known, check items and decisions; sensitivity | [36](docs/36-one-tap-many-answers.md) |
 | `paths` | open paths anyone can choose, everyday forms of each technique, professional-only steps, optional reflections, signposting | [37](docs/37-clinically-inspired-open-to-all.md) |
+| `companion` | the one loop: inputs checked at the door, body against the engine's baseline, reading, wrist, light offers, paths and small steps, the evening card, risk first | [38](docs/38-one-loop-from-inputs-to-outputs.md) |
 | `paths_sim` | open vs gated way in: people reached, gain at 90 days and one year, cost for the curious | [37](docs/37-clinically-inspired-open-to-all.md) |
 | `presentation` | one reading in four lenses (science, feeling, cards, zodiac), goals and sharing that calibrate the engine, the direction question and reappraisal before a challenge, the weekly overview as score and memory | [31](docs/31-lenses-goals-and-sharing.md) |
 | `understanding` | understanding layer: need gate, granularity index, reflective prompts with an optional lens; for people who do not know what they feel, questions on what it is like, body first and answer reliability; checked on 462 people from open ESM data | [30](docs/30-understanding-layer.md) |
 | `anchors.SignatureModel` | voice-and-body signatures from one fixed sentence: enrollment, daily anchor, tagged readings; what changes in the person | [29](docs/29-voice-signatures.md) |
-| `schema`, `baseline`, `model`, `astro` | readings and profiles (CSV in and out), the rolling personal baseline, the per-user head, the optional astrology layer | [22](docs/22-engine.md) |
+| `schema`, `baseline`, `model`, `astro` | readings and profiles (CSV in and out; `clean_reading` and `read_csv_checked` check every input), the rolling personal baseline, the per-user head, the optional astrology layer | [22](docs/22-engine.md) |
 | `synthetic`, `run`, `support_sim`, `anchors_sim`, `understanding_sim` | synthetic people and the demos behind DEMO, SUPPORT, ANCHORS and the understanding layer | [22](docs/22-engine.md), [26](docs/26-when-to-pulse.md), [29](docs/29-voice-signatures.md), [30](docs/30-understanding-layer.md) |
 
 | Engine demo, 20 synthetic people | Accuracy, week 6 | Accuracy when speaking |
@@ -447,7 +461,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
 [CHANNELS](engine/examples/demo_out/CHANNELS.md) · [HAPTICS](engine/examples/demo_out/HAPTICS.md) ·
 [ANCHORS](engine/examples/demo_out/ANCHORS.md) · [CARE](engine/examples/demo_out/CARE.md) ·
 [LADDER](engine/examples/demo_out/LADDER.md) · [BODY](engine/examples/demo_out/BODY.md) ·
-[ASKING](engine/examples/demo_out/ASKING.md) · [OPEN](engine/examples/demo_out/OPEN.md) · [LENSES](engine/examples/demo_out/LENSES.md) ·
+[ASKING](engine/examples/demo_out/ASKING.md) · [OPEN](engine/examples/demo_out/OPEN.md) · [DAY](engine/examples/demo_out/DAY.md) · [LENSES](engine/examples/demo_out/LENSES.md) ·
 [UNDERSTANDING](engine/examples/demo_out/UNDERSTANDING.md).
 → [docs/22-engine.md](docs/22-engine.md)
 
@@ -475,8 +489,8 @@ with internet to download emotion2vec+ and RAVDESS: `realvoice/`.
 
 ## 8. How the ideas connect: knowledge graph
 
-The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 1,868 concepts and
-5,397 links across documents and code, grouped into areas. Read left to right: where an idea comes from
+The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 2,374 concepts and
+6,632 links across documents and code, grouped into areas. Read left to right: where an idea comes from
 (evidence), how it becomes part of the loop, the two layers of care built on it, how it is evaluated, and where it
 is built in code. Each circle is an
 area, each line the links between two areas (thicker = more); every area's two strongest links are drawn, so none is
@@ -488,7 +502,7 @@ Each round of the graph pointed at the next fix: active questions turned out to 
 (so answer rate is the first metric); the situation memory and the personal head were joined; the coarse-to-fine
 question and the glucose-monitor idea got code and a test; the pulse and then voice and vibration became among the most
 connected documents, because they are where the reading, the budget and the evaluation meet; the voice-and-body signature moved from beside the engine to one of its bridges (docs/29: 100 links into 20 areas);
-the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; the lenses, goals and sharing (docs/31) added two areas; in the last round the symbolic lenses merged with the reflection layer and its guardrails that were there from the start, and sharing with the question budget, so the lenses were joined to the engine instead of built beside it. The latest round added the two layers of care as their own column: the care graph (concerns, processes, programmes, checks) is linked to affect labelling, HRV biofeedback and Calm now, the weekly overview, the bridge to people, outcome monitoring and micro-randomised trials that were already in the project; the graph showed that nothing joined the reading to the care planner, so `care.suggest_from_readings` now turns the engine's own readings, nights and Calm now presses into problems to *ask* about. **Open the interactive map
+the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; the lenses, goals and sharing (docs/31) added two areas; in the last round the symbolic lenses merged with the reflection layer and its guardrails that were there from the start, and sharing with the question budget, so the lenses were joined to the engine instead of built beside it. The latest round added the two layers of care as their own column: the care graph (concerns, processes, programmes, checks) is linked to affect labelling, HRV biofeedback and Calm now, the weekly overview, the bridge to people, outcome monitoring and micro-randomised trials that were already in the project; the graph showed that nothing joined the reading to the care planner, so `care.suggest_from_readings` now turns the engine's own readings, nights and Calm now presses into problems to *ask* about. Round 17 found docs/37 as six islands and the engine's code as four separate pieces; `companion.py` now joins them in the order of a day, with every input checked at the door (docs/38). **Open the interactive map
 [`graph/map.html`](graph/map.html)** (works offline) to follow any concept to its sources and its code.
 → [graph/README.md](graph/README.md), [graph/GRAPH_REPORT.md](graph/GRAPH_REPORT.md)
 
@@ -528,6 +542,7 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | | | [35 What the body can say](docs/35-what-the-body-can-say.md) |
 | | | [36 One tap, many answers](docs/36-one-tap-many-answers.md) |
 | | | [37 Clinically inspired, open to everyone](docs/37-clinically-inspired-open-to-all.md) |
+| | | [38 One loop from inputs to outputs](docs/38-one-loop-from-inputs-to-outputs.md) |
 
 Start with `docs/00-problem.md`, then follow the links, or start from the map.
 
@@ -555,6 +570,8 @@ python -m soulcal anchors --out examples/demo_out   # voice-and-body signatures,
 python -m soulcal understanding --out examples/demo_out   # the understanding layer and the answers, 462 people from open data
 python -m soulcal lenses --out examples/demo_out   # one reading in four lenses, goals, sharing, the weekly overview
 python -m soulcal care --out examples/demo_out     # two layers of care: the care graph, a plan, the 12-week simulation
+python -m soulcal open --out examples/demo_out     # open paths vs a gated check (docs/37)
+python -m soulcal day --out examples/demo_out      # one loop: a day traced from inputs to outputs (docs/38)
 python -m soulcal bench --readings my.csv           # SOUL-Bench on your own readings
 cd ../sim && python plot_support.py && python plot_channels.py && python plot_anchors.py && python plot_understanding.py ../engine/soulcal/data/esm_profiles.json ../engine/examples/demo_out/understanding.json results/fig11_understanding_layer.png
 python plot_answers.py ../engine/examples/demo_out/understanding.json results/fig12_answers.png

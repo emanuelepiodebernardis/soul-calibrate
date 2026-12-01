@@ -11,12 +11,12 @@ simulation code and results in `sim/`, and the engine in `engine/soulcal/` with 
 | `graph.json` | the graph data (nodes, links, communities) |
 | `build_map.py` | rebuilds `map.html` from `graph.json` with a precomputed layout |
 
-At the last build (round 16): 2272 nodes, 6303 links, 109 communities, from 59 documents
-and 63 code files: the docs, the simulation and the `soulcal` engine.
+At the last build (round 17): 2374 nodes, 6632 links, 101 communities, from 63 documents
+and 67 code files: the docs, the simulation and the `soulcal` engine.
 
 ## What the graph found
 
-Built fourteen times while the project grew; each round pointed at the next fix.
+Built seventeen times while the project grew; each round pointed at the next fix.
 
 | Round | What the graph showed | What was done |
 | --- | --- | --- |
@@ -36,6 +36,7 @@ Built fourteen times while the project grew; each round pointed at the next fix.
 | 14 (+ two layers of care) | The care work forms six areas of its own (care graph, the doc and its results, planner code, simulation code, Calm now and entry points, and one joining the app, the bridge to people and the need gate), linked to 26 existing areas by 96 links: affect labelling and alarm fatigue, HRV biofeedback and the breathing pacer, Calm now, the weekly overview, the bridge to people, routine outcome monitoring, micro-randomised trials, the lenses. One gap: the engine's reading fed nothing into the care planner, which took suggested problems as input but had no code producing them. Re-extracting changed documents gave sparser nodes than earlier rounds, so their round-13 nodes were kept beside the new ones | `care.suggest_from_readings` (readings, nights and Calm now presses -> problems to ask about, never added), the care graph put into the project graph and bridged by hand to the concepts it reuses (INFERRED edges), E49–E54 |
 | 15 (+ small steps first) | The ladder forms areas of its own (tracks and rungs, rules and the drop-out model, code, simulation, experiments) and links to seven existing areas, mostly the care graph and the care planner. Gap: its only links to sensing went through the sleep-timing evidence and the breathing technique, while the bracelet already sees three of its tracks (wake-up time, walks, breathing). Also: the connect track is the bridge to people of docs/30, and the reading can rank a first step before anything is flagged. Round-14 nodes the cache had lost for docs 17, 22, 26 and 31 were kept | `care_ladder.days_seen` and `questions_this_week` (the bracelet confirms 23% of step-weeks; the weekly question covers only the rest), the ladder bridged by hand to the care graph (INFERRED edges), E55–E58 |
 | 16 (+ the body and asking) | The body and asking form nine areas of their own and link to ten existing ones (54 links), mostly the states and their simulation, the pulse code and the small steps. Gaps: the ladder's "did it happen?" ran outside the asking layer; the body axes had no link to the voice and signature code, though voice and words carry exactly the pleasant-or-not part the body lacks; Calm now's "did it help?" was asked nowhere | `ingestion.ladder_doubts` and `evening_card` (the ladder's unseen steps on one card), the plan to fuse body axes with the other channels, "did it help?" as a card line; E59–E66 |
+| 17 (+ clinically inspired, and one loop) | docs/37 came in as six islands (paths, techniques, the boundary, the open-vs-gated results), linked to nothing: its techniques were the care graph's under new names. In the code, counting imports, the engine was four separate pieces: the reading with everything around it; `care`, `care_ladder` and `paths`; `ingestion`; and `detail`. The body axes had their own notion of "usual", and nothing checked inputs | docs/37 bridged by hand to the care graph, docs/33, 34 and 36 (30 INFERRED edges; now 79 links into 20 areas). `companion.py` joins reading, body, wrist, offers, paths, small steps and asking in the order of a day (one piece instead of four, `detail` apart); `schema.clean_reading` and `read_csv_checked` check every input at the door; the body uses the engine's baseline; the chooser no longer stops at an ask that does not fit; `assert` on inputs became `ValueError`. docs/38 |
 
 Still only on paper (no code yet): the enrollment and anchor screens in the app (their logic is in `anchors.py`), the reading audit batteries, the
 private cohort pilot, the measured effect and tuning of the pulse (E32, E34), voice check-ins on real people

@@ -78,6 +78,9 @@ repository records the date of each part.
 26. **Clinically inspired, open to everyone:** the mechanisms of the clinic without the clinic; paths anyone can
    choose, everyday forms of each technique, professional-only steps, reflections that never gate, signposting
    instead of referral, and open vs gated access simulated. → `docs/37`, `paths.py`, `paths_sim.py`
+27. **One loop from inputs to outputs:** every input checked once at the door, one notion of "usual" for the body
+   and the reading, and the order of a moment and of an evening written and tested in one place. → `docs/38`,
+   `companion.py`, `schema.clean_reading`
 
 ## Credits
 

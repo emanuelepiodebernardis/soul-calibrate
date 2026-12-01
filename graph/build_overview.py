@@ -80,6 +80,9 @@ THEMES = {
     "What the body can say: evidence, design, experiments": "care", "One tap, many answers: doubts, asks, experiments": "care",
     "Body code: axes, state map, cortisol anchor": "code", "Body simulation code": "code",
     "Asking code: doubts, chooser, adaptive check": "code", "Asking simulation code": "code",
+    "One loop: companion and checks at the door": "code", "Open paths code (paths, choose_paths)": "care",
+    "Clinically inspired, open to everyone": "care", "The boundary: no diagnosis, no gate, the rules": "why",
+    "Mood field code": "code",
 }
 def short(name: str, n: int = 40) -> str:
     """Label as drawn: long names are cut so they do not run into the next column."""

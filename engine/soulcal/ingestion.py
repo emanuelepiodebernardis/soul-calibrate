@@ -37,6 +37,7 @@ SECONDS = {"mood_field": 2.5, "confirm": 1.0, "evening_card_glance": 1.5, "eveni
            "word_question": 5.0}
 DAILY_SECONDS = 12.0          # the default daily allowance; the person can raise or lower it (docs/23)
 CONFIRM_WHEN = 0.7            # show "like this?" when the map is at least this sure
+MIN_GAIN_BITS = 0.05         # an ask that settles less than this is not worth the person's time
 CHECK_SURE = 0.9              # the adaptive check stops when P(above cut-off) is above this or below 1 - this
 
 
@@ -127,11 +128,13 @@ def choose(asks: list[Ask], doubts: dict[str, Doubt], seconds: float = DAILY_SEC
     pool = list(asks)
     while pool:
         best = max(pool, key=lambda a: a.value(doubts))
-        if best.seconds > left or best.expected_gain(doubts) < 0.05:
-            break
+        pool.remove(best)
+        if best.expected_gain(doubts) < MIN_GAIN_BITS:
+            break                        # the best left settles almost nothing: stop asking
+        if best.seconds > left:
+            continue                     # too long for what is left today; a shorter ask may still fit
         chosen.append(best)
         left -= best.seconds
-        pool.remove(best)
     return chosen
 
 
