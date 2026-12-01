@@ -81,6 +81,11 @@ repository records the date of each part.
 27. **One loop from inputs to outputs:** every input checked once at the door, one notion of "usual" for the body
    and the reading, and the order of a moment and of an evening written and tested in one place. → `docs/38`,
    `companion.py`, `schema.clean_reading`
+28. **The voice channel in PyTorch:** a head on a frozen speech model that gives the engine calibrated voice
+   probabilities and the signature's space, a linear head identical to E31's and a network chosen only when it reads
+   held-out speakers better, personal adapters kept only when they help, the signature's population passed to the
+   engine, and fine-tuning of the speech model's top layers; benchmarked against E31 and inside the engine.
+   → `docs/39`, `realvoice/voicehead/`, `realvoice/e69_voicehead.py`
 
 ## Credits
 

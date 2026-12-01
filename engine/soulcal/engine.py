@@ -118,6 +118,20 @@ class SoulEngine:
             self.signature = SignatureModel(n_features=n, population=pop)
         return self.signature
 
+    def set_signature_population(self, population) -> None:
+        """Typical direction of each state in the voice model's signature space (from the voice model's training
+        speakers, e.g. realvoice/voicehead). Without it, a signature space other than the default starts from no
+        prior and needs the person's tagged readings for everything."""
+        pop = np.asarray(population, float)
+        if pop.ndim != 2 or pop.shape[0] != N_STATES or not np.all(np.isfinite(pop)):
+            raise ValueError(f"population must be a finite ({N_STATES}, n_features) array")
+        if self.signature is not None and self.signature.n_features != pop.shape[1]:
+            raise ValueError("population does not match the signature already started")
+        if self.signature is None:
+            self.signature = SignatureModel(n_features=pop.shape[1], population=pop)
+        else:
+            self.signature.population = pop
+
     def enroll(self, features) -> None:
         """The fixed sentence read in a normal tone (first week): the person's usual voice and body."""
         self._sig(features).add_enrollment(np.asarray(features, float))

@@ -1,0 +1,238 @@
+{
+ "mean": {
+  "E31 sklearn: generic": {
+   "accuracy": 0.7708333333333334,
+   "balanced": 0.7603174603174603,
+   "nll": 0.7804897724495845,
+   "brier": 0.3653697249769716,
+   "ece": 0.18363728307280622
+  },
+  "E31 sklearn: + personal baseline": {
+   "accuracy": 0.8715277777777778,
+   "balanced": 0.8728753306878306,
+   "nll": 0.42170027650073805,
+   "brier": 0.20773386550430706,
+   "ece": 0.11215000552702871
+  },
+  "PyTorch: generic": {
+   "accuracy": 0.7673611111111112,
+   "balanced": 0.753373015873016,
+   "nll": 0.6912508408228556,
+   "brier": 0.3935756243740318,
+   "ece": 0.285712801437411
+  },
+  "PyTorch: + personal baseline, uncalibrated": {
+   "accuracy": 0.8715277777777778,
+   "balanced": 0.8728753306878306,
+   "nll": 0.42531669143742573,
+   "brier": 0.20908345059698155,
+   "ece": 0.114966150580181
+  },
+  "PyTorch: + personal baseline": {
+   "accuracy": 0.8715277777777778,
+   "balanced": 0.8728753306878306,
+   "nll": 0.40640715261300403,
+   "brier": 0.22192284722583447,
+   "ece": 0.1766732870083716
+  },
+  "E31 sklearn: + 2 answers (refit)": {
+   "accuracy": 0.8888888888888888,
+   "balanced": 0.8953951719576718,
+   "nll": 0.38349221397460553,
+   "brier": 0.1739125176711314,
+   "ece": 0.10527775809205393
+  },
+  "PyTorch: + 2 answers (bias adapter)": {
+   "accuracy": 0.8715277777777778,
+   "balanced": 0.8728753306878306,
+   "nll": 0.40579937398433685,
+   "brier": 0.22125237868713454,
+   "ece": 0.1764426931945814
+  },
+  "PyTorch: + 2 answers (affine adapter)": {
+   "accuracy": 0.7916666666666666,
+   "balanced": 0.8181051587301588,
+   "nll": 0.5183429010212421,
+   "brier": 0.2997840693846752,
+   "ece": 0.20318985264748335
+  },
+  "PyTorch: + 2 answers (lora adapter)": {
+   "accuracy": 0.795138888888889,
+   "balanced": 0.8171957671957671,
+   "nll": 0.505828719586134,
+   "brier": 0.3029127332885782,
+   "ece": 0.2068066718056798
+  },
+  "PyTorch: + 2 answers (auto adapter)": {
+   "accuracy": 0.8715277777777778,
+   "balanced": 0.8728753306878306,
+   "nll": 0.40579937398433685,
+   "brier": 0.22125237868713454,
+   "ece": 0.1764426931945814
+  },
+  "E31 sklearn: + 4 answers (refit)": {
+   "accuracy": 0.8958333333333335,
+   "balanced": 0.9040757275132275,
+   "nll": 0.3806909969125902,
+   "brier": 0.16775725294920854,
+   "ece": 0.09945512034686531
+  },
+  "PyTorch: + 4 answers (bias adapter)": {
+   "accuracy": 0.8680555555555555,
+   "balanced": 0.8694031084656085,
+   "nll": 0.4025185356537501,
+   "brier": 0.21928917102209458,
+   "ece": 0.17308922339644695
+  },
+  "PyTorch: + 4 answers (affine adapter)": {
+   "accuracy": 0.8611111111111112,
+   "balanced": 0.8719576719576722,
+   "nll": 0.45243677372733754,
+   "brier": 0.24661780713038514,
+   "ece": 0.20497176237404344
+  },
+  "PyTorch: + 4 answers (lora adapter)": {
+   "accuracy": 0.8611111111111112,
+   "balanced": 0.8719576719576722,
+   "nll": 0.4542349266509215,
+   "brier": 0.24415162080951214,
+   "ece": 0.19920465567459664
+  },
+  "PyTorch: + 4 answers (auto adapter)": {
+   "accuracy": 0.8680555555555555,
+   "balanced": 0.8694031084656085,
+   "nll": 0.4025185356537501,
+   "brier": 0.21928917102209458,
+   "ece": 0.17308922339644695
+  },
+  "E31 sklearn: + 8 answers (refit)": {
+   "accuracy": 0.9270833333333334,
+   "balanced": 0.9420965608465609,
+   "nll": 0.25166417763213556,
+   "brier": 0.12424658638602487,
+   "ece": 0.08047175128758895
+  },
+  "PyTorch: + 8 answers (bias adapter)": {
+   "accuracy": 0.8715277777777778,
+   "balanced": 0.8728753306878306,
+   "nll": 0.40640715261300403,
+   "brier": 0.22192284722583447,
+   "ece": 0.1766732870083716
+  },
+  "PyTorch: + 8 answers (affine adapter)": {
+   "accuracy": 0.8159722222222222,
+   "balanced": 0.8325231481481481,
+   "nll": 0.5019936754057804,
+   "brier": 0.28123274035325035,
+   "ece": 0.19314881020949945
+  },
+  "PyTorch: + 8 answers (lora adapter)": {
+   "accuracy": 0.8333333333333334,
+   "balanced": 0.8476521164021165,
+   "nll": 0.48185298157234985,
+   "brier": 0.27028695846818757,
+   "ece": 0.18828204522530234
+  },
+  "PyTorch: + 8 answers (auto adapter)": {
+   "accuracy": 0.8159722222222222,
+   "balanced": 0.8325231481481481,
+   "nll": 0.5019936754057804,
+   "brier": 0.28123274035325035,
+   "ece": 0.19314881020949945
+  },
+  "E31 sklearn: + 16 answers (refit)": {
+   "accuracy": 0.954861111111111,
+   "balanced": 0.9644923941798941,
+   "nll": 0.14333503257036087,
+   "brier": 0.07630375094451987,
+   "ece": 0.0582332159002286
+  },
+  "PyTorch: + 16 answers (bias adapter)": {
+   "accuracy": 0.8645833333333331,
+   "balanced": 0.8664269179894181,
+   "nll": 0.40596527854601544,
+   "brier": 0.2218907190537959,
+   "ece": 0.18096751761105323
+  },
+  "PyTorch: + 16 answers (affine adapter)": {
+   "accuracy": 0.90625,
+   "balanced": 0.9082919973544973,
+   "nll": 0.31994776241481304,
+   "brier": 0.16976225766619846,
+   "ece": 0.1457088029839926
+  },
+  "PyTorch: + 16 answers (lora adapter)": {
+   "accuracy": 0.920138888888889,
+   "balanced": 0.9239169973544973,
+   "nll": 0.2816434645404418,
+   "brier": 0.14388731816058684,
+   "ece": 0.13143608129272857
+  },
+  "PyTorch: + 16 answers (auto adapter)": {
+   "accuracy": 0.9166666666666666,
+   "balanced": 0.9209408068783068,
+   "nll": 0.28557941938440007,
+   "brier": 0.14599099595290674,
+   "ece": 0.13703307468030188
+  },
+  "engine: E31 sklearn probabilities": {
+   "right_when_speaking": 0.8974506974506974,
+   "speaks": 0.7847222222222222,
+   "asks": 0.1111111111111111
+  },
+  "engine: PyTorch probabilities": {
+   "right_when_speaking": 0.9106060606060606,
+   "speaks": 0.5277777777777778,
+   "asks": 0.15277777777777776
+  },
+  "engine: PyTorch + signature replacing the voice (docs/29 default)": {
+   "right_when_speaking": 0.7851851851851852,
+   "speaks": 0.14583333333333334,
+   "asks": 0.16666666666666666
+  },
+  "engine: PyTorch + signature added at 0.25 (VoiceReader.engine_config)": {
+   "right_when_speaking": 0.8873015873015874,
+   "speaks": 0.576388888888889,
+   "asks": 0.14583333333333334
+  },
+  "engine: PyTorch + 16 answers (auto adapter) + signature at 0.25": {
+   "right_when_speaking": 0.8963203463203463,
+   "speaks": 0.7291666666666666,
+   "asks": 0.12499999999999999
+  }
+ },
+ "extra": {
+  "train_seconds": 0.3313283910000185,
+  "epochs": 300.0,
+  "temperature": 2.69952592253685,
+  "adapt_seconds_bias": 0.19394760283334259,
+  "kept_bias_2": 0.08333333333333333,
+  "adapt_seconds_affine": 0.3486068326666327,
+  "kept_affine_2": 0.4166666666666667,
+  "adapt_seconds_lora": 0.43886695125009584,
+  "kept_lora_2": 0.3333333333333333,
+  "adapt_seconds_auto": 0.5471517123126356,
+  "kept_auto_2": 0.08333333333333333,
+  "kept_bias_4": 0.16666666666666666,
+  "kept_affine_4": 0.3333333333333333,
+  "kept_lora_4": 0.3333333333333333,
+  "kept_auto_4": 0.16666666666666666,
+  "kept_bias_8": 0.0,
+  "kept_affine_8": 0.5833333333333334,
+  "kept_lora_8": 0.5833333333333334,
+  "kept_auto_8": 0.5833333333333334,
+  "kept_bias_16": 0.3333333333333333,
+  "kept_affine_16": 0.6666666666666666,
+  "kept_lora_16": 0.6666666666666666,
+  "kept_auto_16": 0.9166666666666666
+ },
+ "phone": {
+  "parameters": 21511,
+  "kilobytes": 95.9423828125,
+  "kilobytes_int8": 21.78515625,
+  "ms_per_clip": 0.03040349929506192,
+  "in_dim": 80,
+  "hidden": 256
+ },
+ "speakers": 12
+}

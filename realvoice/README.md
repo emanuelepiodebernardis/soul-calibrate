@@ -18,3 +18,17 @@ Output: `realvoice/results/E31_<encoder>.md` with accuracy and balanced accuracy
 + personal baseline, + 2, 4, 8, 16 answers per speaker and the voice signature (neutral clips as enrollment, then
 1, 2, 4 tagged clips per state; RAVDESS actors read the same two sentences in every emotion, as in docs/29),
 leave one speaker out.
+
+## E69 and E70: the voice channel in PyTorch
+
+`voicehead/` turns a frozen speech embedding into exactly what the engine reads from a voice note: calibrated
+probabilities (`Reading.voice`) and the signature-space point (`Reading.voice_features`), and learns the person with a
+small adapter kept only if it helps. E69 compares it with the scikit-learn head above on the same folds and inside the
+engine; E70 fine-tunes the top layers of a speech encoder. See [docs/39](../docs/39-voice-channel-in-pytorch.md).
+
+```bash
+python realvoice/e69_voicehead.py --data data/RAVDESS --encoder emotion2vec --out realvoice/results --seeds 3
+python realvoice/e69_voicehead.py --synthetic --out realvoice/results          # no download
+python realvoice/e69_voicehead.py --synthetic-audio --out realvoice/results    # waveforms -> MFCC, no download
+python realvoice/e69_voicehead.py --data data/RAVDESS --backbone facebook/wav2vec2-base --out realvoice/results
+```

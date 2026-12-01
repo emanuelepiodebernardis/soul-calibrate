@@ -392,6 +392,16 @@ reason, and light offers fit the moment. In the evening, one card asks only what
 readings point to paths, offered, never assigned. A sign of risk stops everything until a person clears it.
 → [docs/38-one-loop-from-inputs-to-outputs.md](docs/38-one-loop-from-inputs-to-outputs.md)
 
+### The voice channel in PyTorch
+
+A head on a frozen open speech model (emotion2vec+, WavLM, wav2vec 2.0) gives the engine exactly the two fields it
+reads from a voice note: calibrated probabilities over the four states and the point the voice signature reads. It
+learns the person with a few numbers on the phone (an adapter kept only if it helps on answers it did not see), and
+never changes the shared model. Its linear form reproduces E31's head exactly; the network is used only when it
+reads held-out speakers better. Benchmarked against E31 and inside the engine (E69), with fine-tuning of the speech
+model's top layers ready to run (E70).
+→ [docs/39-voice-channel-in-pytorch.md](docs/39-voice-channel-in-pytorch.md)
+
 ![What the body can say, and one tap, many answers](sim/results/fig16_body_and_asking.png)
 
 ### Tuning the pulse to each person
@@ -475,7 +485,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
 - **Reading audit:** the language model writes the reading but never decides it. → [docs/14](docs/14-reading-audit.md)
 - **Privacy and regulation:** personal learning on the device, shared training only with separate consent;
   emotion recognition is high-risk under the EU AI Act. → [docs/09](docs/09-privacy-and-regulation.md)
-- **Experiment plan:** E1–E68, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
+- **Experiment plan:** E1–E70, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
 
 ## 7. What is not done yet
 
@@ -483,14 +493,14 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
   generated audio, signatures included (RAVDESS actors read the same sentences in every emotion); it needs a machine
 with internet to download emotion2vec+ and RAVDESS: `realvoice/`.
 - **The pulse's effect.** It is assumed in the checks; it has to be measured on a consenting cohort (E32), with
-  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54), small steps: what small rungs carry, ladder vs programmes, the keystone and offered steps (E55–E58), what the body can say: load vs saliva and hair cortisol, activation vs pleasantness, the mirror (E59–E62), and asking: the mood field, the evening card's default bias, the adaptive check and doubts settled per second (E63–E66), and the open way in and signposting (E67–E68).
+  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54), small steps: what small rungs carry, ladder vs programmes, the keystone and offered steps (E55–E58), what the body can say: load vs saliva and hair cortisol, activation vs pleasantness, the mirror (E59–E62), and asking: the mood field, the evening card's default bias, the adaptive check and doubts settled per second (E63–E66), the open way in and signposting (E67–E68), and the voice channel in PyTorch (E69–E70).
 - **Still on paper:** the enrollment screens in the app (the logic is in `anchors.py`), the reading audit batteries, the cohort pilot, the
   micro-randomised trials, support for "low", and an engine with more than four states (`detail.py` works on top).
 
 ## 8. How the ideas connect: knowledge graph
 
-The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 2,374 concepts and
-6,632 links across documents and code, grouped into areas. Read left to right: where an idea comes from
+The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 2,562 concepts and
+7,103 links across documents and code, grouped into areas. Read left to right: where an idea comes from
 (evidence), how it becomes part of the loop, the two layers of care built on it, how it is evaluated, and where it
 is built in code. Each circle is an
 area, each line the links between two areas (thicker = more); every area's two strongest links are drawn, so none is
@@ -502,7 +512,7 @@ Each round of the graph pointed at the next fix: active questions turned out to 
 (so answer rate is the first metric); the situation memory and the personal head were joined; the coarse-to-fine
 question and the glucose-monitor idea got code and a test; the pulse and then voice and vibration became among the most
 connected documents, because they are where the reading, the budget and the evaluation meet; the voice-and-body signature moved from beside the engine to one of its bridges (docs/29: 100 links into 20 areas);
-the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; the lenses, goals and sharing (docs/31) added two areas; in the last round the symbolic lenses merged with the reflection layer and its guardrails that were there from the start, and sharing with the question budget, so the lenses were joined to the engine instead of built beside it. The latest round added the two layers of care as their own column: the care graph (concerns, processes, programmes, checks) is linked to affect labelling, HRV biofeedback and Calm now, the weekly overview, the bridge to people, outcome monitoring and micro-randomised trials that were already in the project; the graph showed that nothing joined the reading to the care planner, so `care.suggest_from_readings` now turns the engine's own readings, nights and Calm now presses into problems to *ask* about. Round 17 found docs/37 as six islands and the engine's code as four separate pieces; `companion.py` now joins them in the order of a day, with every input checked at the door (docs/38). **Open the interactive map
+the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; the lenses, goals and sharing (docs/31) added two areas; in the last round the symbolic lenses merged with the reflection layer and its guardrails that were there from the start, and sharing with the question budget, so the lenses were joined to the engine instead of built beside it. The latest round added the two layers of care as their own column: the care graph (concerns, processes, programmes, checks) is linked to affect labelling, HRV biofeedback and Calm now, the weekly overview, the bridge to people, outcome monitoring and micro-randomised trials that were already in the project; the graph showed that nothing joined the reading to the care planner, so `care.suggest_from_readings` now turns the engine's own readings, nights and Calm now presses into problems to *ask* about. Round 17 found docs/37 as six islands and the engine's code as four separate pieces; `companion.py` now joins them in the order of a day, with every input checked at the door (docs/38). Round 18 placed the PyTorch voice channel where the graph shows voice enters the engine, two fields of a reading, and passed the signature's population to the engine (docs/39). **Open the interactive map
 [`graph/map.html`](graph/map.html)** (works offline) to follow any concept to its sources and its code.
 → [graph/README.md](graph/README.md), [graph/GRAPH_REPORT.md](graph/GRAPH_REPORT.md)
 
@@ -514,7 +524,7 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | `docs/references.md` | every source, grouped by module |
 | `sim/` | simulation code, tests, results and figures |
 | `engine/` | the `soulcal` package: engine, command line, demo outputs and tests |
-| `realvoice/` | E31, the first check on real voice with an open speech-emotion model (runs where models can be downloaded) |
+| `realvoice/` | E31, the first check on real voice with an open speech-emotion model; `voicehead/`, the voice channel in PyTorch (E69, E70) |
 | `graph/` | knowledge graph: overview image, interactive map, report and data |
 | `AUTHORS.md` | authorship and original contributions |
 
@@ -543,6 +553,7 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | | | [36 One tap, many answers](docs/36-one-tap-many-answers.md) |
 | | | [37 Clinically inspired, open to everyone](docs/37-clinically-inspired-open-to-all.md) |
 | | | [38 One loop from inputs to outputs](docs/38-one-loop-from-inputs-to-outputs.md) |
+| | | [39 The voice channel in PyTorch](docs/39-voice-channel-in-pytorch.md) |
 
 Start with `docs/00-problem.md`, then follow the links, or start from the map.
 
@@ -579,6 +590,8 @@ python plot_sharing.py ../engine/examples/demo_out/lenses.json results/fig13_sha
 python plot_care.py ../engine/examples/demo_out/care.json results/fig14_care.png   # figures 8-14
 cd .. && python -m pytest -q realvoice/tests            # E31 protocol, no download
 python realvoice/e31_real_voice.py --data path/to/RAVDESS --encoder emotion2vec   # E31 on real voice
+python realvoice/e69_voicehead.py --data path/to/RAVDESS --encoder emotion2vec   # E69: the PyTorch voice channel
+python realvoice/e69_voicehead.py --synthetic                                     # E69 without downloads
 python graph/build_overview.py                      # graph overview image
 ```
 

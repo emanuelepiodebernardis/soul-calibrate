@@ -83,6 +83,10 @@ THEMES = {
     "One loop: companion and checks at the door": "code", "Open paths code (paths, choose_paths)": "care",
     "Clinically inspired, open to everyone": "care", "The boundary: no diagnosis, no gate, the rules": "why",
     "Mood field code": "code",
+    "Speech model fine-tuning code (backbone, E70)": "code", "Voice reader: the two fields the engine reads": "code",
+    "Voice head code (model)": "code", "Personal adapters code": "code", "Voice benchmark scripts (E69, E70)": "code",
+    "The voice channel in PyTorch (docs/39)": "loop", "Voice head tests and calibration": "code",
+    "E69: honest probabilities inside the engine": "eval", "Personal adapters and the guard": "loop",
 }
 def short(name: str, n: int = 40) -> str:
     """Label as drawn: long names are cut so they do not run into the next column."""

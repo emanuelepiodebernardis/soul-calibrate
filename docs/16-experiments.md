@@ -74,6 +74,8 @@ Each experiment states the result that would prove the idea wrong. E11–E18 clo
 | E66 | Doubts settled per second | log every ask and what it settled | chooser beats a fixed schedule on facts known per second, retention not lower | no difference ([[36-one-tap-many-answers]]) |
 | E67 | Open vs gated way in | randomise the way in for new users | more people with a problem start and stay; gain not lower | the open way dilutes the help ([[37-clinically-inspired-open-to-all]]) |
 | E68 | Signposting | log high reflections and what followed | more who need it contact a professional; retention not lower | signposting drives people away ([[37-clinically-inspired-open-to-all]]) |
+| E69 | The voice channel in PyTorch vs E31's head, inside the engine | `realvoice/e69_voicehead.py` on RAVDESS, then everyday speech | higher right-when-speaking at the same or lower question rate; lower log-loss | E31's linear head is as good on real embeddings ([[39-voice-channel-in-pytorch]]) |
+| E70 | Fine-tuning the top of the speech model vs the frozen encoder | `--backbone`, leave speakers out | higher balanced accuracy on unseen speakers, calibrated | the frozen encoder with the head is as good ([[39-voice-channel-in-pytorch]]) |
 
 ## Before the interview (done)
 

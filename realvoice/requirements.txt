@@ -7,3 +7,5 @@ funasr
 modelscope
 torch
 torchaudio
+# E69 (the PyTorch voice head) needs torch only; E70 (fine-tuning the speech model's top layers) also:
+transformers
