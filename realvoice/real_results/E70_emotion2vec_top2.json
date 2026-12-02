@@ -1,0 +1,173 @@
+{
+ "mean": {
+  "frozen encoder + head": {
+   "accuracy": 0.9423611111111112,
+   "balanced": 0.9361979166666667,
+   "nll": 0.2620411030948162,
+   "brier": 0.10267090264210268,
+   "ece": 0.07256179725130397
+  },
+  "frozen encoder + personal baseline + head": {
+   "accuracy": 0.9458333333333334,
+   "balanced": 0.9437934027777778,
+   "nll": 0.21546414215117693,
+   "brier": 0.09194547345805577,
+   "ece": 0.053819410523606656
+  },
+  "top 2 blocks fine-tuned + head": {
+   "accuracy": 0.9444444444444445,
+   "balanced": 0.935763888888889,
+   "nll": 0.21931925602257252,
+   "brier": 0.09238898805353808,
+   "ece": 0.05132637632389863
+  },
+  "top 2 blocks fine-tuned + personal baseline + head": {
+   "accuracy": 0.9458333333333333,
+   "balanced": 0.9418402777777778,
+   "nll": 0.22143388539552689,
+   "brier": 0.09101381818242577,
+   "ece": 0.0560499137474431
+  }
+ },
+ "folds": [
+  {
+   "frozen encoder + head": {
+    "accuracy": 1.0,
+    "balanced": 1.0,
+    "nll": 0.08486448228359222,
+    "brier": 0.020387784420458358,
+    "ece": 0.07713892079061932
+   },
+   "frozen encoder + personal baseline + head": {
+    "accuracy": 0.9972222222222222,
+    "balanced": 0.9947916666666666,
+    "nll": 0.05881806090474129,
+    "brier": 0.011543135457428091,
+    "ece": 0.05218181444538964
+   },
+   "top 2 blocks fine-tuned + head": {
+    "accuracy": 0.9916666666666667,
+    "balanced": 0.984375,
+    "nll": 0.06738246977329254,
+    "brier": 0.015147802654670932,
+    "ece": 0.05371989260117213
+   },
+   "top 2 blocks fine-tuned + personal baseline + head": {
+    "accuracy": 0.9944444444444445,
+    "balanced": 0.9895833333333334,
+    "nll": 0.05912771821022034,
+    "brier": 0.014596448919694884,
+    "ece": 0.04582122580872641
+   },
+   "_seconds": {
+    "train": 479.6811107980002
+   }
+  },
+  {
+   "frozen encoder + head": {
+    "accuracy": 0.8638888888888889,
+    "balanced": 0.8394097222222222,
+    "nll": 0.6151676774024963,
+    "brier": 0.24375154506891136,
+    "ece": 0.10513137943214837
+   },
+   "frozen encoder + personal baseline + head": {
+    "accuracy": 0.8833333333333333,
+    "balanced": 0.8723958333333333,
+    "nll": 0.4881654381752014,
+    "brier": 0.21879575877682425,
+    "ece": 0.08677914457188707
+   },
+   "top 2 blocks fine-tuned + head": {
+    "accuracy": 0.8777777777777778,
+    "balanced": 0.8602430555555556,
+    "nll": 0.47380104660987854,
+    "brier": 0.2145770704467196,
+    "ece": 0.05829818563328846
+   },
+   "top 2 blocks fine-tuned + personal baseline + head": {
+    "accuracy": 0.8805555555555555,
+    "balanced": 0.8671875,
+    "nll": 0.5133606791496277,
+    "brier": 0.21673657009993594,
+    "ece": 0.10130264792177412
+   },
+   "_seconds": {
+    "train": 462.88265513999977
+   }
+  },
+  {
+   "frozen encoder + head": {
+    "accuracy": 0.9222222222222223,
+    "balanced": 0.9210069444444444,
+    "nll": 0.23056970536708832,
+    "brier": 0.10808774952972851,
+    "ece": 0.04055217943257752
+   },
+   "frozen encoder + personal baseline + head": {
+    "accuracy": 0.9222222222222223,
+    "balanced": 0.9253472222222222,
+    "nll": 0.2282981425523758,
+    "brier": 0.10565004196788173,
+    "ece": 0.03408994964427417
+   },
+   "top 2 blocks fine-tuned + head": {
+    "accuracy": 0.9333333333333333,
+    "balanced": 0.9244791666666666,
+    "nll": 0.23522159457206726,
+    "brier": 0.10185083342395516,
+    "ece": 0.03984525336159603
+   },
+   "top 2 blocks fine-tuned + personal baseline + head": {
+    "accuracy": 0.925,
+    "balanced": 0.9262152777777778,
+    "nll": 0.23616057634353638,
+    "brier": 0.10312051267237024,
+    "ece": 0.041689138445589316
+   },
+   "_seconds": {
+    "train": 474.16931984999974
+   }
+  },
+  {
+   "frozen encoder + head": {
+    "accuracy": 0.9833333333333333,
+    "balanced": 0.984375,
+    "nll": 0.11756254732608795,
+    "brier": 0.03845653154931252,
+    "ece": 0.06742470934987069
+   },
+   "frozen encoder + personal baseline + head": {
+    "accuracy": 0.9805555555555555,
+    "balanced": 0.9826388888888888,
+    "nll": 0.08657492697238922,
+    "brier": 0.03179295763008897,
+    "ece": 0.04222673343287574
+   },
+   "top 2 blocks fine-tuned + head": {
+    "accuracy": 0.975,
+    "balanced": 0.9739583333333334,
+    "nll": 0.10087191313505173,
+    "brier": 0.03798024568880665,
+    "ece": 0.05344217369953791
+   },
+   "top 2 blocks fine-tuned + personal baseline + head": {
+    "accuracy": 0.9833333333333333,
+    "balanced": 0.984375,
+    "nll": 0.07708656787872314,
+    "brier": 0.029601741037701985,
+    "ece": 0.035386642813682534
+   },
+   "_seconds": {
+    "train": 477.0791035429993
+   }
+  }
+ ],
+ "clips": 1440,
+ "speakers": 24,
+ "top": 2,
+ "epochs": 3,
+ "cache_seconds": 591.0507012059998,
+ "trainable_parameters": 14374152,
+ "encoder_parameters": 93797909
+}

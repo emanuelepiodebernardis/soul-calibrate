@@ -188,3 +188,38 @@ def test_temperature_stays_in_bounds():
     X = np.random.default_rng(0).normal(size=(50, 8)).astype(np.float32)
     t = fit_temperature(head, X, np.zeros(50, int))
     assert 0.5 <= t <= 5.0
+
+
+def test_onnx_export_gives_the_same_numbers_as_pytorch(trained, tmp_path):
+    ort = pytest.importorskip("onnxruntime")
+    head, rep, Xn, tr = trained
+    y = D.embeddings(speakers=8, dim=64, seed=1)["y"]
+    r = VoiceReader(head, rep["population"])
+    r.adapter, _ = personalise(head, Xn[~tr][:16], y[~tr][:16], AdaptConfig(level="affine", min_gain_nats=-1e9))
+    p = r.export_onnx(tmp_path / "voice.onnx")
+    sess = ort.InferenceSession(str(p))
+    x = Xn[~tr][:5].astype(np.float32)
+    v, f = sess.run(None, {"embedding": x})
+    with torch.no_grad():
+        tv = torch.softmax(head(torch.as_tensor(x), r.adapter), -1).numpy()
+        tf = head.features(torch.as_tensor(x), r.adapter).numpy()
+    assert np.allclose(v, tv, atol=1e-5) and np.allclose(f, tf, atol=1e-5)
+
+
+def test_the_baseline_follows_a_new_recording_place(trained):
+    head, rep, _, _ = trained
+    rng = np.random.default_rng(0)
+    r = VoiceReader(head, rep["population"], halflife=10)
+    for _ in range(40):
+        r.enroll(rng.normal(0, 1, head.in_dim))
+    for _ in range(40):                                    # moved somewhere noisier: everything shifts by 5
+        r.enroll(rng.normal(5, 1, head.in_dim))
+    assert abs(r._mean.mean() - 5) < 0.5
+    sd = np.sqrt(r._m2 / (r._n - 1))
+    assert 0.5 < sd.mean() < 2.0
+    forever = VoiceReader(head, rep["population"], halflife=None)
+    for _ in range(40):
+        forever.enroll(rng.normal(0, 1, head.in_dim))
+    for _ in range(40):
+        forever.enroll(rng.normal(5, 1, head.in_dim))
+    assert abs(forever._mean.mean() - 2.5) < 0.5           # the all-time average stays half way

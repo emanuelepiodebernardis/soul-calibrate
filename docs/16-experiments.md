@@ -76,6 +76,7 @@ Each experiment states the result that would prove the idea wrong. E11–E18 clo
 | E68 | Signposting | log high reflections and what followed | more who need it contact a professional; retention not lower | signposting drives people away ([[37-clinically-inspired-open-to-all]]) |
 | E69 | The voice channel in PyTorch vs E31's head, inside the engine | `realvoice/e69_voicehead.py` on RAVDESS, then everyday speech | higher right-when-speaking at the same or lower question rate; lower log-loss | E31's linear head is as good on real embeddings ([[39-voice-channel-in-pytorch]]) |
 | E70 | Fine-tuning the top of the speech model vs the frozen encoder | `--backbone`, leave speakers out | higher balanced accuracy on unseen speakers, calibrated | the frozen encoder with the head is as good ([[39-voice-channel-in-pytorch]]) |
+| E71 | Robustness of the voice channel | `realvoice/e71_robustness.py`: noise at 20/10/5 dB, ±10% speed, half clips, held-out actors | graceful degradation, calibration still honest | a modest change in recording conditions breaks it ([[40-training-infrastructure]]) |
 
 ## Before the interview (done)
 

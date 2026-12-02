@@ -32,3 +32,16 @@ python realvoice/e69_voicehead.py --synthetic --out realvoice/results          #
 python realvoice/e69_voicehead.py --synthetic-audio --out realvoice/results    # waveforms -> MFCC, no download
 python realvoice/e69_voicehead.py --data data/RAVDESS --backbone facebook/wav2vec2-base --out realvoice/results
 ```
+
+## On real voice: results, E70 and E71
+
+`real_results/` holds the reports of the runs on RAVDESS (1,440 clips, 24 actors): E31 and E69 with MFCCs, with
+emotion2vec+ base and with the original emotion2vec base (the clean control, which did not see RAVDESS in
+pre-training); E70, fine-tuning the top two transformer blocks of each encoder; E71, robustness to noise, speed and
+shorter clips. See [docs/39](../docs/39-voice-channel-in-pytorch.md) §4 and [docs/40](../docs/40-training-infrastructure.md).
+
+```bash
+python realvoice/e70_finetune_emotion2vec.py --data data/RAVDESS --model path/to/emotion2vec_base --top 2 --folds 4 --epochs 3 --augment
+python realvoice/e71_robustness.py --data data/RAVDESS --model path/to/emotion2vec_plus_base
+torchrun --nproc_per_node 4 your_training_script.py      # voicehead.trainer.Trainer on several GPUs
+```

@@ -29,14 +29,18 @@ from .train import AdaptConfig, personalise
 
 class VoiceReader:
     def __init__(self, head: VoiceHead, population: list[list[float]] | None = None,
-                 adapt: AdaptConfig | None = None, min_enrollment: int = 3, max_answers: int = 200):
+                 adapt: AdaptConfig | None = None, min_enrollment: int = 3, max_answers: int = 200,
+                 halflife: float | None = 30.0):
         self.head = head.eval()
         self.population = np.asarray(population if population is not None else
                                      np.zeros((head.n_states, head.proj_dim)), float)
         self.cfg = adapt or AdaptConfig()
         self.min_enrollment = min_enrollment
         self.max_answers = max_answers
-        self._n, self._mean, self._m2 = 0, np.zeros(head.in_dim), np.zeros(head.in_dim)   # running baseline
+        # the person's usual voice: a running baseline that forgets with a half-life of ``halflife`` clips, so it
+        # follows where and how they record now (E71: a baseline from clean clips lost the benefit in noise)
+        self.halflife = halflife
+        self._n, self._mean, self._m2 = 0, np.zeros(head.in_dim), np.zeros(head.in_dim)
         self.answers: list[tuple[np.ndarray, int]] = []
         self.adapter: PersonalAdapter | None = None
         self.last_adapt: dict = {}
@@ -46,9 +50,18 @@ class VoiceReader:
         """An unlabeled clip of the person (the fixed sentence, or any voice note): updates their baseline."""
         e = self._check(embedding)
         self._n += 1
+        # Welford's update while there are few clips; past the half-life, an exponentially weighted one
+        rate = 1.0 / self._n
+        if self.halflife and self._n > self.halflife:
+            rate = 1 - 0.5 ** (1 / self.halflife)
         d = e - self._mean
-        self._mean += d / self._n
-        self._m2 += d * (e - self._mean)
+        self._mean += rate * d
+        if rate == 1.0 / self._n:
+            self._m2 += d * (e - self._mean)
+        else:
+            var = self._m2 / max(self._n - 2, 1)
+            var = (1 - rate) * (var + rate * d * d)
+            self._m2 = var * max(self._n - 1, 1)
 
     @property
     def ready(self) -> bool:
@@ -124,6 +137,26 @@ class VoiceReader:
         person = {"n": self._n, "mean": self._mean.tolist(), "m2": self._m2.tolist(),
                   "adapter": self.adapter.state() if self.adapter is not None else None}
         (f / "person.json").write_text(json.dumps(person), encoding="utf-8")
+
+    def export_onnx(self, path: str | Path, with_adapter: bool = True) -> Path:
+        """The head (and the person's adapter, if any) as ONNX: probabilities and signature-space point from an
+        embedding already normalised by the person's baseline. Runs with ONNX Runtime on iOS and Android."""
+        adapter = self.adapter if with_adapter else None
+
+        class _Export(torch.nn.Module):
+            def __init__(self, head, adapter):
+                super().__init__()
+                self.head, self.adapter = head, adapter
+
+            def forward(self, x):
+                return torch.softmax(self.head(x, self.adapter), -1), self.head.features(x, self.adapter)
+
+        path = Path(path)
+        torch.onnx.export(_Export(self.head.eval(), adapter).eval(), torch.zeros(1, self.head.in_dim), str(path),
+                          input_names=["embedding"], output_names=["voice", "voice_features"],
+                          dynamic_axes={"embedding": {0: "batch"}, "voice": {0: "batch"}, "voice_features": {0: "batch"}},
+                          opset_version=17, dynamo=False)
+        return path
 
     @classmethod
     def load(cls, folder: str | Path, adapt: AdaptConfig | None = None) -> "VoiceReader":

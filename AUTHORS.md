@@ -86,6 +86,10 @@ repository records the date of each part.
    held-out speakers better, personal adapters kept only when they help, the signature's population passed to the
    engine, and fine-tuning of the speech model's top layers; benchmarked against E31 and inside the engine.
    → `docs/39`, `realvoice/voicehead/`, `realvoice/e69_voicehead.py`
+29. **On real voice, and training at scale:** RAVDESS and emotion2vec+ run end to end (E31, E69, E70, E71), with a
+   clean control model; a training loop with on-disk datasets, mixed precision, exact resume, DDP and run records;
+   fine-tuning of a speech transformer's top blocks on a CPU by caching the frozen prefix; a baseline that follows
+   the recording place; ONNX export. → `docs/40`, `realvoice/voicehead/trainer.py`, `realvoice/e70_*`, `e71_*`
 
 ## Credits
 

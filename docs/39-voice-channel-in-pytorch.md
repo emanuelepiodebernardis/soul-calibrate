@@ -137,7 +137,120 @@ What this says:
 The numbers come from synthetic voices built to have the real problem's properties. They show that the code does
 what it should and where each choice pays off. Only the real run says how much.
 
-## 4. Why not fine-tune the whole speech model for each person
+## 4. On real voice: RAVDESS, 24 actors
+
+The benchmarks of §3 were run again on real recordings: RAVDESS speech (1,440 clips, 24 actors, eight emotions
+mapped to the four states). The encoders were emotion2vec+ base (downloaded and checked against its published hash)
+and MFCCs, on the same leave-one-actor-out folds. The reports are in
+[`realvoice/real_results/`](../realvoice/real_results/).
+
+**emotion2vec+ base** ([`E69_emotion2vec.md`](../realvoice/real_results/E69_emotion2vec.md)):
+
+| Voice head | Accuracy | Balanced | Log-loss | Calibration error |
+| --- | --- | --- | --- | --- |
+| E31 scikit-learn, generic | 0.933 | 0.928 | 0.32 | 0.067 |
+| E31 scikit-learn, + personal baseline | 0.951 | 0.944 | 0.27 | 0.045 |
+| PyTorch, generic | 0.939 | 0.939 | 0.23 | 0.081 |
+| PyTorch, + personal baseline | 0.949 | 0.951 | 0.20 | 0.064 |
+| E31 scikit-learn, + 16 answers (whole head refit) | 0.951 | 0.949 | 0.27 | 0.045 |
+| PyTorch, + 16 answers (auto adapter) | 0.949 | 0.950 | 0.18 | 0.057 |
+
+| Inside the engine, voice only | Right when speaking | Speaks | Asks |
+| --- | --- | --- | --- |
+| E31 sklearn probabilities | 0.95 | 0.91 | 0.05 |
+| PyTorch probabilities | 0.97 | 0.88 | 0.06 |
+| PyTorch + signature replacing the voice (docs/29 default) | 0.69 | 0.94 | 0.03 |
+| PyTorch + signature added at 0.25 (VoiceReader.engine_config) | 0.97 | 0.88 | 0.06 |
+| PyTorch + 16 answers (auto adapter) + signature at 0.25 | 0.98 | 0.88 | 0.06 |
+
+**MFCCs** ([`E69_mfcc.md`](../realvoice/real_results/E69_mfcc.md)):
+
+| Voice head | Accuracy | Balanced | Log-loss | Calibration error |
+| --- | --- | --- | --- | --- |
+| E31 scikit-learn, generic | 0.589 | 0.547 | 1.25 | 0.228 |
+| E31 scikit-learn, + personal baseline | 0.626 | 0.612 | 1.03 | 0.213 |
+| PyTorch, generic | 0.554 | 0.534 | 1.08 | 0.201 |
+| PyTorch, + personal baseline | 0.594 | 0.592 | 0.93 | 0.180 |
+| E31 scikit-learn, + 16 answers (whole head refit) | 0.679 | 0.671 | 0.84 | 0.187 |
+| PyTorch, + 16 answers (auto adapter) | 0.593 | 0.606 | 0.92 | 0.174 |
+
+| Inside the engine, voice only | Right when speaking | Speaks | Asks |
+| --- | --- | --- | --- |
+| E31 sklearn probabilities | 0.61 | 0.58 | 0.09 |
+| PyTorch probabilities | 0.80 | 0.19 | 0.08 |
+| PyTorch + signature replacing the voice (docs/29 default) | 0.63 | 0.29 | 0.09 |
+| PyTorch + signature added at 0.25 (VoiceReader.engine_config) | 0.68 | 0.31 | 0.09 |
+| PyTorch + 16 answers (auto adapter) + signature at 0.25 | 0.69 | 0.32 | 0.09 |
+
+**Robustness** (E71, [`E71_emotion2vec_plus_base.md`](../realvoice/real_results/E71_emotion2vec_plus_base.md)):
+360 clips of 6 held-out actors, re-encoded under worse conditions. The heads were trained on the clean clips of the
+others. Balanced accuracy:
+
+| Condition | E31, + baseline | PyTorch, + baseline | PyTorch, baseline from clean clips |
+| --- | --- | --- | --- |
+| clean | 1.000 | 0.995 | 0.995 |
+| noise 20 dB | 0.943 | 0.935 | 0.924 |
+| noise 10 dB | 0.785 | 0.850 | 0.819 |
+| noise 5 dB | 0.658 | 0.748 | 0.639 |
+| 10% slower | 0.927 | 0.914 | 0.854 |
+| 10% faster | 0.933 | 0.934 | 0.924 |
+| first half only | 0.688 | 0.740 | 0.680 |
+
+What real voice says:
+
+* **The ranking of §3 holds.** On emotion2vec+ the PyTorch head reads as well as E31's (0.951 against 0.944
+  balanced) with a lower log-loss (0.20 against 0.27). Inside the engine it is right more often when it speaks:
+  0.970 against 0.951, and 0.976 with the person's answers.
+* **Replacing the voice with the signature is wrong on real voice too:** *right when speaking* drops to 0.69. At a
+  quarter weight it is neutral. The linear-discriminant signature of E31 is weak on real MFCCs (0.34–0.38
+  balanced); the signature belongs to the fixed-sentence protocol, not to free speech.
+* **On MFCCs the personal layer clearly helps:** balanced accuracy 0.52 → 0.59 with the baseline and 0.65 with 16
+  answers (E31, 3 splits). The calibrated PyTorch head makes the engine speak less and be right more often (0.80
+  against 0.62), the honest trade when the evidence is weak. With the same settings the linear PyTorch head and
+  scikit-learn give identical results (0.6002 and 0.6002 on 12 actors). A full refit with answers is still
+  stronger than the on-phone adapter on weak features (0.67 against 0.61).
+* **In noise the personal baseline is what holds the reading up.** At 5 dB SNR the PyTorch head with the baseline
+  reads 0.75 against 0.66 for E31, with half the log-loss. A baseline taken from clean clips loses that gain (0.64).
+  So `VoiceReader`'s baseline now forgets with a half-life of 30 clips and follows where the person records now.
+* **A caution about emotion2vec+ on RAVDESS.** Zero-shot, emotion2vec+ alone already reads 0.94, and held-out actors
+  in clean conditions near 1.0. emotion2vec+ was fine-tuned on data derived from EmoBox, which includes RAVDESS, so
+  these absolute scores are optimistic. The *comparisons* share the encoder and stand. The control with the
+  original emotion2vec, whose authors report that RAVDESS was not seen in pre-training, is below.
+
+**The clean control: emotion2vec base** ([`E69_emotion2vec_base.md`](../realvoice/real_results/E69_emotion2vec_base.md)).
+This is the original self-supervised model; its authors report that RAVDESS was not seen in its pre-training.
+
+| Voice head | Accuracy | Balanced | Log-loss | Calibration error |
+| --- | --- | --- | --- | --- |
+| E31 scikit-learn, generic | 0.737 | 0.701 | 1.20 | 0.210 |
+| E31 scikit-learn, + personal baseline | 0.779 | 0.738 | 0.91 | 0.183 |
+| PyTorch, generic | 0.725 | 0.705 | 0.71 | 0.163 |
+| PyTorch, + personal baseline | 0.794 | 0.757 | 0.55 | 0.133 |
+| E31 scikit-learn, + 16 answers (whole head refit) | 0.831 | 0.799 | 0.68 | 0.141 |
+| PyTorch, + 16 answers (auto adapter) | 0.803 | 0.758 | 0.56 | 0.133 |
+
+| Inside the engine, voice only | Right when speaking | Speaks | Asks |
+| --- | --- | --- | --- |
+| E31 sklearn probabilities | 0.73 | 0.79 | 0.09 |
+| PyTorch probabilities | 0.89 | 0.57 | 0.10 |
+| PyTorch + signature replacing the voice (docs/29 default) | 0.64 | 0.77 | 0.07 |
+| PyTorch + signature added at 0.25 (VoiceReader.engine_config) | 0.86 | 0.58 | 0.10 |
+| PyTorch + 16 answers (auto adapter) + signature at 0.25 | 0.87 | 0.60 | 0.10 |
+
+This is the strongest evidence in the project for the voice channel, because nothing here has seen the test data:
+
+* **The PyTorch head is better where it matters.** With the personal baseline it reads 0.757 against 0.738
+  balanced, and its log-loss is 40% lower (0.55 against 0.91).
+* **Inside the engine it is right 89% of the time when it speaks, against 73%.** It speaks less often (57% of
+  moments against 79%). That is what honest probabilities do: the engine says less and is right more often, and
+  asks about the same.
+* **The personal layer helps on unseen voices:** +5 points balanced from the baseline alone (0.705 → 0.757).
+* **Replacing the voice with the signature hurts here too** (0.64).
+* **A full refit with 16 answers is still stronger than the adapter** (0.80 against 0.76). It is the server-side
+  option for people who agree to it: it retrains a copy of the head with their answers and everyone else's data.
+  The adapter is the private, on-phone default.
+
+## 5. Why not fine-tune the whole speech model for each person
 
 * **No data:** a person gives tens of answers, not thousands; the encoder has 95 million parameters.
 * **Privacy:** fine-tuning the encoder on someone's voice puts their voice into a shared model.
@@ -146,7 +259,7 @@ what it should and where each choice pays off. Only the real run says how much.
 The encoder may still be fine-tuned *once*, on many speakers, if the team has recordings that look like Nightlet's
 users (everyday speech rather than actors). E70 measures whether that beats the frozen encoder.
 
-## 5. Run it on real voice
+## 6. Run it on real voice
 
 ```powershell
 pip install -r realvoice/requirements.txt
@@ -159,7 +272,7 @@ python -m pytest -q realvoice\tests
 
 The emotion2vec features are cached by E31's encoder, so E31 and E69 run on the same numbers.
 
-## 6. Experiments
+## 7. Experiments
 
 | # | Question | How | Pass | Would prove it wrong |
 | --- | --- | --- | --- | --- |

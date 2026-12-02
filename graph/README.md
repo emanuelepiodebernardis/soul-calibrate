@@ -11,12 +11,12 @@ simulation code and results in `sim/`, and the engine in `engine/soulcal/` with 
 | `graph.json` | the graph data (nodes, links, communities) |
 | `build_map.py` | rebuilds `map.html` from `graph.json` with a precomputed layout |
 
-At the last build (round 18): 2562 nodes, 7103 links, 103 communities, from 66 documents
-and 78 code files: the docs, the simulation and the `soulcal` engine.
+At the last build (round 19): 2689 nodes, 7412 links, 105 communities, from 70 documents
+and 82 code files: the docs, the simulation and the `soulcal` engine.
 
 ## What the graph found
 
-Built eighteen times while the project grew; each round pointed at the next fix.
+Built nineteen times while the project grew; each round pointed at the next fix.
 
 | Round | What the graph showed | What was done |
 | --- | --- | --- |
@@ -38,6 +38,7 @@ Built eighteen times while the project grew; each round pointed at the next fix.
 | 16 (+ the body and asking) | The body and asking form nine areas of their own and link to ten existing ones (54 links), mostly the states and their simulation, the pulse code and the small steps. Gaps: the ladder's "did it happen?" ran outside the asking layer; the body axes had no link to the voice and signature code, though voice and words carry exactly the pleasant-or-not part the body lacks; Calm now's "did it help?" was asked nowhere | `ingestion.ladder_doubts` and `evening_card` (the ladder's unseen steps on one card), the plan to fuse body axes with the other channels, "did it help?" as a card line; E59–E66 |
 | 17 (+ clinically inspired, and one loop) | docs/37 came in as six islands (paths, techniques, the boundary, the open-vs-gated results), linked to nothing: its techniques were the care graph's under new names. In the code, counting imports, the engine was four separate pieces: the reading with everything around it; `care`, `care_ladder` and `paths`; `ingestion`; and `detail`. The body axes had their own notion of "usual", and nothing checked inputs | docs/37 bridged by hand to the care graph, docs/33, 34 and 36 (30 INFERRED edges; now 79 links into 20 areas). `companion.py` joins reading, body, wrist, offers, paths, small steps and asking in the order of a day (one piece instead of four, `detail` apart); `schema.clean_reading` and `read_csv_checked` check every input at the door; the body uses the engine's baseline; the chooser no longer stops at an ask that does not fit; `assert` on inputs became `ValueError`. docs/38 |
 | 18 (+ the voice channel in PyTorch) | Voice entered the engine only through two fields of a reading (`voice`, `voice_features`), and nothing produced them: E31 sat four hops from `SoulEngine`, through the docs. A 3-dimensional signature space started from zero population directions | `realvoice/voicehead/` produces exactly those two fields (calibrated probabilities, the signature space), learns the person with adapters kept only when they help, and the engine takes the signature's population from the voice model (`set_signature_population`). Now two hops from `SoulEngine` and `SignatureModel`; nine new areas. Benchmarks against E31 and inside the engine (E69); docs/39 |
+| 19 (+ real voice and training at scale) | The voice channel had been measured only on synthetic voices; nothing could train beyond one CPU, resume, or keep a record of a run | RAVDESS and emotion2vec+ run end to end, with a clean control model (E31, E69, E70, E71); `voicehead/trainer.py` (on-disk datasets, mixed precision, exact resume, DDP, run records) sits two hops from the head; fine-tuning a speech transformer by caching its frozen prefix; the reader's baseline now follows where the person records (E71). docs/40 |
 
 Still only on paper (no code yet): the enrollment and anchor screens in the app (their logic is in `anchors.py`), the reading audit batteries, the
 private cohort pilot, the measured effect and tuning of the pulse (E32, E34), voice check-ins on real people

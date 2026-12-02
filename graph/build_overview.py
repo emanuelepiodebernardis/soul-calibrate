@@ -87,6 +87,7 @@ THEMES = {
     "Voice head code (model)": "code", "Personal adapters code": "code", "Voice benchmark scripts (E69, E70)": "code",
     "The voice channel in PyTorch (docs/39)": "loop", "Voice head tests and calibration": "code",
     "E69: honest probabilities inside the engine": "eval", "Personal adapters and the guard": "loop",
+    "Training at scale and real-voice runs (docs/40)": "eval", "Fine-tuning a speech transformer (E70 code)": "code",
 }
 def short(name: str, n: int = 40) -> str:
     """Label as drawn: long names are cut so they do not run into the next column."""

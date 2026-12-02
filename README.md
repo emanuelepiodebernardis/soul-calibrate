@@ -392,15 +392,27 @@ reason, and light offers fit the moment. In the evening, one card asks only what
 readings point to paths, offered, never assigned. A sign of risk stops everything until a person clears it.
 → [docs/38-one-loop-from-inputs-to-outputs.md](docs/38-one-loop-from-inputs-to-outputs.md)
 
-### The voice channel in PyTorch
+### The voice channel in PyTorch, on real voice
 
 A head on a frozen open speech model (emotion2vec+, WavLM, wav2vec 2.0) gives the engine exactly the two fields it
 reads from a voice note: calibrated probabilities over the four states and the point the voice signature reads. It
 learns the person with a few numbers on the phone (an adapter kept only if it helps on answers it did not see), and
 never changes the shared model. Its linear form reproduces E31's head exactly; the network is used only when it
-reads held-out speakers better. Benchmarked against E31 and inside the engine (E69), with fine-tuning of the speech
-model's top layers ready to run (E70).
-→ [docs/39-voice-channel-in-pytorch.md](docs/39-voice-channel-in-pytorch.md)
+reads held-out speakers better. Measured on **real recordings** (RAVDESS, 24 actors, leave one actor out):
+
+* **On weak features the personal layer clearly helps.** With MFCCs, balanced accuracy goes 0.52 → 0.59 with the
+  personal baseline and 0.65 with 16 answers.
+* **The engine is right more often when it speaks.** On the clean control (the original emotion2vec, which never
+  saw RAVDESS) it goes from 0.73 to 0.89, and log-loss falls from 0.91 to 0.55. With emotion2vec+ it goes from
+  0.95 to 0.97 (0.98 with the person's answers); with MFCCs from 0.62 to 0.80.
+* **The baseline holds the reading up in noise.** At 5 dB SNR, 0.75 against 0.66.
+* **Fine-tuning the speech transformer's top blocks** (E70: 14 million parameters on a CPU, cached frozen prefix),
+  on the clean control, is the best route *together with* the personal baseline: 0.768 against 0.743. Without the
+  baseline it is worse (0.638 against 0.674), because 18 actors teach their voices as much as their feelings.
+
+A production training loop is included: datasets read from disk, mixed precision, exact resume, multi-GPU with
+`torchrun`, a record of every run, and ONNX export for the phone.
+→ [docs/39-voice-channel-in-pytorch.md](docs/39-voice-channel-in-pytorch.md), [docs/40-training-infrastructure.md](docs/40-training-infrastructure.md)
 
 ![What the body can say, and one tap, many answers](sim/results/fig16_body_and_asking.png)
 
@@ -485,7 +497,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
 - **Reading audit:** the language model writes the reading but never decides it. → [docs/14](docs/14-reading-audit.md)
 - **Privacy and regulation:** personal learning on the device, shared training only with separate consent;
   emotion recognition is high-risk under the EU AI Act. → [docs/09](docs/09-privacy-and-regulation.md)
-- **Experiment plan:** E1–E70, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
+- **Experiment plan:** E1–E71, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
 
 ## 7. What is not done yet
 
@@ -493,14 +505,14 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
   generated audio, signatures included (RAVDESS actors read the same sentences in every emotion); it needs a machine
 with internet to download emotion2vec+ and RAVDESS: `realvoice/`.
 - **The pulse's effect.** It is assumed in the checks; it has to be measured on a consenting cohort (E32), with
-  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54), small steps: what small rungs carry, ladder vs programmes, the keystone and offered steps (E55–E58), what the body can say: load vs saliva and hair cortisol, activation vs pleasantness, the mirror (E59–E62), and asking: the mood field, the evening card's default bias, the adaptive check and doubts settled per second (E63–E66), the open way in and signposting (E67–E68), and the voice channel in PyTorch (E69–E70).
+  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54), small steps: what small rungs carry, ladder vs programmes, the keystone and offered steps (E55–E58), what the body can say: load vs saliva and hair cortisol, activation vs pleasantness, the mirror (E59–E62), and asking: the mood field, the evening card's default bias, the adaptive check and doubts settled per second (E63–E66), the open way in and signposting (E67–E68), the voice channel in PyTorch (E69–E70) and its robustness (E71).
 - **Still on paper:** the enrollment screens in the app (the logic is in `anchors.py`), the reading audit batteries, the cohort pilot, the
   micro-randomised trials, support for "low", and an engine with more than four states (`detail.py` works on top).
 
 ## 8. How the ideas connect: knowledge graph
 
-The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 2,562 concepts and
-7,103 links across documents and code, grouped into areas. Read left to right: where an idea comes from
+The project was mapped with [Graphify](https://pypi.org/project/graphifyy/) after every step: 2,689 concepts and
+7,412 links across documents and code, grouped into areas. Read left to right: where an idea comes from
 (evidence), how it becomes part of the loop, the two layers of care built on it, how it is evaluated, and where it
 is built in code. Each circle is an
 area, each line the links between two areas (thicker = more); every area's two strongest links are drawn, so none is
@@ -512,7 +524,7 @@ Each round of the graph pointed at the next fix: active questions turned out to 
 (so answer rate is the first metric); the situation memory and the personal head were joined; the coarse-to-fine
 question and the glucose-monitor idea got code and a test; the pulse and then voice and vibration became among the most
 connected documents, because they are where the reading, the budget and the evaluation meet; the voice-and-body signature moved from beside the engine to one of its bridges (docs/29: 100 links into 20 areas);
-the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; the lenses, goals and sharing (docs/31) added two areas; in the last round the symbolic lenses merged with the reflection layer and its guardrails that were there from the start, and sharing with the question budget, so the lenses were joined to the engine instead of built beside it. The latest round added the two layers of care as their own column: the care graph (concerns, processes, programmes, checks) is linked to affect labelling, HRV biofeedback and Calm now, the weekly overview, the bridge to people, outcome monitoring and micro-randomised trials that were already in the project; the graph showed that nothing joined the reading to the care planner, so `care.suggest_from_readings` now turns the engine's own readings, nights and Calm now presses into problems to *ask* about. Round 17 found docs/37 as six islands and the engine's code as four separate pieces; `companion.py` now joins them in the order of a day, with every input checked at the door (docs/38). Round 18 placed the PyTorch voice channel where the graph shows voice enters the engine, two fields of a reading, and passed the signature's population to the engine (docs/39). **Open the interactive map
+the understanding layer joined 19 areas (docs/30), with its own area for people who do not know what they feel; the lenses, goals and sharing (docs/31) added two areas; in the last round the symbolic lenses merged with the reflection layer and its guardrails that were there from the start, and sharing with the question budget, so the lenses were joined to the engine instead of built beside it. The latest round added the two layers of care as their own column: the care graph (concerns, processes, programmes, checks) is linked to affect labelling, HRV biofeedback and Calm now, the weekly overview, the bridge to people, outcome monitoring and micro-randomised trials that were already in the project; the graph showed that nothing joined the reading to the care planner, so `care.suggest_from_readings` now turns the engine's own readings, nights and Calm now presses into problems to *ask* about. Round 17 found docs/37 as six islands and the engine's code as four separate pieces; `companion.py` now joins them in the order of a day, with every input checked at the door (docs/38). Round 18 placed the PyTorch voice channel where the graph shows voice enters the engine, two fields of a reading, and passed the signature's population to the engine (docs/39); round 19 added real voice and the training loop (docs/40). **Open the interactive map
 [`graph/map.html`](graph/map.html)** (works offline) to follow any concept to its sources and its code.
 → [graph/README.md](graph/README.md), [graph/GRAPH_REPORT.md](graph/GRAPH_REPORT.md)
 
@@ -524,7 +536,7 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | `docs/references.md` | every source, grouped by module |
 | `sim/` | simulation code, tests, results and figures |
 | `engine/` | the `soulcal` package: engine, command line, demo outputs and tests |
-| `realvoice/` | E31, the first check on real voice with an open speech-emotion model; `voicehead/`, the voice channel in PyTorch (E69, E70) |
+| `realvoice/` | E31, the first check on real voice; `voicehead/`, the voice channel in PyTorch with its training loop (E69–E71); `real_results/`, the reports on RAVDESS |
 | `graph/` | knowledge graph: overview image, interactive map, report and data |
 | `AUTHORS.md` | authorship and original contributions |
 
@@ -554,6 +566,7 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | | | [37 Clinically inspired, open to everyone](docs/37-clinically-inspired-open-to-all.md) |
 | | | [38 One loop from inputs to outputs](docs/38-one-loop-from-inputs-to-outputs.md) |
 | | | [39 The voice channel in PyTorch](docs/39-voice-channel-in-pytorch.md) |
+| | | [40 Training at scale and fine-tuning a speech transformer](docs/40-training-infrastructure.md) |
 
 Start with `docs/00-problem.md`, then follow the links, or start from the map.
 
@@ -592,6 +605,8 @@ cd .. && python -m pytest -q realvoice/tests            # E31 protocol, no downl
 python realvoice/e31_real_voice.py --data path/to/RAVDESS --encoder emotion2vec   # E31 on real voice
 python realvoice/e69_voicehead.py --data path/to/RAVDESS --encoder emotion2vec   # E69: the PyTorch voice channel
 python realvoice/e69_voicehead.py --synthetic                                     # E69 without downloads
+python realvoice/e70_finetune_emotion2vec.py --data path/to/RAVDESS --model path/to/emotion2vec_plus_base   # E70
+python realvoice/e71_robustness.py --data path/to/RAVDESS --model path/to/emotion2vec_plus_base           # E71
 python graph/build_overview.py                      # graph overview image
 ```
 
