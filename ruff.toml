@@ -1,0 +1,21 @@
+# Ruff configuration, shared by all three parts (engine/, sim/, realvoice/) and graph/.
+target-version = "py310"
+line-length = 130
+
+[lint]
+# Selected on purpose: syntax errors (E9), pyflakes bug classes (F: undefined names,
+# redefinitions, unused locals, repeated dict keys), the E4/E7 checks, and the two
+# flake8-bugbear rules that flag real defects (mutable and call-expression defaults).
+select = ["E4", "E7", "E9", "F", "B006", "B008"]
+ignore = [
+    "E401", # several imports on one line: style only, no behaviour change
+    "E702", # semicolon-separated statements: style only
+    "E731", # lambda assigned to a name: used deliberately in the simulation scripts
+    "E741", # ambiguous names such as `l`: readability, not a defect
+    "F401", # unused imports: harmless, and some are kept for re-export or side effects
+    "F541", # f-string without placeholders: cosmetic
+]
+
+[lint.flake8-bugbear]
+# frozen dataclass: safe as a default argument
+extend-immutable-calls = ["soul_calibrate.situations.SituationConfig", "SituationConfig"]

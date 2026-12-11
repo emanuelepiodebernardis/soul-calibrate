@@ -97,7 +97,6 @@ def run(seed: int, mode: str, switch_day: int = 7, budget: float = 1.0, days: in
         s_all, X_all, y_all = S.occurrences(cfg, person, days * cfg.moments_per_day, rng)
         keys, evid = [], []
         fine_mode = mode in ("fine", "per_reading")
-        recent: list[bool] = []
         confident_by_day: list[float] = []
         switched_at = 0 if fine_mode else None
         for day in range(days):

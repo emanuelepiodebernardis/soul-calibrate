@@ -165,8 +165,8 @@ def test_engine_config_adds_the_signature_at_a_quarter_weight():
 
 
 def test_linear_head_is_chosen_when_it_reads_held_out_speakers_better_and_survives_saving(tmp_path):
+    librosa = pytest.importorskip("librosa")
     d = D.audio(speakers=6, clips_per_state=6, seconds=0.5, seed=2)
-    import librosa
     X = np.stack([np.concatenate([(m := librosa.feature.mfcc(y=w, sr=d["sr"], n_mfcc=20)).mean(1), m.std(1)])
                   for w in d["wave"]]).astype(np.float32)
     Xn = speaker_normalise(X, d["spk"])
@@ -191,6 +191,7 @@ def test_temperature_stays_in_bounds():
 
 
 def test_onnx_export_gives_the_same_numbers_as_pytorch(trained, tmp_path):
+    pytest.importorskip("onnx")  # torch.onnx.export needs the onnx package
     ort = pytest.importorskip("onnxruntime")
     head, rep, Xn, tr = trained
     y = D.embeddings(speakers=8, dim=64, seed=1)["y"]

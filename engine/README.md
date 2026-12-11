@@ -24,6 +24,7 @@ python -m soulcal care --out examples/demo_out          # two layers of care: ca
 python -m soulcal ladder --out examples/demo_out        # small steps first: first steps, two people's year, one year simulated
 python -m soulcal body --out examples/demo_out          # what the body can say: states, load vs cortisol, the mirror
 python -m soulcal asking --out examples/demo_out        # one tap, many answers: four weeks asked three ways
+python -m soulcal feedback --out examples/demo_out      # selective feedback: is the promised coverage kept? (E72)
 ```
 
 Two layers of care (docs/33): `care.layer1_offers(state, ...)` for everyone; `care.plan(care.Intake(flags, scores))`

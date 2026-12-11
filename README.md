@@ -497,7 +497,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
 - **Reading audit:** the language model writes the reading but never decides it. → [docs/14](docs/14-reading-audit.md)
 - **Privacy and regulation:** personal learning on the device, shared training only with separate consent;
   emotion recognition is high-risk under the EU AI Act. → [docs/09](docs/09-privacy-and-regulation.md)
-- **Experiment plan:** E1–E71, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
+- **Experiment plan:** E1–E72, each with what would prove it wrong. → [docs/16](docs/16-experiments.md)
 
 ## 7. What is not done yet
 
@@ -505,7 +505,7 @@ Full outputs: [DEMO](engine/examples/demo_out/DEMO.md) · [PATTERNS](engine/exam
   generated audio, signatures included (RAVDESS actors read the same sentences in every emotion); it needs a machine
 with internet to download emotion2vec+ and RAVDESS: `realvoice/`.
 - **The pulse's effect.** It is assumed in the checks; it has to be measured on a consenting cohort (E32), with
-  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54), small steps: what small rungs carry, ladder vs programmes, the keystone and offered steps (E55–E58), what the body can say: load vs saliva and hair cortisol, activation vs pleasantness, the mirror (E59–E62), and asking: the mood field, the evening card's default bias, the adaptive check and doubts settled per second (E63–E66), the open way in and signposting (E67–E68), the voice channel in PyTorch (E69–E70) and its robustness (E71).
+  voice check-ins (E33) and the tuning of the rhythm (E34); signatures and whether seeing them helps (E35, E36); the understanding layer (E37–E40), people who do not know what they feel (E41–E43), and lenses, goals, reappraisal, the mirror and explanations (E44–E48), the two layers of care: flags, burden, sleep first, suggestions, prevention and benchmarks (E49–E54), small steps: what small rungs carry, ladder vs programmes, the keystone and offered steps (E55–E58), what the body can say: load vs saliva and hair cortisol, activation vs pleasantness, the mirror (E59–E62), and asking: the mood field, the evening card's default bias, the adaptive check and doubts settled per second (E63–E66), the open way in and signposting (E67–E68), the voice channel in PyTorch (E69–E70) and its robustness (E71), and coverage when only some readings are checked (E72: simulated, the current rule errs on the safe side and goes quieter for people who correct more; docs/41).
 - **Still on paper:** the enrollment screens in the app (the logic is in `anchors.py`), the reading audit batteries, the cohort pilot, the
   micro-randomised trials, support for "low", and an engine with more than four states (`detail.py` works on top).
 
@@ -567,6 +567,7 @@ the understanding layer joined 19 areas (docs/30), with its own area for people 
 | | | [38 One loop from inputs to outputs](docs/38-one-loop-from-inputs-to-outputs.md) |
 | | | [39 The voice channel in PyTorch](docs/39-voice-channel-in-pytorch.md) |
 | | | [40 Training at scale and fine-tuning a speech transformer](docs/40-training-infrastructure.md) |
+| | | [41 Selective feedback: is the promised coverage kept?](docs/41-selective-feedback.md) |
 
 Start with `docs/00-problem.md`, then follow the links, or start from the map.
 
@@ -584,7 +585,7 @@ python run_user_control.py --seeds 5 --out results  # chosen hours, free notes, 
 python run_states.py --seeds 5 --out results        # four vs eight states
 python run_progressive.py --seeds 5 --out results   # coarse to fine
 cd ../engine
-python -m pytest -q tests                           # 40 tests
+python -m pytest -q tests                           # 101 tests
 python -m soulcal demo --out examples/demo_out      # today vs the engine
 python -m soulcal archetypes --out examples/demo_out
 python -m soulcal support --out examples/demo_out   # when the bracelet pulses
@@ -596,6 +597,7 @@ python -m soulcal lenses --out examples/demo_out   # one reading in four lenses,
 python -m soulcal care --out examples/demo_out     # two layers of care: the care graph, a plan, the 12-week simulation
 python -m soulcal open --out examples/demo_out     # open paths vs a gated check (docs/37)
 python -m soulcal day --out examples/demo_out      # one loop: a day traced from inputs to outputs (docs/38)
+python -m soulcal feedback --out examples/demo_out # selective feedback: is the promised coverage kept? (docs/41, E72)
 python -m soulcal bench --readings my.csv           # SOUL-Bench on your own readings
 cd ../sim && python plot_support.py && python plot_channels.py && python plot_anchors.py && python plot_understanding.py ../engine/soulcal/data/esm_profiles.json ../engine/examples/demo_out/understanding.json results/fig11_understanding_layer.png
 python plot_answers.py ../engine/examples/demo_out/understanding.json results/fig12_answers.png
@@ -608,6 +610,7 @@ python realvoice/e69_voicehead.py --synthetic                                   
 python realvoice/e70_finetune_emotion2vec.py --data path/to/RAVDESS --model path/to/emotion2vec_plus_base   # E70
 python realvoice/e71_robustness.py --data path/to/RAVDESS --model path/to/emotion2vec_plus_base           # E71
 python graph/build_overview.py                      # graph overview image
+python scripts/check.py --fast                      # every test suite and the linter in one go (drop --fast to include realvoice)
 ```
 
 ## Author and license

@@ -19,6 +19,8 @@ all its state in a small JSON file on the phone.
 | Situation memory (time, day and what the channels say) | `model.SituationMemory` | [[20-recurring-situations]] |
 | Conformal set, speak / ask / quiet, daily question budget | `engine.SoulEngine.observe` | [[05-active-questions]] |
 | Adaptive conformal thresholds per person | `SoulEngine._learn` (`delta`) | [[20-recurring-situations]] |
+| The plausible set on every decision; two opt-in threshold rules for selective feedback | `Decision.plausible`, `EngineConfig.aci_decay`, `aci_silent_weight` | [[41-selective-feedback]] |
+| State that survives a restart: open questions kept, versioned file, atomic write, bounded memory | `SoulEngine.save/load` (`STATE_VERSION`), `EngineConfig.memory_max_items` | [[22-engine]] |
 | One-tap "not quite" corrections | `SoulEngine.correct` | [[20-recurring-situations]] |
 | Words vs expression disagreement, read against the person | `SoulEngine._incongruence` | [[21-text-face-incongruence]] |
 | Explanation: evidence per channel for each reading | `Decision.contributions` | [[14-reading-audit]] |
@@ -147,6 +149,6 @@ The graph is written in the project-map format, so the same viewer draws it:
 
 ## Check
 
-- `python -m pytest engine/tests -q` passes (32 tests, including "the loop beats today's generic reading" and
+- `python -m pytest engine/tests -q` passes (including "the loop beats today's generic reading" and
   "no supported moon pattern when none is planted").
 - On real data: `python -m soulcal run` on a pilot export, then SOUL-Bench metrics per user ([[08-evaluation-soul-bench]]).

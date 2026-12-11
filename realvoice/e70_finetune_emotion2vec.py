@@ -121,7 +121,7 @@ def run(args) -> dict:
             frozen.append(tmp.norm(h)[0, extra:].mean(0).numpy())
     frozen = np.stack(frozen).astype(np.float32)
     groups = np.array_split(np.random.default_rng(args.seed).permutation(np.unique(spk)), args.folds)
-    rows, per_fold = {}, []
+    per_fold = []
     for f, held in enumerate(groups):
         te, tr = np.isin(spk, held), ~np.isin(spk, held)
         res = {}

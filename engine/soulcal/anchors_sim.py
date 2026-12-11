@@ -53,7 +53,7 @@ def simulate(seed: int, people: int = 40, ks=(0, 1, 2, 4), days: int = 42) -> di
         day_states = [int(rng.choice(4, p=P_STATE)) for _ in range(days)]
         # data
         enroll = [_reading(rng, p, 0, sessions[d], True) for d in range(7) for _ in range(3)]
-        anchors = [_reading(rng, p, day_states[d], sessions[d], True) for d in range(days)]
+        _ = [_reading(rng, p, day_states[d], sessions[d], True) for d in range(days)]   # the daily anchors: drawn to keep the random stream
         tagged = {s: [(d, _reading(rng, p, day_states[d], sessions[d], True)) for d in range(7, 21) if day_states[d] == s]
                   for s in range(4)}
         tests = [(d, day_states[d], _reading(rng, p, day_states[d], sessions[d], False)) for d in range(21, days)

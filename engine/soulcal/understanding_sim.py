@@ -103,7 +103,6 @@ def _person_run(rng, prof, need, cond, eff, days=56, per_day=4):
         order = np.argsort(d2)
         read = int(order[0])
         margin = d2[order[1]] - d2[order[0]]
-        confident = margin > 1.5
         gate.observe(day, STATES[read])
         if day >= 42:
             scored += 1

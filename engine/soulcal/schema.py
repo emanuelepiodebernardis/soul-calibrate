@@ -87,6 +87,7 @@ class Decision:
     incongruence: float | None = None       # personal z-score of words vs expression disagreement
     reason: str = ""
     reading_index: int = -1
+    plausible: list[str] = field(default_factory=list)  # the conformal set of plausible states, most likely first
 
 
 def _probs(row: dict[str, str], prefix: str) -> dict[str, float] | None:

@@ -266,7 +266,7 @@ def above_cutoff(c: str, scores: dict[str, float]) -> bool:
 def clusters_of(concerns: list[str], threshold: float = CLUSTER_OVERLAP) -> list[list[str]]:
     left, out = list(concerns), []
     while left:
-        group, frontier = [left.pop(0)], None
+        group = [left.pop(0)]
         changed = True
         while changed:
             changed = False

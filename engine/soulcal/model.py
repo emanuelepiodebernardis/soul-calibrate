@@ -115,9 +115,13 @@ class SituationMemory:
     vector, so missing channels do not change the key's shape). Evidence saturates: many similar
     answers count like a confident one, not like a hundred."""
 
-    def __init__(self, bandwidth: float = 0.6, reliability: float = 0.9, context_weight: float = 1.0):
+    def __init__(self, bandwidth: float = 0.6, reliability: float = 0.9, context_weight: float = 1.0,
+                 max_items: int | None = None):
+        if max_items is not None and max_items < 1:
+            raise ValueError("max_items must be at least 1, or None to keep every answer")
         self.h = bandwidth
         self.cw = context_weight
+        self.max_items = max_items            # None = unlimited; otherwise the oldest answer is dropped first
         self.keys: list[np.ndarray] = []
         self.labels: list[int] = []
         self.llr = math.log(reliability / ((1 - reliability) / (N_STATES - 1)))
@@ -132,9 +136,9 @@ class SituationMemory:
         return np.exp(-d2 / (2 * self.h ** 2))
 
     def evidence(self, k: np.ndarray) -> np.ndarray:
-        mass = np.zeros(N_STATES)
-        for w, a in zip(self.weights(k), self.labels):
-            mass[a] += w
+        if not self.labels:
+            return np.zeros(N_STATES)
+        mass = np.bincount(np.asarray(self.labels, dtype=int), weights=self.weights(k), minlength=N_STATES)
         return self.llr * (1.0 - np.exp(-mass))
 
     def coverage(self, k: np.ndarray) -> float:
@@ -144,14 +148,16 @@ class SituationMemory:
     def add(self, k: np.ndarray, label: int) -> None:
         self.keys.append(k)
         self.labels.append(label)
+        if self.max_items is not None and len(self.labels) > self.max_items:
+            del self.keys[0], self.labels[0]
 
     def to_dict(self) -> dict:
-        return {"h": self.h, "cw": self.cw, "llr": self.llr,
+        return {"h": self.h, "cw": self.cw, "llr": self.llr, "max_items": self.max_items,
                 "keys": [k.tolist() for k in self.keys], "labels": self.labels}
 
     @classmethod
     def from_dict(cls, d: dict) -> "SituationMemory":
-        m = cls(d["h"], 0.9, d["cw"])
+        m = cls(d["h"], 0.9, d["cw"], max_items=d.get("max_items"))
         m.llr = d["llr"]
         m.keys = [np.array(k) for k in d["keys"]]
         m.labels = list(d["labels"])

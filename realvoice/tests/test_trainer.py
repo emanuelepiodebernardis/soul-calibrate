@@ -64,7 +64,8 @@ def test_bfloat16_and_gradient_accumulation_run(tmp_path):
 
 
 def test_wave_dataset_crops_pads_and_augments_reproducibly(tmp_path):
-    import soundfile as sf
+    sf = pytest.importorskip("soundfile")
+    pytest.importorskip("librosa")  # WaveDataset decodes its files with librosa
     a = D.audio(speakers=1, clips_per_state=1, seconds=1.0)
     paths = []
     for i, w in enumerate(a["wave"]):

@@ -20,7 +20,9 @@ Steps for every reading
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass, field
+import os
+import tempfile
+from dataclasses import dataclass, field, fields
 from pathlib import Path
 
 import numpy as np
@@ -31,6 +33,7 @@ from .model import FusionHead, SituationMemory, context_vector, feature_vector
 from .schema import N_STATES, STATES, Decision, Profile, Reading
 
 SPEAK, ASK, QUIET = "speak", "ask", "quiet"
+STATE_VERSION = 2   # state file format: 1 had no pending readings; 2 adds them and the version itself
 
 
 @dataclass
@@ -59,6 +62,9 @@ class EngineConfig:
     signature_min_enrollment: int = 3         # neutral readings of the fixed sentence before the signature is used
     signature_has_body: bool = True           # the signature already holds the body: drop the body's z-scores then
     signature_learns_from_answers: bool = True   # answered voice notes also become tagged readings (docs/29)
+    aci_silent_weight: float = 0.0            # an uncorrected spoken reading counts as this much of a hit (docs/41); 0 = off
+    aci_decay: bool = False                   # shrink the adaptive step as 1/sqrt(answers) (docs/41)
+    memory_max_items: int | None = None       # cap on remembered answers; the oldest is dropped first (None = keep all)
 
 
 # Personalization speed presets the user can pick (docs/23-question-budget.md)
@@ -100,7 +106,7 @@ class SoulEngine:
         self.cfg = config or EngineConfig()
         self.baseline = PersonalBaseline()
         self.head = FusionHead(self.cfg.head_lr, self.cfg.head_shrink)
-        self.memory = SituationMemory(bandwidth=self.cfg.memory_bandwidth)
+        self.memory = SituationMemory(bandwidth=self.cfg.memory_bandwidth, max_items=self.cfg.memory_max_items)
         self.incongruence = EMA(0.05)
         self.delta = 0.0                       # personal shift of the conformal thresholds
         self.questions_by_day: dict[str, int] = {}
@@ -109,6 +115,8 @@ class SoulEngine:
         self.n_readings = 0
         self.drift_events = 0
         self.signature: SignatureModel | None = None
+        self.n_feedback = 0                    # answers and corrections so far
+        self._last_spoken: int | None = None   # the last spoken reading, until it is corrected or followed
 
     # ------------------------------------------------------------------ voice-and-body signature (docs/29)
     def _sig(self, x) -> SignatureModel:
@@ -200,7 +208,13 @@ class SoulEngine:
             return z, pair
         return z, []
 
+    def _aci_step(self) -> float:
+        return self.cfg.aci_step * (max(1, self.n_feedback) ** -0.5 if self.cfg.aci_decay else 1.0)
+
     def observe(self, r: Reading) -> Decision:
+        if self._last_spoken is not None and self.cfg.aci_silent_weight:
+            # the last spoken reading was not corrected: a weak hit, since misses are only seen when corrected
+            self.delta -= self._aci_step() * self.cfg.aci_silent_weight * self.cfg.alpha
         f, key, logits = self._features(r)
         scores = self.head.logits(f) + self.memory.evidence(key)
         proba = _softmax(scores)
@@ -239,6 +253,7 @@ class SoulEngine:
 
         idx = self.n_readings
         self.n_readings += 1
+        self._last_spoken = idx if action == SPEAK else None
         self._pending[idx] = {"f": f, "key": key, "set": in_set.copy(),
                               "vf": list(r.voice_features) if r.voice_features is not None else None}
         if len(self._pending) > 50:
@@ -253,7 +268,8 @@ class SoulEngine:
                 contrib["memory"] = {s: float(ev[k]) for k, s in enumerate(STATES)}
         return Decision(action=action, state=STATES[order[0]] if action == SPEAK else None, options=options,
                         proba={s: float(proba[k]) for k, s in enumerate(STATES)}, contributions=contrib,
-                        incongruence=inc_z, reason=reason, reading_index=idx)
+                        incongruence=inc_z, reason=reason, reading_index=idx,
+                        plausible=[STATES[k] for k in order])
 
     def _allowance(self, r: Reading) -> int:
         """Questions allowed today; a budget below 1 a day becomes one question every few days."""
@@ -267,17 +283,22 @@ class SoulEngine:
         return int(np.floor((d + 1) * b)) - int(np.floor(d * b))
 
     def _learn(self, index: int, state: str, weight: float) -> None:
+        if state not in STATES:
+            raise ValueError(f"unknown state {state!r}; expected one of {STATES}")
         item = self._pending.get(index)
         if item is None:
             raise KeyError(f"reading {index} is too old to be answered")
         k = STATES.index(state)
+        if index == self._last_spoken:
+            self._last_spoken = None
+        self.n_feedback += 1
         self.head.update(item["f"], k, weight)
         self.memory.add(item["key"], k)
         if (self.cfg.signature_learns_from_answers and item.get("vf") is not None and self.signature is not None
                 and self.signature.ready(self.cfg.signature_min_enrollment)):
             self.signature.add_tagged(state, np.asarray(item["vf"], float))
         miss = 0.0 if item["set"][k] else 1.0
-        self.delta += self.cfg.aci_step * (miss - self.cfg.alpha)
+        self.delta += self._aci_step() * (miss - self.cfg.alpha)
 
     def answer(self, index: int, state: str, weight: float = 1.0) -> None:
         """The user's answer to a question about reading ``index``; ``weight`` scales how much it teaches
@@ -306,16 +327,39 @@ class SoulEngine:
                  "memory": self.memory.to_dict(), "incongruence": self.incongruence.to_dict(),
                  "delta": self.delta, "questions_by_day": self.questions_by_day, "first_day": self.first_day,
                  "n_readings": self.n_readings, "drift_events": self.drift_events,
-                 "signature": self.signature.to_dict() if self.signature is not None else None}
-        Path(path).write_text(json.dumps(state), encoding="utf-8")
+                 "signature": self.signature.to_dict() if self.signature is not None else None,
+                 "pending": {str(i): {"f": p["f"].tolist(), "key": p["key"].tolist(), "set": p["set"].tolist(),
+                                      "vf": p["vf"]} for i, p in self._pending.items()},
+                 "n_feedback": self.n_feedback, "last_spoken": self._last_spoken, "version": STATE_VERSION}
+        payload = json.dumps(state)
+        target = Path(path)
+        # write a temporary file beside the target, then rename it over: a crash never leaves a truncated state
+        fd, tmp = tempfile.mkstemp(dir=target.parent, prefix=target.name + ".", suffix=".tmp")
+        try:
+            with os.fdopen(fd, "w", encoding="utf-8") as f:
+                f.write(payload)
+                f.flush()
+                os.fsync(f.fileno())
+            os.replace(tmp, target)
+        except BaseException:
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
+            raise
 
     @classmethod
     def load(cls, path: str | Path) -> "SoulEngine":
         from datetime import date
         d = json.loads(Path(path).read_text(encoding="utf-8"))
+        version = d.get("version", 1)
+        if version > STATE_VERSION:
+            raise ValueError(f"state file version {version} was written by a newer engine; "
+                             f"this one reads up to version {STATE_VERSION}")
         p = d["profile"]
         prof = Profile(p["user_id"], date.fromisoformat(p["birth_date"]) if p["birth_date"] else None, p["consent_level"])
-        e = cls(prof, EngineConfig(**d["config"]))
+        known = {f.name for f in fields(EngineConfig)}   # ignore settings this version no longer has
+        e = cls(prof, EngineConfig(**{k: v for k, v in d["config"].items() if k in known}))
         e.baseline = PersonalBaseline.from_dict(d["baseline"])
         e.head = FusionHead.from_dict(d["head"])
         e.memory = SituationMemory.from_dict(d["memory"])
@@ -327,4 +371,8 @@ class SoulEngine:
         e.n_readings, e.drift_events = d["n_readings"], d["drift_events"]
         if d.get("signature"):
             e.signature = SignatureModel.from_dict(d["signature"])
+        e.n_feedback, e._last_spoken = d.get("n_feedback", e.head.n_labels), d.get("last_spoken")
+        for i, q in d.get("pending", {}).items():   # readings still open for an answer when the app was closed
+            e._pending[int(i)] = {"f": np.array(q["f"], float), "key": np.array(q["key"], float),
+                                  "set": np.array(q["set"], bool), "vf": q["vf"]}
         return e
